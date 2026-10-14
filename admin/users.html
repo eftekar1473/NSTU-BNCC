@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users &amp; Audit Logs — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/logo.svg" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item active">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Role Management &amp; System Audit Logs</div>
+    </header>
+
+    <main class="admin-content">
+      <!-- Users Table -->
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Authorized Administrators &amp; Editors</h3>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Assigned Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Platoon Commander (PUO)</strong></td>
+              <td>admin@nstu.edu.bd</td>
+              <td><span style="font-weight: 700; color: var(--admin-gold-hover);">Super Administrator</span></td>
+              <td><span class="admin-badge admin-badge--published">Active</span></td>
+              <td><span style="font-size: 0.8rem; color: var(--admin-text-muted);">Root Account</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cadet Sergeant (Adjutant)</strong></td>
+              <td>adjutant@nstu.edu.bd</td>
+              <td>Editor / Publisher</td>
+              <td><span class="admin-badge admin-badge--published">Active</span></td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Modify Role</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Audit Logs Table -->
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Immutable System Audit Logs</h3>
+          <span style="font-size: 0.82rem; color: var(--admin-text-muted);">Zero credentials logged</span>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Timestamp</th>
+              <th>Actor</th>
+              <th>Operation</th>
+              <th>Target Entity</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LOG-104</td>
+              <td>2026-10-14 23:55</td>
+              <td>admin@nstu.edu.bd</td>
+              <td>UPDATE_SETTINGS</td>
+              <td>site_settings</td>
+              <td>Hero headline updated</td>
+            </tr>
+            <tr>
+              <td>LOG-103</td>
+              <td>2026-10-14 22:15</td>
+              <td>admin@nstu.edu.bd</td>
+              <td>PUBLISH_NOTICE</td>
+              <td>notices #1</td>
+              <td>ATC Schedule circular published</td>
+            </tr>
+            <tr>
+              <td>LOG-102</td>
+              <td>2026-10-14 21:00</td>
+              <td>admin@nstu.edu.bd</td>
+              <td>AUTH_LOGIN</td>
+              <td>users #1</td>
+              <td>Successful password authentication</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NSTU BNCC Gallery - Photographic and video records of parades, drills, camps, and ceremonies.">
+  <title>Gallery — NSTU BNCC</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="NSTU BNCC Logo" class="brand-logo" width="48" height="48">
+        <div class="brand-meta">
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing • Platoon 1 &amp; 2</span>
+        </div>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="news.html" class="nav-link">News</a></li>
+          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+      <div class="container">
+        <span class="section-pretitle" style="color: var(--gold-400);">Media Archive</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Photo &amp; Video Gallery</h1>
+        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Moments of discipline, regimental drills, annual camps, and civic service at NSTU.</p>
+      </div>
+    </section>
+
+    <!-- Album Filter Buttons -->
+    <section class="section" style="padding-top: 2rem; padding-bottom: 1rem;">
+      <div class="container">
+        <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;" id="galleryFilter">
+          <button class="btn btn-sm btn-gold" data-filter="all">All Photos</button>
+          <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-filter="drill">Parade &amp; Drill</button>
+          <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-filter="ceremony">Guard of Honour</button>
+          <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-filter="camp">Camps</button>
+          <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-filter="community">Community Service</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="grid grid-3" id="galleryGrid">
+          <!-- Item 1 -->
+          <div class="card gallery-card" data-filter="drill" style="cursor: pointer;" onclick="openMediaModal('assets/media/nstu-bncc-hero-poster.webp', 'Platoon-1 and Platoon-2 Drill Session at Central Field')">
+            <div class="card__media" style="height: 240px;">
+              <img src="assets/media/nstu-bncc-hero-poster.webp" alt="Cadet drill">
+              <span class="card__badge">Drill</span>
+            </div>
+            <div class="card__body" style="padding: 1rem;">
+              <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Platoon Drill Practice</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Regular weekly parade synchronization.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="card gallery-card" data-filter="ceremony" style="cursor: pointer;" onclick="openMediaModal('assets/media/candidate_frame_1s.jpg', 'Ceremonial Guard of Honour Contingent')">
+            <div class="card__media" style="height: 240px;">
+              <img src="assets/media/candidate_frame_1s.jpg" alt="Guard of honour">
+              <span class="card__badge">Ceremony</span>
+            </div>
+            <div class="card__body" style="padding: 1rem;">
+              <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">University Convocation Honour</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Formal salute to academic dignitaries.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="card gallery-card" data-filter="camp" style="cursor: pointer;" onclick="openMediaModal('assets/media/candidate_frame_5s.jpg', 'Cadets Briefing Before Tactical Field Exercise')">
+            <div class="card__media" style="height: 240px;">
+              <img src="assets/media/candidate_frame_5s.jpg" alt="Tactical exercise">
+              <span class="card__badge">Camp</span>
+            </div>
+            <div class="card__body" style="padding: 1rem;">
+              <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">ATC Camp Field Craft</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Night navigation and map reading instruction.</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="card gallery-card" data-filter="community" style="cursor: pointer;" onclick="openMediaModal('assets/media/candidate_frame_10s.jpg', 'Cadets Participating in Campus Greening Program')">
+            <div class="card__media" style="height: 240px;">
+              <img src="assets/media/candidate_frame_10s.jpg" alt="Community tree plantation">
+              <span class="card__badge">Community</span>
+            </div>
+            <div class="card__body" style="padding: 1rem;">
+              <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Tree Plantation &amp; Cleanliness</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Cadets promoting environmental responsibility.</p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="card gallery-card" data-filter="drill" style="cursor: pointer;" onclick="openMediaModal('assets/media/candidate_frame_3s.jpg', 'Platoon Precision March-Past Formation')">
+            <div class="card__media" style="height: 240px;">
+              <img src="assets/media/candidate_frame_3s.jpg" alt="March past">
+              <span class="card__badge">Drill</span>
+            </div>
+            <div class="card__body" style="padding: 1rem;">
+              <h4 style="font-size: 1.05rem; margin-bottom: 0.25rem;">Synchronized Marching</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Preparation for national competition.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="mediaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <div class="modal-dialog modal-dialog--media">
+      <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="Close modal">✕</button>
+      <div class="modal-media-container">
+        <img id="modalImage" src="" alt="Full view image">
+      </div>
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const filterBtns = document.querySelectorAll('#galleryFilter button');
+    const galleryCards = document.querySelectorAll('.gallery-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.className = 'btn btn-sm btn-outline-white';
+          b.style.color = 'var(--navy-800)';
+          b.style.borderColor = 'var(--border-strong)';
+        });
+        btn.className = 'btn btn-sm btn-gold';
+        btn.style.color = 'var(--navy-950)';
+
+        const f = btn.getAttribute('data-filter');
+        galleryCards.forEach(card => {
+          if (f === 'all' || card.getAttribute('data-filter') === f) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

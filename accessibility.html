@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Statement — NSTU BNCC</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="NSTU BNCC Logo" class="brand-logo" width="48" height="48">
+        <div class="brand-meta">
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing • Platoon 1 &amp; 2</span>
+        </div>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="news.html" class="nav-link">News</a></li>
+          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container" style="max-width: 800px;">
+        <h1 style="color: var(--navy-900); margin-bottom: 1.5rem;">Accessibility Statement</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Standards: WCAG 2.1 Level AA Compliance</p>
+
+        <h3 style="margin-top: 2rem;">1. Conformance Standards</h3>
+        <p>NSTU BNCC is dedicated to ensuring that its public digital portal is accessible to all individuals, including persons with visual, auditory, motor, or cognitive disabilities.</p>
+
+        <h3 style="margin-top: 2rem;">2. Implemented Accessibility Features</h3>
+        <ul style="padding-left: 1.5rem; line-height: 1.8; color: var(--text-body);">
+          <li><strong>Reduced Motion Support:</strong> The homepage background video automatically pauses and hides when users enable <code>prefers-reduced-motion: reduce</code> in their operating system or browser settings.</li>
+          <li><strong>Keyboard Navigation:</strong> All navigation menus, modal dialogs, and interactive buttons are fully operable via Tab, Enter, and Esc keys with visible focus rings.</li>
+          <li><strong>High Text Contrast:</strong> Color pairings between text and dark navy backgrounds satisfy WCAG AA contrast ratios (minimum 4.5:1).</li>
+          <li><strong>Alternative Text:</strong> Informative photographs and graphics include descriptive <code>alt</code> attributes.</li>
+          <li><strong>Semantic HTML:</strong> Proper landmark elements (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code>) and heading hierarchies (<code>h1</code> through <code>h4</code>) are implemented.</li>
+        </ul>
+
+        <h3 style="margin-top: 2rem;">3. Feedback &amp; Assistance</h3>
+        <p>If you encounter any accessibility barrier on our website, please notify us via the <a href="contact.html">Contact Us</a> page or email us at <code>bncc@nstu.edu.bd</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notices Management — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/logo.svg" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item active">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Notices &amp; Circulars Management</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" onclick="AdminApp.openModal('noticeModal')">➕ Issue New Circular</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Official Circulars</h3>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Reference No</th>
+              <th>Issued Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Annual Training Camp (ATC) Schedule</strong></td>
+              <td>BNCC/NSTU/2026/08</td>
+              <td>2026-10-14</td>
+              <td><span class="admin-badge admin-badge--published">Active</span></td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Archive</button>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Special Convocation Drill Rehearsal</strong></td>
+              <td>BNCC/NSTU/2026/07</td>
+              <td>2026-10-08</td>
+              <td><span class="admin-badge admin-badge--published">Active</span></td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Archive</button>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="noticeModal" class="admin-modal">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h4 style="margin: 0;">Issue Official Circular</h4>
+        <button type="button" onclick="AdminApp.closeModal('noticeModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form onsubmit="event.preventDefault(); alert('Notice issued successfully!'); AdminApp.closeModal('noticeModal');">
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Circular Title *</label>
+            <input type="text" class="form-control" placeholder="e.g. Mandatory Drill Schedule" required>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Reference Number *</label>
+            <input type="text" class="form-control" placeholder="e.g. BNCC/NSTU/2026/09" required>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Description / Directives *</label>
+            <textarea class="form-control" placeholder="Details of the circular..." required></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+            <button type="button" class="btn-admin" onclick="AdminApp.closeModal('noticeModal')">Cancel</button>
+            <button type="submit" class="btn-admin btn-admin-gold">Publish Circular</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

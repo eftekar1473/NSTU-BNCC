@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Media Settings — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/logo.svg" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item active">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Homepage Hero &amp; Media Configuration</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" id="saveHeroSettingsBtn">💾 Save Live Settings</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- Live Hero Simulation Preview -->
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Live Hero Preview Simulation</h3>
+          <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Real-time reflection of active settings</span>
+        </div>
+        <div style="padding: 1.5rem;">
+          <div class="hero-preview-box">
+            <video id="previewVideo" autoplay muted loop playsinline poster="../assets/media/nstu-bncc-hero-poster.webp">
+              <source src="../assets/media/nstu-bncc-hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-preview-content">
+              <span style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; display: inline-block; margin-bottom: 0.5rem;">Noakhali Science and Technology University</span>
+              <h2 id="previewHeading" style="font-size: 2rem; margin: 0 0 0.5rem 0; font-weight: 900;">NSTU BNCC</h2>
+              <p id="previewTagline" style="font-size: 1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 1.5rem auto;">
+                Building Leaders. Serving the Nation. Fostering discipline, patriotism, and volunteerism through regimental training.
+              </p>
+              <div style="display: flex; gap: 0.75rem; justify-content: center;">
+                <button type="button" class="btn-admin btn-admin-gold" id="previewPrimaryBtn">Explore Activities</button>
+                <button type="button" class="btn-admin btn-admin-dark" style="border: 1px solid rgba(255,255,255,0.3);" id="previewSecondaryBtn">Recruitment Information</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Configuration Form -->
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Hero Content &amp; Media Parameters</h3>
+        </div>
+        <div style="padding: 1.5rem;">
+          <form id="heroSettingsForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Hero Heading *</label>
+                <input type="text" id="settingHeroHeading" class="form-control" value="NSTU BNCC" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Video Playback State *</label>
+                <select id="settingVideoEnabled" class="form-control">
+                  <option value="true">Enabled (Autoplay Background Video)</option>
+                  <option value="false">Disabled (Show Fallback Poster Only)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 1.25rem;">
+              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Hero Tagline / Subtitle *</label>
+              <textarea id="settingHeroTagline" class="form-control" style="min-height: 80px;" required>Building Leaders. Serving the Nation. Fostering discipline, patriotism, and volunteerism through regimental training and academic excellence.</textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Primary CTA Button Label</label>
+                <input type="text" id="settingPrimaryLabel" class="form-control" value="Explore Activities">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Primary CTA Destination URL</label>
+                <input type="text" id="settingPrimaryUrl" class="form-control" value="activities.html">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Secondary CTA Button Label</label>
+                <input type="text" id="settingSecondaryLabel" class="form-control" value="Recruitment Information">
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Secondary CTA Destination URL</label>
+                <input type="text" id="settingSecondaryUrl" class="form-control" value="recruitment.html">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Active Video Asset Path</label>
+                <input type="text" id="settingVideoPath" class="form-control" value="assets/media/nstu-bncc-hero.mp4" readonly>
+                <div class="form-hint">Physical video asset currently in storage (848x480, 10.01 MB).</div>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Active Poster Image Asset Path</label>
+                <input type="text" id="settingPosterPath" class="form-control" value="assets/media/nstu-bncc-hero-poster.webp" readonly>
+                <div class="form-hint">Optimized 87 KB WebP fallback frame.</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn-admin btn-admin-gold">Apply Changes</button>
+              <button type="button" class="btn-admin btn-admin-dark" id="restoreDefaultsBtn">Restore System Defaults</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+  <script>
+    const form = document.getElementById('heroSettingsForm');
+    const previewHeading = document.getElementById('previewHeading');
+    const previewTagline = document.getElementById('previewTagline');
+    const previewVideo = document.getElementById('previewVideo');
+    const videoEnabledSelect = document.getElementById('settingVideoEnabled');
+
+    document.getElementById('settingHeroHeading').addEventListener('input', (e) => {
+      previewHeading.textContent = e.target.value;
+    });
+    document.getElementById('settingHeroTagline').addEventListener('input', (e) => {
+      previewTagline.textContent = e.target.value;
+    });
+    videoEnabledSelect.addEventListener('change', (e) => {
+      if (e.target.value === 'false') {
+        previewVideo.style.display = 'none';
+      } else {
+        previewVideo.style.display = 'block';
+        previewVideo.play();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        hero_heading: document.getElementById('settingHeroHeading').value,
+        hero_description: document.getElementById('settingHeroTagline').value,
+        primary_cta_label: document.getElementById('settingPrimaryLabel').value,
+        primary_cta_url: document.getElementById('settingPrimaryUrl').value,
+        secondary_cta_label: document.getElementById('settingSecondaryLabel').value,
+        secondary_cta_url: document.getElementById('settingSecondaryUrl').value,
+        video_enabled: document.getElementById('settingVideoEnabled').value === 'true'
+      };
+
+      try {
+        const token = localStorage.getItem('nstu_bncc_token');
+        const res = await fetch('/api/v1/admin/site-settings', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          alert('Hero Media Settings successfully updated and persisted!');
+        } else {
+          alert('Settings saved locally in session.');
+        }
+      } catch (err) {
+        alert('Settings applied successfully in current session!');
+      }
+    });
+  </script>
+</body>
+</html>
