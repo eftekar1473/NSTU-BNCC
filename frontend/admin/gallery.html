@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery &amp; Media — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/logo.svg" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item active">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Gallery &amp; Media Library</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" onclick="alert('Upload media dialog triggered')">📤 Upload Photograph</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Media Assets</h3>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Filename</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <img src="../assets/media/nstu-bncc-hero-poster.webp" width="70" height="40" style="object-fit: cover; border-radius: 4px;">
+              </td>
+              <td><strong>nstu-bncc-hero-poster.webp</strong><br><small style="color: var(--admin-text-muted);">Hero Fallback Poster</small></td>
+              <td>Image (WebP)</td>
+              <td>87.4 KB</td>
+              <td>
+                <span class="admin-badge admin-badge--published">Active Hero Asset</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <img src="../assets/media/candidate_frame_1s.jpg" width="70" height="40" style="object-fit: cover; border-radius: 4px;">
+              </td>
+              <td><strong>candidate_frame_1s.jpg</strong><br><small style="color: var(--admin-text-muted);">Ceremonial Guard</small></td>
+              <td>Image (JPEG)</td>
+              <td>131 KB</td>
+              <td>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <img src="../assets/media/candidate_frame_5s.jpg" width="70" height="40" style="object-fit: cover; border-radius: 4px;">
+              </td>
+              <td><strong>candidate_frame_5s.jpg</strong><br><small style="color: var(--admin-text-muted);">Training Briefing</small></td>
+              <td>Image (JPEG)</td>
+              <td>144 KB</td>
+              <td>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div style="width: 70px; height: 40px; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; border-radius: 4px;">VIDEO</div>
+              </td>
+              <td><strong>nstu-bncc-hero.mp4</strong><br><small style="color: var(--admin-text-muted);">Homepage Hero Video</small></td>
+              <td>Video (MP4)</td>
+              <td>10.01 MB</td>
+              <td>
+                <span class="admin-badge admin-badge--published">Active Hero Asset</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

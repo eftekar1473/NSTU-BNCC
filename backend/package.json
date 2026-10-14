@@ -1,0 +1,31 @@
+{
+  "name": "nstu-bncc-backend",
+  "version": "2.1.0",
+  "description": "NSTU BNCC Institutional Web Platform and CMS Backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node migrations/run_migrations.js",
+    "seed": "node src/seed.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "bncc",
+    "nstu",
+    "express",
+    "postgresql",
+    "cms"
+  ],
+  "author": "NSTU BNCC Tech Cell",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1"
+  }
+}

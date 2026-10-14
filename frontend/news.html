@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NSTU BNCC News - Latest press dispatches, cadet promotions, and campus updates.">
+  <title>News &amp; Media — NSTU BNCC</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="NSTU BNCC Logo" class="brand-logo" width="48" height="48">
+        <div class="brand-meta">
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing • Platoon 1 &amp; 2</span>
+        </div>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="news.html" class="nav-link active">News</a></li>
+          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+      <div class="container">
+        <span class="section-pretitle" style="color: var(--gold-400);">Official Dispatches</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">News &amp; Media Releases</h1>
+        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Read verified reports of cadet activities, regimental advancements, and institutional honors.</p>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="section" style="padding-top: 2.5rem; padding-bottom: 1rem;">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: #ffffff; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm);">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="newsFilterButtons">
+            <button class="btn btn-sm btn-gold" data-category="all">All News</button>
+            <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-category="promotion">Promotions</button>
+            <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-category="training">Training</button>
+            <button class="btn btn-sm btn-outline-white" style="color: var(--navy-800); border-color: var(--border-strong);" data-category="social">Social</button>
+          </div>
+          <div>
+            <input type="text" id="newsSearchInput" class="form-control" placeholder="Search news articles..." style="max-width: 280px; padding: 0.45rem 0.85rem; font-size: 0.9rem;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Grid -->
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="grid grid-3" id="newsGrid">
+          <!-- Article 1 -->
+          <article class="card news-card" data-category="promotion">
+            <div class="card__media">
+              <img src="assets/media/nstu-bncc-hero-poster.webp" alt="Cadet ranks">
+              <span class="card__badge">Promotion</span>
+            </div>
+            <div class="card__body">
+              <div class="card__date">📅 October 10, 2026 • By Platoon Adjutant</div>
+              <h3 class="card__title">Annual Cadet Rank Conferment Ceremony 2026</h3>
+              <p class="card__excerpt">
+                In a dignified regimental ceremony held at the university parade ground, senior cadets of Platoon-1 and Platoon-2 were decorated with Cadet Sergeant and Cadet Corporal badges in recognition of exceptional drill performance.
+              </p>
+              <div class="card__footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('Annual Cadet Rank Conferment Ceremony 2026', 'October 10, 2026', 'In a dignified regimental ceremony held at the university parade ground, senior cadets of Platoon-1 and Platoon-2 were decorated with Cadet Sergeant and Cadet Corporal badges in recognition of exceptional drill performance. The inspecting officers commended their dedication to discipline, academic excellence, and selfless civic dedication throughout their cadet career.')">Read Article</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="card news-card" data-category="training">
+            <div class="card__media">
+              <img src="assets/media/candidate_frame_5s.jpg" alt="Firing practice session">
+              <span class="card__badge">Training</span>
+            </div>
+            <div class="card__body">
+              <div class="card__date">📅 September 28, 2026 • By Training Cell</div>
+              <h3 class="card__title">Small Arms Firing &amp; Safety Workshop</h3>
+              <p class="card__excerpt">
+                Cadets received specialized simulator and range firing instruction covering firearm safety protocols, weapon disassembly, breathing control, and target precision under qualified military instructors.
+              </p>
+              <div class="card__footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('Small Arms Firing & Safety Workshop', 'September 28, 2026', 'Cadets received specialized simulator and range firing instruction covering firearm safety protocols, weapon disassembly, breathing control, and target precision under qualified military instructors. All participating cadets achieved qualifying marks in grouping and alignment.')">Read Article</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="card news-card" data-category="social">
+            <div class="card__media">
+              <img src="assets/media/candidate_frame_3s.jpg" alt="Anti-drug awareness campaign">
+              <span class="card__badge">Social</span>
+            </div>
+            <div class="card__body">
+              <div class="card__date">📅 September 05, 2026 • By Media Wing</div>
+              <h3 class="card__title">Campus-Wide Anti-Drug Awareness Rally</h3>
+              <p class="card__excerpt">
+                Under the banner of Knowledge, Discipline & Volunteerism, NSTU BNCC mobilized over two hundred university students for an awareness seminar emphasizing youth health and positive community leadership.
+              </p>
+              <div class="card__footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('Campus-Wide Anti-Drug Awareness Rally', 'September 05, 2026', 'Under the banner of Knowledge, Discipline & Volunteerism, NSTU BNCC mobilized over two hundred university students for an awareness seminar emphasizing youth health and positive community leadership. Faculty and proctors attended to praise the cadets proactive campus role.')">Read Article</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Article Details">
+    <div class="modal-dialog" style="padding: 2.25rem;">
+      <button type="button" class="modal-close-btn" style="top: 1rem; right: 1rem; color: #fff; background: var(--navy-800);" onclick="closeArticleModal()">✕</button>
+      <div id="articleModalDate" style="color: var(--gold-600); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem;"></div>
+      <h2 id="articleModalTitle" style="color: var(--navy-900); font-size: 1.6rem; margin-bottom: 1.25rem;"></h2>
+      <div id="articleModalBody" style="line-height: 1.7; color: var(--text-body); font-size: 1rem;"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function openArticleModal(title, date, content) {
+      document.getElementById('articleModalTitle').textContent = title;
+      document.getElementById('articleModalDate').textContent = date;
+      document.getElementById('articleModalBody').textContent = content;
+      document.getElementById('articleModal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    // Filter & Search Logic
+    const searchInput = document.getElementById('newsSearchInput');
+    const filterButtons = document.querySelectorAll('#newsFilterButtons button');
+    const newsCards = document.querySelectorAll('.news-card');
+
+    function applyFilters() {
+      const q = searchInput.value.toLowerCase();
+      const activeBtn = document.querySelector('#newsFilterButtons .btn-gold');
+      const cat = activeBtn ? activeBtn.getAttribute('data-category') : 'all';
+
+      newsCards.forEach(card => {
+        const title = card.querySelector('.card__title').textContent.toLowerCase();
+        const cardCat = card.getAttribute('data-category');
+        const matchesCat = (cat === 'all' || cardCat === cat);
+        const matchesQuery = title.includes(q);
+        card.style.display = (matchesCat && matchesQuery) ? 'flex' : 'none';
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = 'btn btn-sm btn-outline-white';
+          b.style.color = 'var(--navy-800)';
+          b.style.borderColor = 'var(--border-strong)';
+        });
+        btn.className = 'btn btn-sm btn-gold';
+        btn.style.color = 'var(--navy-950)';
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>

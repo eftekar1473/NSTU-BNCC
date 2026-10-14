@@ -1,0 +1,34 @@
+Start Phase 4: Complete the Public Website.
+
+Continue the existing NSTU BNCC frontend. Do not recreate the project from scratch or break the approved homepage.
+
+Use HTML, CSS, and Vanilla JavaScript only.
+
+Implement these pages:
+- About
+- Platoons
+- Activities
+- Events
+- News
+- Notices
+- Achievements
+- Gallery
+- Recruitment
+- Contact
+- Privacy Policy
+- Accessibility Statement
+- Custom 404 page
+
+Requirements:
+1. Reuse the approved navigation, footer, typography, color palette, and spacing system.
+2. Make all pages responsive and accessible.
+3. Add listing and detail-page layouts where appropriate.
+4. Include realistic UI states: loading, empty, error, and success.
+5. Clearly label temporary sample data.
+6. Do not invent official dates, names, ranks, awards, contact details, or historical facts.
+7. Make all internal links work.
+8. Keep the background video exclusive to the homepage unless another page specifically needs a different media treatment.
+9. Keep the code beginner-friendly and maintainable.
+10. Provide complete code for new and modified files, plus a list of files that must be replaced.
+
+Do not add a frontend framework. Do not start the backend yet. Finish with a public-page testing checklist.

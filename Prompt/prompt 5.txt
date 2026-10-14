@@ -1,0 +1,32 @@
+Start Phase 5: Backend and Database Development.
+
+Follow NSTU BNCC Master Project Documentation Version 2.1.
+
+Technology:
+- Node.js
+- Express.js
+- PostgreSQL
+- Parameterized SQL queries
+- Version-controlled database migrations
+
+Implement:
+1. Backend project setup.
+2. Environment configuration and safe secret handling.
+3. Database schema, relationships, constraints, and indexes.
+4. Public APIs for news, notices, events, activities, platoons, achievements, gallery, recruitment, and homepage settings.
+5. Authentication and authorization foundations.
+6. Request validation and consistent API error handling.
+7. Secure media-upload handling and media metadata.
+8. Contact-form submission.
+9. Pagination and filtering where needed.
+10. Automated tests for important endpoints.
+
+Follow the API routes and database entities in the documentation. Explain any necessary schema changes before implementing them.
+
+Do not store large video files inside PostgreSQL. Store media in suitable file/object storage and store metadata and storage references in the database.
+
+The homepage video must be loaded from the configured hero-media settings, with the fallback poster retained.
+
+Provide complete code, migration files, setup commands, environment-variable examples without real secrets, and instructions to run the backend locally.
+
+Do not build the full admin interface in this phase. First test the backend APIs and database.

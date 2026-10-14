@@ -1,0 +1,174 @@
+/**
+ * NSTU BNCC — Public API Endpoints
+ * Conforms to REST API Specification (Section 12.1)
+ */
+
+const express = require('express');
+const router = express.Router();
+const db = require('../config/db');
+
+// GET /api/v1/site-settings
+router.get('/site-settings', (req, res) => {
+  const store = db.getStore();
+  res.json({
+    success: true,
+    message: 'Site settings retrieved successfully',
+    data: store.site_settings
+  });
+});
+
+// GET /api/v1/news
+router.get('/news', (req, res) => {
+  const store = db.getStore();
+  const publishedNews = store.news.filter((item) => item.status === 'published');
+  res.json({
+    success: true,
+    data: publishedNews
+  });
+});
+
+// GET /api/v1/news/:slug
+router.get('/news/:slug', (req, res) => {
+  const store = db.getStore();
+  const article = store.news.find((item) => item.slug === req.params.slug && item.status === 'published');
+  if (!article) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Requested article was not found.' }
+    });
+  }
+  res.json({ success: true, data: article });
+});
+
+// GET /api/v1/notices
+router.get('/notices', (req, res) => {
+  const store = db.getStore();
+  res.json({
+    success: true,
+    data: store.notices
+  });
+});
+
+// GET /api/v1/notices/:slug
+router.get('/notices/:slug', (req, res) => {
+  const store = db.getStore();
+  const notice = store.notices.find((item) => item.slug === req.params.slug);
+  if (!notice) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Requested notice was not found.' }
+    });
+  }
+  res.json({ success: true, data: notice });
+});
+
+// GET /api/v1/events
+router.get('/events', (req, res) => {
+  const store = db.getStore();
+  res.json({
+    success: true,
+    data: store.events
+  });
+});
+
+// GET /api/v1/activities
+router.get('/activities', (req, res) => {
+  res.json({
+    success: true,
+    data: [
+      { id: 1, title: 'Drill & March-Past', category: 'drill', frequency: 'Weekly' },
+      { id: 2, title: 'Guard of Honour', category: 'ceremony', frequency: 'Special Occasions' },
+      { id: 3, title: 'Annual Training Camps (ATC)', category: 'camp', frequency: 'Annual' },
+      { id: 4, title: 'Disaster Relief & Flood Outreach', category: 'volunteer', frequency: 'As needed' }
+    ]
+  });
+});
+
+// GET /api/v1/platoons
+router.get('/platoons', (req, res) => {
+  res.json({
+    success: true,
+    data: [
+      { id: 1, name: 'Platoon 1', type: 'Male Cadets', status: 'active' },
+      { id: 2, name: 'Platoon 2', type: 'Female Cadets', status: 'active' }
+    ]
+  });
+});
+
+// GET /api/v1/achievements
+router.get('/achievements', (req, res) => {
+  res.json({
+    success: true,
+    data: [
+      { id: 1, title: 'Best March-Past Trophy — Mainamati Battalion', year: 2025, status: 'verified' },
+      { id: 2, title: 'Marksman Commendation Award', year: 2025, status: 'verified' },
+      { id: 3, title: 'Distinguished Volunteerism Citation', year: 2024, status: 'verified' }
+    ]
+  });
+});
+
+// GET /api/v1/albums
+router.get('/albums', (req, res) => {
+  res.json({
+    success: true,
+    data: [
+      { id: 1, title: 'Platoon Drill Session', count: 12, cover: 'assets/media/nstu-bncc-hero-poster.webp' },
+      { id: 2, title: 'Guard of Honour Ceremonial Parade', count: 8, cover: 'assets/media/candidate_frame_1s.jpg' },
+      { id: 3, title: 'ATC Camp Field Craft & Briefing', count: 15, cover: 'assets/media/candidate_frame_5s.jpg' }
+    ]
+  });
+});
+
+// GET /api/v1/recruitment
+router.get('/recruitment', (req, res) => {
+  res.json({
+    success: true,
+    data: {
+      status: 'open',
+      session: '2026-2027',
+      target: '1st Year Undergraduate Students',
+      platoons: ['Platoon 1 (Male)', 'Platoon 2 (Female)']
+    }
+  });
+});
+
+// POST /api/v1/contact
+router.post('/contact', (req, res) => {
+  const { sender_name, sender_email, subject, message } = req.body;
+
+  if (!sender_name || !sender_email || !subject || !message) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'All contact fields are mandatory.' }
+    });
+  }
+
+  // Basic email pattern check
+  if (!sender_email.includes('@')) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Invalid email address provided.' }
+    });
+  }
+
+  const store = db.getStore();
+  const newMsg = {
+    id: store.contact_messages.length + 1,
+    sender_name: sender_name.trim(),
+    sender_email: sender_email.trim(),
+    subject: subject.trim(),
+    message: message.trim(),
+    status: 'unread',
+    created_at: new Date().toISOString()
+  };
+
+  store.contact_messages.push(newMsg);
+
+  res.status(201).json({
+    success: true,
+    message: 'Your inquiry has been received by NSTU BNCC Administration.',
+    data: { id: newMsg.id }
+  });
+});
+
+module.exports = router;

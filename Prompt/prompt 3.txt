@@ -1,0 +1,33 @@
+Start Phase 3: Static Frontend Development.
+
+Use the approved Version 2.1 documentation and asset inventory.
+
+Build a complete, responsive NSTU BNCC homepage using only:
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+Use my provided NSTU BNCC video as the hero background asset. Reference its real file path; do not substitute a generic stock video.
+
+Requirements:
+1. Professional navigation and mobile menu.
+2. Full-width background-video hero with a dark overlay.
+3. Muted autoplay, loop, playsinline, optimized loading, and poster fallback.
+4. Reduced-motion support.
+5. Clear hero heading and recruitment/activity links.
+6. Latest notices.
+7. About NSTU BNCC.
+8. Platoon-1 and Platoon-2 introduction.
+9. Featured activities and events.
+10. Latest news and achievements.
+11. Gallery preview.
+12. Recruitment call to action.
+13. Professional footer.
+14. Responsive desktop, tablet, and mobile layouts.
+15. Accessible buttons, headings, navigation, and image alternatives.
+
+Use the provided assets where appropriate. Any unavailable images or unverified institutional facts must be clearly identified rather than invented.
+
+First show the final file structure. Then provide complete code for every file required to run the homepage. Explain where to place the video and how to run the project locally.
+
+Do not use React, a CSS framework, or backend APIs. Do not begin other public pages until I approve the homepage.

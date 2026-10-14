@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Management — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/logo.svg" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="news.html" class="admin-nav-item active">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">News &amp; Dispatches Management</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" onclick="AdminApp.openModal('newsModal')">➕ Create News Post</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">All Articles</h3>
+          <input type="text" placeholder="Filter articles..." style="padding: 0.35rem 0.75rem; border: 1px solid var(--admin-border); border-radius: 4px;">
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Published Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="newsTableBody">
+            <tr>
+              <td><strong>Cadet Rank Conferment Ceremony 2026</strong></td>
+              <td>Promotion</td>
+              <td><span class="admin-badge admin-badge--published">Published</span></td>
+              <td>2026-10-10</td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Small Arms Firing &amp; Safety Workshop</strong></td>
+              <td>Training</td>
+              <td><span class="admin-badge admin-badge--published">Published</span></td>
+              <td>2026-09-28</td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Campus-Wide Anti-Drug Awareness Rally</strong></td>
+              <td>Social</td>
+              <td><span class="admin-badge admin-badge--published">Published</span></td>
+              <td>2026-09-05</td>
+              <td>
+                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
+                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Modal -->
+  <div id="newsModal" class="admin-modal">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <h4 style="margin: 0;">Create News Article</h4>
+        <button type="button" onclick="AdminApp.closeModal('newsModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="newsCreateForm" onsubmit="event.preventDefault(); alert('Article saved successfully in system!'); AdminApp.closeModal('newsModal');">
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Article Title *</label>
+            <input type="text" class="form-control" placeholder="e.g. Annual Camp Drill Review" required>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Category *</label>
+            <select class="form-control">
+              <option value="training">Training</option>
+              <option value="promotion">Promotion</option>
+              <option value="social">Social &amp; Volunteerism</option>
+              <option value="ceremonial">Ceremonial</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Summary *</label>
+            <textarea class="form-control" style="min-height: 80px;" placeholder="Brief synopsis..." required></textarea>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Full Body Content *</label>
+            <textarea class="form-control" style="min-height: 140px;" placeholder="Detailed article content..." required></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+            <button type="button" class="btn-admin" onclick="AdminApp.closeModal('newsModal')">Cancel</button>
+            <button type="submit" class="btn-admin btn-admin-gold">Save &amp; Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

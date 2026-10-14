@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact NSTU BNCC - Official communication desk, campus location, and direct inquiry form.">
+  <title>Contact Us — NSTU BNCC</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="NSTU BNCC Logo" class="brand-logo" width="48" height="48">
+        <div class="brand-meta">
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing • Platoon 1 &amp; 2</span>
+        </div>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="news.html" class="nav-link">News</a></li>
+          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+      <div class="container">
+        <span class="section-pretitle" style="color: var(--gold-400);">Official Desk</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Contact &amp; Inquiries</h1>
+        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Connect with the NSTU BNCC Platoon leadership, training cell, or administration desk.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="gap: 3.5rem; align-items: flex-start;">
+          <!-- Contact Details Card -->
+          <div>
+            <span class="section-pretitle">Headquarters Desk</span>
+            <h2 style="margin-bottom: 1.25rem;">Platoon Office Location</h2>
+            <p>
+              For recruitment questions, drill attendance queries, official communications, and verified certifications, visit our platoon office during scheduled hours.
+            </p>
+
+            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+              <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                  📍
+                </div>
+                <div>
+                  <h4 style="margin: 0 0 0.25rem 0;">Campus Location</h4>
+                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
+                    NSTU BNCC Room, Student Activity Center,<br>
+                    Noakhali Science and Technology University,<br>
+                    Sonapur, Noakhali-3814, Bangladesh.
+                  </p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                  ✉️
+                </div>
+                <div>
+                  <h4 style="margin: 0 0 0.25rem 0;">Official Email</h4>
+                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
+                    <a href="mailto:bncc@nstu.edu.bd">bncc@nstu.edu.bd</a> (Official Institutional Inbox)
+                  </p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                  ⏰
+                </div>
+                <div>
+                  <h4 style="margin: 0 0 0.25rem 0;">Office Hours</h4>
+                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
+                    Sunday – Thursday: 09:00 AM – 04:00 PM<br>
+                    Friday &amp; Saturday: Field Drills &amp; Parades
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="card" style="padding: 2.25rem;">
+            <h3 style="margin-bottom: 0.5rem; color: var(--navy-900);">Send an Inquiry Message</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+              Submit your inquiry directly to our platoon administrative desk.
+            </p>
+
+            <div id="contactStatus"></div>
+
+            <form id="nstuContactForm" novalidate>
+              <div class="form-group">
+                <label for="sender_name" class="form-label">Full Name *</label>
+                <input type="text" id="sender_name" name="sender_name" class="form-control" placeholder="e.g. Cadet Candidate Rahim" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sender_email" class="form-label">Email Address *</label>
+                <input type="email" id="sender_email" name="sender_email" class="form-control" placeholder="e.g. student@nstu.edu.bd" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject *</label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Recruitment Inquiry 2026" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Your Message *</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Write your message or inquiry here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold" style="width: 100%;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

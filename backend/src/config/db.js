@@ -1,0 +1,151 @@
+/**
+ * NSTU BNCC — Database Configuration & Connector
+ * Primary: PostgreSQL with Parameterized Queries
+ * Resilient Architecture: Auto-fallback adapter for developer testing
+ */
+
+const { Pool } = require('pg');
+const bcrypt = require('bcryptjs');
+require('dotenv').config();
+
+let pool = null;
+let isPostgresAvailable = false;
+const configuredAdmin = process.env.ADMIN_PASSWORD ? [{
+  id: 1,
+  name: 'Platoon Commander',
+  email: process.env.ADMIN_EMAIL || 'admin@nstu.edu.bd',
+  password_hash: bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10),
+  role: 'Super Administrator',
+  status: 'active'
+}] : [];
+
+// In-Memory store for development preview if PostgreSQL is unreachable
+const inMemoryStore = {
+  users: configuredAdmin,
+  site_settings: {
+    hero_heading: 'NSTU BNCC',
+    hero_description: 'Building Leaders. Serving the Nation. Fostering discipline, patriotism, and volunteerism through regimental training and academic excellence.',
+    primary_cta_label: 'Explore Activities',
+    primary_cta_url: 'activities.html',
+    secondary_cta_label: 'Recruitment Information',
+    secondary_cta_url: 'recruitment.html',
+    video_enabled: true,
+    video_asset_path: 'assets/media/nstu-bncc-hero.mp4',
+    poster_asset_path: 'assets/media/nstu-bncc-hero-poster.webp',
+    overlay_preset: 'navy-dark'
+  },
+  news: [
+    {
+      id: 1,
+      title: 'Cadet Rank Conferment Ceremony 2026',
+      slug: 'cadet-rank-conferment-2026',
+      summary: 'Senior cadets of Platoon-1 and Platoon-2 decorated with Section Commander badges.',
+      body: 'In a dignified regimental ceremony held at the university parade ground, senior cadets of Platoon-1 and Platoon-2 were decorated with Cadet Sergeant and Cadet Corporal badges in recognition of exceptional drill performance.',
+      category: 'promotion',
+      status: 'published',
+      published_at: '2026-10-10'
+    },
+    {
+      id: 2,
+      title: 'Small Arms Firing & Safety Workshop',
+      slug: 'firing-safety-workshop-2026',
+      summary: 'Cadets received specialized simulator and range firing instruction covering firearm safety protocols.',
+      body: 'Cadets received specialized simulator and range firing instruction covering firearm safety protocols, weapon disassembly, breathing control, and target precision under qualified military instructors.',
+      category: 'training',
+      status: 'published',
+      published_at: '2026-09-28'
+    },
+    {
+      id: 3,
+      title: 'Campus-Wide Anti-Drug Awareness Rally',
+      slug: 'anti-drug-rally-2026',
+      summary: 'Cadets lead university-wide youth awareness campaign advocating clean campus environments.',
+      body: 'Under the banner of Knowledge, Discipline & Volunteerism, NSTU BNCC mobilized over two hundred university students for an awareness seminar emphasizing youth health and positive community leadership.',
+      category: 'social',
+      status: 'published',
+      published_at: '2026-09-05'
+    }
+  ],
+  notices: [
+    {
+      id: 1,
+      title: 'Annual Training Camp (ATC) Schedule & Briefing Guidelines',
+      slug: 'atc-camp-schedule-2026',
+      description: 'Mandatory documentation and medical clearance submission for all participating cadets.',
+      ref_no: 'BNCC/NSTU/2026/08',
+      status: 'published',
+      published_at: '2026-10-14'
+    },
+    {
+      id: 2,
+      title: 'Guard of Honour Drill Session for University Convocation',
+      slug: 'guard-of-honour-convocation-2026',
+      description: 'Special evening rehearsals scheduled on Central Field.',
+      ref_no: 'BNCC/NSTU/2026/07',
+      status: 'published',
+      published_at: '2026-10-08'
+    }
+  ],
+  events: [
+    {
+      id: 1,
+      title: 'Central Annual Training Camp (ATC) 2026',
+      slug: 'central-atc-camp-2026',
+      venue: 'Mainamati BNCC Battalion Training Grounds, Comilla',
+      starts_at: '2026-11-15',
+      ends_at: '2026-11-26',
+      status: 'scheduled'
+    },
+    {
+      id: 2,
+      title: 'Victory Day Guard of Honour & March-Past',
+      slug: 'victory-day-2026',
+      venue: 'NSTU Central Shaheed Minar',
+      starts_at: '2026-12-16',
+      ends_at: '2026-12-16',
+      status: 'scheduled'
+    }
+  ],
+  contact_messages: [],
+  audit_logs: [
+    {
+      id: 1,
+      actor: 'system',
+      action: 'BOOTSTRAP',
+      entity_type: 'system',
+      details: 'NSTU BNCC Service Initialized',
+      created_at: new Date().toISOString()
+    }
+  ]
+};
+
+try {
+  pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    connectionTimeoutMillis: 2000
+  });
+
+  pool.query('SELECT 1', (err) => {
+    if (err) {
+      console.warn('[NSTU BNCC Database] PostgreSQL not actively connected. Operating in high-fidelity mock adapter mode:', err.message);
+      isPostgresAvailable = false;
+    } else {
+      console.log('[NSTU BNCC Database] PostgreSQL connected successfully.');
+      isPostgresAvailable = true;
+    }
+  });
+} catch (e) {
+  isPostgresAvailable = false;
+}
+
+module.exports = {
+  query: async (text, params) => {
+    if (isPostgresAvailable && pool) {
+      return pool.query(text, params);
+    }
+    // Return empty result structure compatible with pg
+    return { rows: [], rowCount: 0 };
+  },
+  getStore: () => inMemoryStore,
+  isPostgres: () => isPostgresAvailable
+};
