@@ -1,0 +1,6 @@
+# Ignore backend from Vercel static build
+backend/
+Prompt/
+docs/
+.venv/
+NSTU BNCC srs.pdf
