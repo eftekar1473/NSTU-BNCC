@@ -1,9 +1,43 @@
-.venv/
+# Dependency Directories
+node_modules/
 **/node_modules/
-backend/.env
-backend/uploads/*
-!backend/uploads/.gitkeep
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Environment Variables & Secrets (CRITICAL: NEVER COMMIT REAL SECRETS)
+.env
+.env.*
+*.env
+backend/.env
+backend/.env.local
+backend/.env.production
+
+# Keep template/example files tracked
+!.env.example
+!backend/.env.example
+
+# Media Uploads / User Submissions
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & Debugging
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel & Deployment Cache
+.vercel/
+.next/
+dist/
+build/
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
