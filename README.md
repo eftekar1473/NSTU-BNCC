@@ -107,7 +107,7 @@ NSTU BNCC/
 │   └── assets/
 │       ├── css/ (main.css, admin.css)
 │       ├── js/  (main.js, hero-video.js, admin.js)
-│       ├── images/ (logo.svg)
+│       ├── images/ (bncc.png)
 │       └── media/  (nstu-bncc-hero.mp4, nstu-bncc-hero-poster.webp)
 ├── backend/
 │   ├── src/
