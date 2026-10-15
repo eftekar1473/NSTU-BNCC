@@ -1,4 +1,14 @@
 {
   "buildCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://nstu-bncc-backend.onrender.com/api/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://nstu-bncc-backend.onrender.com/uploads/$1"
+    }
+  ]
 }
