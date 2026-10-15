@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About NSTU BNCC - Learn about our mission, vision, history, and leadership at Noakhali Science and Technology University.">
+  <meta name="description" content="About NSTU BNCC - Explore our institutional overview, history, motto, spirit, objectives, and roles at Noakhali Science and Technology University.">
   <title>About Us — NSTU BNCC</title>
   <link rel="icon" type="image/png" href="assets/icons/bncc.png">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -11,22 +11,47 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Header -->
+  <!-- Top Announcement Ticker -->
+  <aside class="top-notice-ticker" aria-label="Official Announcements">
+    <div class="container ticker-content">
+      <span class="ticker-badge">Notice</span>
+      <p class="ticker-text">
+        <a href="notices.html"><strong>Annual Training Camp (ATC) 2026:</strong> Documentation and medical clearance submission guidelines are now active.</a>
+      </p>
+    </div>
+  </aside>
+
+  <!-- Site Header & Main Navigation with About Dropdown -->
   <header class="site-header" role="banner">
     <div class="container header-wrapper">
       <a href="index.html" class="brand-link" aria-label="NSTU BNCC Home">
         <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
         <div>
           <span class="brand-title">NSTU BNCC</span>
-          <span class="brand-subtitle">Army Wing </span>
+          <span class="brand-subtitle">Army Wing</span>
         </div>
       </a>
 
-      <!-- Compact, Clean Navigation -->
+      <!-- Primary Navigation -->
       <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link active">About</a></li>
+
+          <!-- About Dropdown Menu (6 Required Items) -->
+          <li class="nav-item nav-item--dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle active" id="aboutDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              About <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <li><a href="about.html#glance" class="dropdown-link">BNCC at a Glance</a></li>
+              <li><a href="about.html#history" class="dropdown-link">History of BNCC</a></li>
+              <li><a href="about.html#motto-values" class="dropdown-link">Motto &amp; Core Values</a></li>
+              <li><a href="about.html#spirit" class="dropdown-link">Spirit of BNCC</a></li>
+              <li><a href="about.html#objectives" class="dropdown-link">Objective of BNCC</a></li>
+              <li><a href="about.html#roles-responsibilities" class="dropdown-link">Roles &amp; Responsibilities</a></li>
+            </ul>
+          </li>
+
           <li><a href="platoons.html" class="nav-link">Platoons</a></li>
           <li><a href="activities.html" class="nav-link">Activities</a></li>
           <li><a href="events.html" class="nav-link">Events</a></li>
@@ -41,112 +66,560 @@
 
       <!-- Mobile Hamburger Button -->
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        ☰
+        &#9776;
       </button>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Breadcrumb & Page Banner -->
-    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+    <!-- Breadcrumb & Page Banner Area -->
+    <section class="section section--dark" style="padding: 3.5rem 0 2.5rem 0; text-align: center;">
       <div class="container">
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">&gt;</span>
+          <span class="breadcrumb-current">About NSTU BNCC</span>
+        </nav>
         <span class="section-pretitle" style="color: var(--gold-400);">Institutional Background</span>
-        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">About NSTU BNCC</h1>
-        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Dedicated to fostering leadership, national discipline, and volunteer service among students.</p>
+        <h1 style="color: #ffffff; margin-bottom: 0.75rem;">About NSTU BNCC</h1>
+        <p style="color: #cbd5e1; max-width: 660px; margin: 0 auto; font-size: 1.05rem;">
+          Dedicated to fostering second-line defense readiness, regimental discipline, and selfless community service at Noakhali Science and Technology University.
+        </p>
       </div>
     </section>
 
-    <!-- Mission, Vision & Values -->
-    <section class="section">
-      <div class="container">
-        <div class="grid grid-3">
-          <div class="card" style="padding: 2rem;">
-            <div style="font-size: 2rem; color: var(--gold-500); margin-bottom: 0.75rem;">🎖️</div>
-            <h3 style="color: var(--navy-900);">Our Mission</h3>
-            <p style="color: var(--text-body);">To train university students with high moral character, patriotic zeal, and leadership qualities through rigorous regimental drills and civic programs.</p>
-          </div>
-          <div class="card" style="padding: 2rem;">
-            <div style="font-size: 2rem; color: var(--gold-500); margin-bottom: 0.75rem;">🎯</div>
-            <h3 style="color: var(--navy-900);">Our Vision</h3>
-            <p style="color: var(--text-body);">To serve as the backbone of second-line defense and exemplary citizen leadership for Bangladesh in both peace and emergency.</p>
-          </div>
-          <div class="card" style="padding: 2rem;">
-            <div style="font-size: 2rem; color: var(--gold-500); margin-bottom: 0.75rem;">⚖️</div>
-            <h3 style="color: var(--navy-900);">Core Motto</h3>
-            <p style="color: var(--text-body);"><em>"Knowledge, Discipline &amp; Volunteerism"</em> — guiding principles shaping every drill, ceremony, and community outreach.</p>
-          </div>
-        </div>
+    <!-- Sticky In-Page Navigation Bar for Rapid Section Jumping -->
+    <nav class="about-subnav" aria-label="About Sections Navigation">
+      <div class="container about-subnav__container">
+        <a href="#glance" class="subnav-pill active">BNCC at a Glance</a>
+        <a href="#history" class="subnav-pill">History of BNCC</a>
+        <a href="#motto-values" class="subnav-pill">Motto &amp; Core Values</a>
+        <a href="#spirit" class="subnav-pill">Spirit of BNCC</a>
+        <a href="#objectives" class="subnav-pill">Objective of BNCC</a>
+        <a href="#roles-responsibilities" class="subnav-pill">Roles &amp; Responsibilities</a>
       </div>
-    </section>
+    </nav>
 
-    <!-- History & Institutional Affiliation -->
-    <section class="section section--muted">
-      <div class="container">
-        <div class="grid grid-2" style="align-items: center; gap: 3rem;">
-          <div>
-            <span class="section-pretitle">Regimental Roots</span>
-            <h2>History &amp; Organization</h2>
-            <p>
-              NSTU BNCC was established to integrate Noakhali Science and Technology University into the esteemed ranks of the Bangladesh National Cadet Corps (Army Wing).
-            </p>
-            <p>
-              Operating under the designated regional Battalion (Mainamati Battalion), the organization oversees two energetic platoons: <strong>Platoon-1</strong> for male cadets and <strong>Platoon-2</strong> for female cadets. 
-            </p>
-            <p>
-              Our cadets regularly participate in Central Annual Training Camps (ATC), National Day parades, university guard of honour ceremonies, and vital community disaster relief.
-            </p>
-            <div style="margin-top: 1.5rem; background: #ffffff; padding: 1rem 1.5rem; border-left: 4px solid var(--gold-500); border-radius: var(--radius-sm);">
-              <strong>Official Affiliation Note:</strong> Operates in coordination with the Proctorial Body of NSTU and Bangladesh National Cadet Corps Headquarters, Dhaka.
-            </div>
-          </div>
-          <div>
-            <img src="assets/media/nstu-bncc-hero-poster.webp" alt="NSTU BNCC historical training" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border-strong);">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Organizational Chart / Leadership Principles -->
-    <section class="section">
+    <!-- ======================================================================
+         SECTION 1: BNCC AT A GLANCE
+         ====================================================================== -->
+    <section id="glance" class="section about-section-block">
       <div class="container">
         <div class="section-header">
-          <span class="section-pretitle">Chain of Command</span>
-          <h2 class="section-title">Leadership &amp; Governance</h2>
-          <p class="section-subtitle">Governed by university appointed Professor Under Officers (PUO) and military instructional staff.</p>
+          <span class="section-pretitle">Institutional Overview</span>
+          <h2 class="section-title">BNCC at a Glance</h2>
+          <p class="section-subtitle">A premier youth defense and leadership contingent of Noakhali Science and Technology University.</p>
         </div>
 
-        <div class="grid grid-3">
-          <div class="card" style="text-align: center; padding: 2rem;">
-            <div style="width: 80px; height: 80px; background: var(--navy-800); color: var(--gold-400); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.25rem auto; border: 2px solid var(--gold-500);">
-              🏛️
+        <!-- 3 Highlight Metric Cards -->
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon">&#127963;</div>
+            <div class="stat-number">Mainamati</div>
+            <div class="stat-label">25 BNCC Battalion (Comilla Region)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#127894;</div>
+            <div class="stat-number">2 Platoons</div>
+            <div class="stat-label">Platoon-1 (Male) &amp; Platoon-2 (Female)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#128101;</div>
+            <div class="stat-number">100+ Cadets*</div>
+            <div class="stat-label">Active Corps Strength (*Pending confirmation)</div>
+          </div>
+        </div>
+
+        <!-- Two-Column Narrative & Verified Media Frame -->
+        <div class="about-two-col">
+          <div>
+            <h3 style="color: #ffffff; margin-bottom: 1rem;">Committed to Character, Discipline &amp; Defense</h3>
+            <p>
+              The Bangladesh National Cadet Corps (BNCC) at Noakhali Science and Technology University (NSTU) operates as an elite student contingent under the Army Wing. Operating in liaison with the Proctorial Body of NSTU and Bangladesh National Cadet Corps Headquarters (Dhaka), our contingent prepares university students for second-line defense, emergency relief, and leadership in civil life.
+            </p>
+            <p>
+              Cadets engage in weekly regimental drills, physical training, marksmanship practice, map reading, and community service initiatives. The contingent plays a central role during state ceremonies, university convocations, and disaster response across the southern coastal belt of Bangladesh.
+            </p>
+
+            <ul class="about-meta-list">
+              <li class="about-meta-item">
+                <strong>University Authority:</strong>
+                <span>Under the Patronage of the Vice-Chancellor &amp; Proctorial Body, NSTU</span>
+              </li>
+              <li class="about-meta-item">
+                <strong>Regional Formation:</strong>
+                <span>Mainamati Battalion (25 BNCC Battalion)</span>
+              </li>
+              <li class="about-meta-item">
+                <strong>National Headquarters:</strong>
+                <span>Sector-6, Uttara, Dhaka-1230</span>
+              </li>
+              <li class="about-meta-item">
+                <strong>Cadet Structure:</strong>
+                <span>Platoon-1 (Male Cadets) and Platoon-2 (Female Cadets)</span>
+              </li>
+            </ul>
+
+            <div class="verification-box">
+              <span class="verification-badge">Verification Note</span>
+              Active cadet muster rolls and designated cadet strength are maintained under platoon records; numerical tallies will be updated upon official administrative confirmation.
             </div>
-            <h4>Patron &amp; University Authority</h4>
-            <p class="card__excerpt" style="font-size: 0.88rem;">Vice Chancellor &amp; Proctorial Committee, Noakhali Science and Technology University.</p>
           </div>
 
-          <div class="card" style="text-align: center; padding: 2rem;">
-            <div style="width: 80px; height: 80px; background: var(--navy-800); color: var(--gold-400); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.25rem auto; border: 2px solid var(--gold-500);">
-              ⭐
+          <div>
+            <div class="about-image-frame">
+              <img src="assets/media/candidate_frame_3s.jpg" alt="NSTU BNCC cadets in regimental drill formation" width="600" height="400" loading="lazy">
+              <div class="about-image-caption">
+                <span>&#128247;</span> NSTU BNCC Cadets during Regimental Activity
+              </div>
             </div>
-            <h4>Platoon Commander (PUO / CUO)</h4>
-            <p class="card__excerpt" style="font-size: 0.88rem;">Appointed faculty members responsible for Platoon-1 and Platoon-2 regimental governance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: HISTORY OF BNCC
+         ====================================================================== -->
+    <section id="history" class="section section--muted about-section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pretitle">Heritage &amp; Evolution</span>
+          <h2 class="section-title">History of BNCC</h2>
+          <p class="section-subtitle">Tracing the historic legacy of cadet corps in Bangladesh and the inception of the NSTU contingent.</p>
+        </div>
+
+        <div class="grid grid-2" style="gap: 2.5rem; margin-bottom: 2.5rem;">
+          <div class="card" style="padding: 2rem;">
+            <div style="font-size: 1.5rem; color: var(--gold-400); margin-bottom: 0.75rem;">&#127963; National BNCC Heritage</div>
+            <p>
+              Cadet training in Bangladesh traces back to 1923, when the University Officers Training Corps (UOTC) was instituted at the University of Dhaka under the Indian Territorial Forces Act. Reorganized into the Pakistan National Cadet Corps in 1948, cadet formations expanded across major educational colleges.
+            </p>
+            <p>
+              During the 1971 Liberation War of Bangladesh, cadets displayed heroic courage, joining the freedom fighters and making supreme sacrifices for the sovereignty of Bangladesh. In 1979, the Bangladesh National Cadet Corps was formally constituted by the Government of Bangladesh under the BNCC Act, creating the tri-service Army, Navy, and Air Wing organization seen today.
+            </p>
           </div>
 
-          <div class="card" style="text-align: center; padding: 2rem;">
-            <div style="width: 80px; height: 80px; background: var(--navy-800); color: var(--gold-400); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.25rem auto; border: 2px solid var(--gold-500);">
-              🛡️
+          <div class="card" style="padding: 2rem;">
+            <div style="font-size: 1.5rem; color: var(--gold-400); margin-bottom: 0.75rem;">&#127894; NSTU BNCC Platoon Legacy</div>
+            <p>
+              Following the founding of Noakhali Science and Technology University in 2005, the university administration recognized the necessity of nurturing disciplined, civic-minded leaders through regimental cadet training.
+            </p>
+            <p>
+              The NSTU BNCC contingent was initiated under the Mainamati Battalion, commencing with Platoon-1 (Male cadets) and subsequently incorporating Platoon-2 (Female cadets). Over the years, NSTU cadets have earned commendations in national parades, Central Annual Training Camps (ATC), and university guard of honour ceremonies.
+            </p>
+            <div class="verification-box" style="margin-top: 1rem;">
+              <span class="verification-badge">Archive Record</span>
+              Original university syndicate charter dates for NSTU BNCC are being compiled from official archives.
             </div>
-            <h4>Cadet Non-Commissioned Officers</h4>
-            <p class="card__excerpt" style="font-size: 0.88rem;">Cadet Sergeants, Corporals, and Section Leaders overseeing daily drills and mentorship.</p>
+          </div>
+        </div>
+
+        <!-- Key Milestones Timeline -->
+        <h3 style="text-align: center; color: #ffffff; margin-top: 2rem; margin-bottom: 1.5rem;">Key Historical Milestones</h3>
+        <div class="milestone-timeline">
+
+          <div class="milestone-item">
+            <div class="milestone-node"></div>
+            <div class="milestone-card">
+              <span class="milestone-year-badge">1923</span>
+              <h4 class="milestone-title">University Officers Training Corps (UOTC) Established</h4>
+              <p class="milestone-desc">Military training for university students initiated under the Indian Territorial Forces Act at Dhaka University.</p>
+            </div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="milestone-node"></div>
+            <div class="milestone-card">
+              <span class="milestone-year-badge">1971</span>
+              <h4 class="milestone-title">Heroic Role in the Liberation War of Bangladesh</h4>
+              <p class="milestone-desc">Cadets and officers joined the armed struggle for independence, rendering supreme sacrifices as freedom fighters.</p>
+            </div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="milestone-node"></div>
+            <div class="milestone-card">
+              <span class="milestone-year-badge">1979</span>
+              <h4 class="milestone-title">Enactment of the BNCC Act</h4>
+              <p class="milestone-desc">The Government of Bangladesh formally unified cadet organizations under the landmark Bangladesh National Cadet Corps Act.</p>
+            </div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="milestone-node"></div>
+            <div class="milestone-card">
+              <span class="milestone-year-badge">2005</span>
+              <h4 class="milestone-title">Establishment of NSTU</h4>
+              <p class="milestone-desc">Noakhali Science and Technology University founded to advance coastal and technological higher education.</p>
+            </div>
+          </div>
+
+          <div class="milestone-item">
+            <div class="milestone-node"></div>
+            <div class="milestone-card">
+              <span class="milestone-year-badge">Platoon Inception*</span>
+              <h4 class="milestone-title">Induction of NSTU BNCC Contingent</h4>
+              <p class="milestone-desc">Commencement of Platoon-1 (Male) and subsequent creation of Platoon-2 (Female) under Mainamati Battalion (*Specific charter year pending confirmation).</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: MOTTO & CORE VALUES
+         ====================================================================== -->
+    <section id="motto-values" class="section about-section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pretitle">Ethical Foundation</span>
+          <h2 class="section-title">Motto &amp; Core Values</h2>
+          <p class="section-subtitle">The bedrock of cadet character, regimental honor, and service to humanity.</p>
+        </div>
+
+        <!-- Featured Gold Motto Showcase Banner -->
+        <div class="motto-banner">
+          <div class="motto-emblem">&#11088;</div>
+          <div class="motto-heading-bengali">জ্ঞান ও শৃঙ্খলা</div>
+          <div class="motto-heading-english">Knowledge &amp; Discipline</div>
+          <p class="motto-desc">
+            The official motto serves as an eternal compass for every cadet, harmonizing intellectual enlightenment, uncompromising regimental discipline, and dedicated volunteerism in service to Bangladesh.
+          </p>
+          <div style="margin-top: 1.25rem;">
+            <span class="verification-badge">Proposed Contingent Tagline</span>
+            <span style="font-size: 0.85rem; color: var(--gold-300);">"Knowledge, Discipline &amp; Volunteerism" (Pending formal organizational ratification)</span>
+          </div>
+        </div>
+
+        <!-- 4 Core Value Cards -->
+        <div class="values-grid">
+
+          <div class="value-card">
+            <div class="value-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3 class="value-title">Discipline</h3>
+            <div class="value-subtitle">শৃঙ্খলা</div>
+            <p class="value-desc">Punctuality, respect for military hierarchy, adherence to orders, and self-restraint both on and off the drill ground.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            </div>
+            <h3 class="value-title">Knowledge</h3>
+            <div class="value-subtitle">জ্ঞান</div>
+            <p class="value-desc">Pursuit of academic rigor, mastering tactical fieldcraft, critical thinking, and civic awareness to lead responsibly.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <h3 class="value-title">Volunteerism</h3>
+            <div class="value-subtitle">স্বেচ্ছাসেবী মনোভাব</div>
+            <p class="value-desc">Altruistic readiness to aid the campus and the nation during coastal storms, floods, blood donation, and civic emergencies.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <h3 class="value-title">Patriotism</h3>
+            <div class="value-subtitle">দেশপ্রেম ও একতা</div>
+            <p class="value-desc">Unwavering allegiance to the Constitution of Bangladesh, honoring the martyrs of 1971, and regimental solidarity.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: SPIRIT OF BNCC
+         ====================================================================== -->
+    <section id="spirit" class="section section--muted about-section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pretitle">Corps Ethos</span>
+          <h2 class="section-title">Spirit of BNCC</h2>
+          <p class="section-subtitle">Courage, camaraderie, and resolute readiness to serve the university and the motherland.</p>
+        </div>
+
+        <div class="about-two-col">
+          <div>
+            <div class="about-image-frame">
+              <img src="assets/media/candidate_frame_5s.jpg" alt="NSTU BNCC cadets undergoing regimental field drills" width="600" height="400" loading="lazy">
+              <div class="about-image-caption">
+                <span>&#128247;</span> Rigorous Regimental Field Training &amp; Camaraderie
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="color: #ffffff; margin-bottom: 1rem;">Forged in Hardship, United in Service</h3>
+            <p>
+              The Spirit of BNCC thrives in the courage to face rigorous mental, physical, and environmental trials with calm composure. Cadet life instills a profound sense of mutual trust, accountability, and leadership under pressure.
+            </p>
+            <p>
+              Whether braving early morning drills on the campus grounds or providing frontline relief to storm-affected coastal villagers, NSTU cadets embody selfless service without expectation of material reward.
+            </p>
+
+            <ul class="ethos-list">
+              <li class="ethos-item">
+                <span class="ethos-check">&#10003;</span>
+                <p class="ethos-text"><strong>Courage Under Adversity:</strong> Overcoming physical, mental, and logistical obstacles through resolute tenacity.</p>
+              </li>
+              <li class="ethos-item">
+                <span class="ethos-check">&#10003;</span>
+                <p class="ethos-text"><strong>Unbreakable Camaraderie:</strong> Lifelong bonds forged across Platoon-1 and Platoon-2 through shared regimental drills and camp routines.</p>
+              </li>
+              <li class="ethos-item">
+                <span class="ethos-check">&#10003;</span>
+                <p class="ethos-text"><strong>Integrity in Every Action:</strong> Exemplary personal character and ethics that earn respect both on and off duty.</p>
+              </li>
+              <li class="ethos-item">
+                <span class="ethos-check">&#10003;</span>
+                <p class="ethos-text"><strong>Devotion to National Progress:</strong> Channeling student energy toward community service, environmental care, and disaster resilience.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: OBJECTIVE OF BNCC
+         ====================================================================== -->
+    <section id="objectives" class="section about-section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pretitle">Institutional Purpose</span>
+          <h2 class="section-title">Objective of BNCC</h2>
+          <p class="section-subtitle">Directing regimental discipline toward second-line defense and youth empowerment.</p>
+        </div>
+
+        <!-- Split Mission & Vision Panels -->
+        <div class="mv-grid">
+
+          <div class="mv-panel mv-panel--mission">
+            <div class="mv-panel-header">
+              <div class="mv-panel-icon">&#127919;</div>
+              <h3 class="mv-panel-title">Our Mission</h3>
+            </div>
+            <p class="mv-panel-text">
+              To develop the youth of Noakhali Science and Technology University into disciplined, patriotic, and selfless citizens through structured military training and social programs, grooming them as exemplary leaders who will contribute to national development and stand as a trained second-line defense reserve.
+            </p>
+          </div>
+
+          <div class="mv-panel mv-panel--vision">
+            <div class="mv-panel-header">
+              <div class="mv-panel-icon">&#128065;</div>
+              <h3 class="mv-panel-title">Our Vision</h3>
+            </div>
+            <p class="mv-panel-text">
+              To be the foremost student regimental and leadership organization at NSTU, fostering cadets of exceptional moral character, physical capability, and civic devotion who serve as pillars of integrity across civil administration, the armed forces, academia, and society.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 3 Structured Objective Cards -->
+        <div class="objective-grid">
+
+          <div class="objective-card">
+            <div class="objective-card-icon">&#127894;</div>
+            <h4 class="objective-card-title">Character &amp; Leadership Formation</h4>
+            <p class="objective-card-desc">Instilling self-confidence, decision-making abilities, public composure, and moral courage through regimental commands and peer mentorship.</p>
+          </div>
+
+          <div class="objective-card">
+            <div class="objective-card-icon">&#128737;</div>
+            <h4 class="objective-card-title">Second-Line Defense Readiness</h4>
+            <p class="objective-card-desc">Imparting basic military drills, weapon familiarity, field survival tactics, and defense readiness to assist regular armed forces during national emergencies.</p>
+          </div>
+
+          <div class="objective-card">
+            <div class="objective-card-icon">&#129309;</div>
+            <h4 class="objective-card-title">Civil Defense &amp; Community Uplift</h4>
+            <p class="objective-card-desc">Mobilizing trained youth cadres for disaster response, emergency medical assistance, and humanitarian welfare across coastal Bangladesh.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: ROLES & RESPONSIBILITIES
+         ====================================================================== -->
+    <section id="roles-responsibilities" class="section section--muted about-section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pretitle">Operational Scope</span>
+          <h2 class="section-title">Roles &amp; Responsibilities</h2>
+          <p class="section-subtitle">Six core functional spheres undertaken by NSTU BNCC Cadets.</p>
+        </div>
+
+        <!-- 6-Card Responsive Grid -->
+        <div class="roles-grid">
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <h3 class="role-card-title">Guard of Honour &amp; Ceremonies</h3>
+            </div>
+            <p class="role-card-desc">
+              Presenting formal ceremonial Guards of Honour for the Chancellor, Vice-Chancellor, and visiting state dignitaries, and marching in National Day Parades on 26 March, 16 December, and 21 February.
+            </p>
+            <span class="role-badge">Ceremonial Protocol</span>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <h3 class="role-card-title">Physical Training &amp; Drill</h3>
+            </div>
+            <p class="role-card-desc">
+              Conducting weekly squad drills, parade rehearsals, physical endurance fitness (PT), obstacle course navigation, and rigorous preparation for Central Annual Training Camps (ATC).
+            </p>
+            <span class="role-badge">Military Discipline</span>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h3 class="role-card-title">Disaster Relief &amp; Rescue</h3>
+            </div>
+            <p class="role-card-desc">
+              Mobilizing as immediate first-responders during coastal cyclones, severe seasonal floods, and natural crises in the greater Noakhali and southern coastal belt.
+            </p>
+            <span class="role-badge">Emergency Response</span>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+              <h3 class="role-card-title">First Aid &amp; Health Services</h3>
+            </div>
+            <p class="role-card-desc">
+              Providing certified emergency first aid, CPR, and casualty handling during campus events and convocations, and organizing voluntary blood donation campaigns on campus.
+            </p>
+            <span class="role-badge">Civic Healthcare</span>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path></svg>
+              </div>
+              <h3 class="role-card-title">Community &amp; Social Welfare</h3>
+            </div>
+            <p class="role-card-desc">
+              Spearheading annual tree plantation programs, campus cleanliness drives, anti-narcotics campaigns, and literacy and hygiene awareness programs in neighboring communities.
+            </p>
+            <span class="role-badge">Community Outreach</span>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-top">
+              <div class="role-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </div>
+              <h3 class="role-card-title">Map Reading &amp; Field Craft</h3>
+            </div>
+            <p class="role-card-desc">
+              Training in topographic map reading, prismatic compass navigation, terrain analysis, night marching, wilderness camp survival, and basic regimental equipment safety.
+            </p>
+            <span class="role-badge">Tactical Skills</span>
+          </div>
+
+        </div>
+
+        <div class="verification-box" style="margin-top: 2rem;">
+          <span class="verification-badge">Governance Note</span>
+          All functional roles are executed under the supervision of appointed university Professor Under Officers (PUOs) and military instructional staff from BNCC Headquarters.
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <span class="section-pretitle" style="color: var(--gold-400);">Step Forward</span>
+          <h2 style="color: #ffffff; margin-bottom: 1rem;">Ready to Join the Ranks?</h2>
+          <p style="color: #cbd5e1; max-width: 620px; margin: 0 auto 2rem auto;">
+            Enrolment in NSTU BNCC opens new horizons in leadership, physical endurance, and patriotic service. Explore recruitment requirements today.
+          </p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="recruitment.html" class="btn btn--primary">View Recruitment Guide</a>
+            <a href="contact.html" class="btn btn--outline">Contact Platoon Office</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link" style="margin-bottom: 1rem;">
+            <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="40" height="40">
+            <div>
+              <span class="brand-title" style="font-size: 1.15rem;">NSTU BNCC</span>
+              <span class="brand-subtitle">Army Wing</span>
+            </div>
+          </a>
+          <p>
+            Noakhali Science and Technology University BNCC Contingent, Mainamati Battalion (25 BNCC Battalion). Dedicated to building future leaders through discipline and volunteerism.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">About Corps</h3>
+          <ul class="footer-nav">
+            <li><a href="about.html#glance">BNCC at a Glance</a></li>
+            <li><a href="about.html#history">History of BNCC</a></li>
+            <li><a href="about.html#motto-values">Motto &amp; Core Values</a></li>
+            <li><a href="about.html#spirit">Spirit of BNCC</a></li>
+            <li><a href="about.html#objectives">Objective of BNCC</a></li>
+            <li><a href="about.html#roles-responsibilities">Roles &amp; Responsibilities</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Cadet Corner</h3>
+          <ul class="footer-nav">
+            <li><a href="platoons.html">Platoon-1 &amp; Platoon-2</a></li>
+            <li><a href="activities.html">Training Modules</a></li>
+            <li><a href="events.html">Camps &amp; Parades</a></li>
+            <li><a href="achievements.html">Honours &amp; Awards</a></li>
+            <li><a href="recruitment.html">Enrolment Process</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Administration</h3>
+          <ul class="footer-nav">
+            <li><a href="notices.html">Official Circulars</a></li>
+            <li><a href="news.html">News &amp; Bulletins</a></li>
+            <li><a href="contact.html">Platoon Headquarters</a></li>
+            <li><a href="admin/login.html">CMS Portal Login</a></li>
+          </ul>
+        </div>
+      </div>
+
       <div class="footer-bottom">
         <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
         <div class="footer-bottom-links">

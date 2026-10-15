@@ -24,7 +24,19 @@
       <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item nav-item--dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle" id="aboutDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              About <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <li><a href="about.html#glance" class="dropdown-link">BNCC at a Glance</a></li>
+              <li><a href="about.html#history" class="dropdown-link">History of BNCC</a></li>
+              <li><a href="about.html#motto-values" class="dropdown-link">Motto &amp; Core Values</a></li>
+              <li><a href="about.html#spirit" class="dropdown-link">Spirit of BNCC</a></li>
+              <li><a href="about.html#objectives" class="dropdown-link">Objective of BNCC</a></li>
+              <li><a href="about.html#roles-responsibilities" class="dropdown-link">Roles &amp; Responsibilities</a></li>
+            </ul>
+          </li>
           <li><a href="platoons.html" class="nav-link">Platoons</a></li>
           <li><a href="activities.html" class="nav-link">Activities</a></li>
           <li><a href="events.html" class="nav-link">Events</a></li>

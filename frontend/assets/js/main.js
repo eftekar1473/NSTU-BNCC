@@ -27,6 +27,61 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1.1 Dropdown Menu Accessibility & Mobile Toggle
+  const dropdownItems = document.querySelectorAll('.nav-item--dropdown');
+
+  dropdownItems.forEach((dropdown) => {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+
+    if (!toggle || !menu) return;
+
+    // Toggle on click (essential for mobile & touch, and toggles on desktop if clicked)
+    toggle.addEventListener('click', (e) => {
+      const isMobile = window.innerWidth <= 1024 || (mainNav && mainNav.classList.contains('is-open'));
+      if (isMobile) {
+        e.preventDefault();
+        const isOpen = dropdown.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen);
+      }
+    });
+
+    // Keyboard accessibility for desktop
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        dropdown.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        const firstLink = menu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      } else if (e.key === 'Escape') {
+        dropdown.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+
+    // Close on Escape from within the menu
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  });
+
+  // Close open dropdowns when clicking outside
+  document.addEventListener('click', (e) => {
+    dropdownItems.forEach((dropdown) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('is-open');
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
   // 2. Active Link Auto-Highlight
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   const navLinks = document.querySelectorAll('.nav-link');
@@ -37,6 +92,63 @@ document.addEventListener('DOMContentLoaded', () => {
       link.classList.add('active');
     }
   });
+
+  // If on about.html or any of its sections, ensure the About parent link is marked active
+  if (currentPath === 'about.html') {
+    const aboutParent = document.querySelector('.nav-item--dropdown .dropdown-toggle');
+    if (aboutParent) aboutParent.classList.add('active');
+  }
+
+  // 2.1 About Page In-Page Scroll-Spy & Subnav Pill Sync
+  const aboutSubnav = document.querySelector('.about-subnav');
+  const subnavPills = document.querySelectorAll('.subnav-pill');
+  const aboutSections = document.querySelectorAll('.about-section-block');
+
+  if (aboutSubnav && aboutSections.length > 0 && subnavPills.length > 0) {
+    const updateActiveSection = () => {
+      const scrollPos = window.scrollY + 140; // Offset for sticky headers
+      let currentSectionId = '';
+
+      aboutSections.forEach((section) => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+
+      if (!currentSectionId && window.scrollY < 200 && aboutSections[0]) {
+        currentSectionId = aboutSections[0].getAttribute('id');
+      }
+
+      if (currentSectionId) {
+        subnavPills.forEach((pill) => {
+          const pillHref = pill.getAttribute('href');
+          if (pillHref === `#${currentSectionId}`) {
+            pill.classList.add('active');
+            // Scroll pill into view smoothly in subnav if overflowing
+            pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          } else {
+            pill.classList.remove('active');
+          }
+        });
+
+        // Also update dropdown link active state
+        const dropdownLinks = document.querySelectorAll('.dropdown-link');
+        dropdownLinks.forEach((dLink) => {
+          const dHref = dLink.getAttribute('href');
+          if (dHref && dHref.includes(`#${currentSectionId}`)) {
+            dLink.classList.add('active');
+          } else {
+            dLink.classList.remove('active');
+          }
+        });
+      }
+    };
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    updateActiveSection(); // Run on initial load
+  }
 
   // 3. Lightbox Modal Controller for Gallery & Media
   const modalBackdrop = document.getElementById('mediaModal');
