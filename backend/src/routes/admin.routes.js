@@ -141,6 +141,80 @@ router.post('/notices', (req, res) => {
   });
 });
 
+// DELETE /api/v1/admin/notices/:id
+router.delete('/notices/:id', (req, res) => {
+  const store = db.getStore();
+  const id = parseInt(req.params.id, 10);
+  const idx = store.notices.findIndex((n) => n.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Notice not found.' }
+    });
+  }
+
+  store.notices.splice(idx, 1);
+  res.json({
+    success: true,
+    message: 'Notice deleted successfully.'
+  });
+});
+
+// POST /api/v1/admin/events
+router.post('/events', (req, res) => {
+  const { title, venue, starts_at, ends_at, description, status } = req.body;
+
+  if (!title || !venue || !starts_at) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Event title, venue, and start date are required.' }
+    });
+  }
+
+  const store = db.getStore();
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+  const newEvent = {
+    id: store.events.length + 1,
+    title: title.trim(),
+    slug,
+    venue: venue.trim(),
+    starts_at: starts_at.trim(),
+    ends_at: (ends_at || starts_at).trim(),
+    description: (description || '').trim(),
+    status: status || 'scheduled'
+  };
+
+  store.events.push(newEvent);
+
+  res.status(201).json({
+    success: true,
+    message: 'Event scheduled successfully.',
+    data: newEvent
+  });
+});
+
+// DELETE /api/v1/admin/events/:id
+router.delete('/events/:id', (req, res) => {
+  const store = db.getStore();
+  const id = parseInt(req.params.id, 10);
+  const idx = store.events.findIndex((e) => e.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Event not found.' }
+    });
+  }
+
+  store.events.splice(idx, 1);
+  res.json({
+    success: true,
+    message: 'Event deleted successfully.'
+  });
+});
+
 // POST /api/v1/admin/media (Upload endpoint)
 router.post('/media', upload.single('media_file'), (req, res) => {
   if (!req.file) {

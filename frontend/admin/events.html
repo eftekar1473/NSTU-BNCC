@@ -56,26 +56,9 @@
               <th>Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="eventsTableBody">
             <tr>
-              <td><strong>Central Annual Training Camp (ATC) 2026</strong></td>
-              <td>2026-11-15 – 2026-11-26</td>
-              <td>Mainamati Battalion Grounds</td>
-              <td><span class="admin-badge admin-badge--published">Upcoming</span></td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Cancel</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Victory Day Guard of Honour</strong></td>
-              <td>2026-12-16</td>
-              <td>NSTU Central Shaheed Minar</td>
-              <td><span class="admin-badge admin-badge--published">Upcoming</span></td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Cancel</button>
-              </td>
+              <td colspan="5" style="text-align: center; color: #64748b;">Loading scheduled events...</td>
             </tr>
           </tbody>
         </table>
@@ -90,24 +73,28 @@
         <button type="button" onclick="AdminApp.closeModal('eventModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
       </div>
       <div class="admin-modal-body">
-        <form onsubmit="event.preventDefault(); alert('Event scheduled!'); AdminApp.closeModal('eventModal');">
+        <form id="eventCreateForm">
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Event Title *</label>
-            <input type="text" class="form-control" placeholder="e.g. Winter Field Training" required>
+            <input type="text" id="eventTitleInput" class="form-control" placeholder="e.g. Winter Field Training" required>
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Venue *</label>
-            <input type="text" class="form-control" placeholder="e.g. Central Field, NSTU" required>
+            <input type="text" id="eventVenueInput" class="form-control" placeholder="e.g. Central Field, NSTU" required>
           </div>
           <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
             <div style="flex: 1;">
               <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Starts At *</label>
-              <input type="date" class="form-control" required>
+              <input type="date" id="eventStartDateInput" class="form-control" required>
             </div>
             <div style="flex: 1;">
               <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Ends At</label>
-              <input type="date" class="form-control">
+              <input type="date" id="eventEndDateInput" class="form-control">
             </div>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Description</label>
+            <textarea id="eventDescInput" class="form-control" placeholder="Event details and briefing..."></textarea>
           </div>
           <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
             <button type="button" class="btn-admin" onclick="AdminApp.closeModal('eventModal')">Cancel</button>

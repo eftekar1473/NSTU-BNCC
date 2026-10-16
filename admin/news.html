@@ -59,34 +59,7 @@
           </thead>
           <tbody id="newsTableBody">
             <tr>
-              <td><strong>Cadet Rank Conferment Ceremony 2026</strong></td>
-              <td>Promotion</td>
-              <td><span class="admin-badge admin-badge--published">Published</span></td>
-              <td>2026-10-10</td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Small Arms Firing &amp; Safety Workshop</strong></td>
-              <td>Training</td>
-              <td><span class="admin-badge admin-badge--published">Published</span></td>
-              <td>2026-09-28</td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Campus-Wide Anti-Drug Awareness Rally</strong></td>
-              <td>Social</td>
-              <td><span class="admin-badge admin-badge--published">Published</span></td>
-              <td>2026-09-05</td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Edit</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
-              </td>
+              <td colspan="5" style="text-align: center; color: #64748b;">Loading news articles...</td>
             </tr>
           </tbody>
         </table>
@@ -102,14 +75,14 @@
         <button type="button" onclick="AdminApp.closeModal('newsModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
       </div>
       <div class="admin-modal-body">
-        <form id="newsCreateForm" onsubmit="event.preventDefault(); alert('Article saved successfully in system!'); AdminApp.closeModal('newsModal');">
+        <form id="newsCreateForm">
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Article Title *</label>
-            <input type="text" class="form-control" placeholder="e.g. Annual Camp Drill Review" required>
+            <input type="text" id="newsTitleInput" class="form-control" placeholder="e.g. Annual Camp Drill Review" required>
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Category *</label>
-            <select class="form-control">
+            <select id="newsCategorySelect" class="form-control">
               <option value="training">Training</option>
               <option value="promotion">Promotion</option>
               <option value="social">Social &amp; Volunteerism</option>
@@ -118,11 +91,11 @@
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Summary *</label>
-            <textarea class="form-control" style="min-height: 80px;" placeholder="Brief synopsis..." required></textarea>
+            <textarea id="newsSummaryInput" class="form-control" style="min-height: 80px;" placeholder="Brief synopsis..." required></textarea>
           </div>
           <div style="margin-bottom: 1.5rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Full Body Content *</label>
-            <textarea class="form-control" style="min-height: 140px;" placeholder="Detailed article content..." required></textarea>
+            <textarea id="newsBodyInput" class="form-control" style="min-height: 140px;" placeholder="Detailed article content..." required></textarea>
           </div>
           <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
             <button type="button" class="btn-admin" onclick="AdminApp.closeModal('newsModal')">Cancel</button>

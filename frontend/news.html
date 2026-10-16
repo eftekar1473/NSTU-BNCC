@@ -239,21 +239,22 @@
     // Filter & Search Logic
     const searchInput = document.getElementById('newsSearchInput');
     const filterButtons = document.querySelectorAll('#newsFilterButtons button');
-    const newsCards = document.querySelectorAll('.news-card');
-
     function applyFilters() {
-      const q = searchInput.value.toLowerCase();
+      const q = (searchInput ? searchInput.value : '').toLowerCase();
       const activeBtn = document.querySelector('#newsFilterButtons .btn-gold');
       const cat = activeBtn ? activeBtn.getAttribute('data-category') : 'all';
+      const cards = document.querySelectorAll('.news-card');
 
-      newsCards.forEach(card => {
-        const title = card.querySelector('.card__title').textContent.toLowerCase();
+      cards.forEach(card => {
+        const titleEl = card.querySelector('.card__title');
+        const title = titleEl ? titleEl.textContent.toLowerCase() : '';
         const cardCat = card.getAttribute('data-category');
         const matchesCat = (cat === 'all' || cardCat === cat);
         const matchesQuery = title.includes(q);
         card.style.display = (matchesCat && matchesQuery) ? 'flex' : 'none';
       });
     }
+    window.applyFilters = applyFilters;
 
     if (searchInput) {
       searchInput.addEventListener('input', applyFilters);

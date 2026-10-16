@@ -247,4 +247,261 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 5. Dynamic Data Fetching & Real-time Backend Synchronization
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getArticleImage(item) {
+    if (item.media_path) return item.media_path;
+    const cat = (item.category || '').toLowerCase();
+    if (cat.includes('train') || cat.includes('fire') || cat.includes('drill')) {
+      return 'assets/media/candidate_frame_5s.jpg';
+    } else if (cat.includes('social') || cat.includes('rally') || cat.includes('drive')) {
+      return 'assets/media/candidate_frame_3s.jpg';
+    } else if (cat.includes('guard') || cat.includes('ceremon')) {
+      return 'assets/media/candidate_frame_1s.jpg';
+    }
+    return 'assets/media/nstu-bncc-hero-poster.webp';
+  }
+
+  function formatNoticeDate(dateStr) {
+    if (!dateStr) return { day: '15', month: 'OCT' };
+    try {
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) {
+        const parts = String(dateStr).split('-');
+        return { day: parts[2] || '01', month: 'OCT' };
+      }
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return {
+        day: String(d.getDate()).padStart(2, '0'),
+        month: months[d.getMonth()]
+      };
+    } catch (e) {
+      return { day: '01', month: 'OCT' };
+    }
+  }
+
+  // Global modal controllers for articles
+  window.openArticleModal = window.openArticleModal || function (title, date, content) {
+    const titleEl = document.getElementById('articleModalTitle');
+    const dateEl = document.getElementById('articleModalDate');
+    const bodyEl = document.getElementById('articleModalBody');
+    const modalEl = document.getElementById('articleModal');
+    if (titleEl) titleEl.textContent = title;
+    if (dateEl) dateEl.textContent = date;
+    if (bodyEl) bodyEl.textContent = content;
+    if (modalEl) {
+      modalEl.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  window.closeArticleModal = window.closeArticleModal || function () {
+    const modalEl = document.getElementById('articleModal');
+    if (modalEl) {
+      modalEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  };
+
+  // 5.1 Dynamic News Loader (news.html)
+  const newsGrid = document.getElementById('newsGrid');
+  if (newsGrid) {
+    fetch('/api/v1/news')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
+          newsGrid.innerHTML = data.data.map(item => {
+            const cat = escapeHtml(item.category || 'general');
+            const catUpper = (item.category || 'News').toUpperCase();
+            const title = escapeHtml(item.title);
+            const excerpt = escapeHtml(item.summary || item.body || '');
+            const date = escapeHtml(item.published_at || 'Recent');
+            const imgSrc = getArticleImage(item);
+            const safeTitleAttr = title.replace(/'/g, '&#39;');
+            const safeBodyAttr = escapeHtml(item.body || item.summary || '').replace(/'/g, '&#39;');
+
+            return `
+              <article class="card news-card" data-category="${cat.toLowerCase()}">
+                <div class="card__media">
+                  <img src="${imgSrc}" alt="${title}">
+                  <span class="card__badge">${catUpper}</span>
+                </div>
+                <div class="card__body">
+                  <div class="card__date">📅 ${date} • By Platoon Adjutant</div>
+                  <h3 class="card__title">${title}</h3>
+                  <p class="card__excerpt">${excerpt}</p>
+                  <div class="card__footer">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('${safeTitleAttr}', '${date}', '${safeBodyAttr}')">Read Article</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          if (typeof window.applyFilters === 'function') {
+            window.applyFilters();
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 5.2 Dynamic Notices Loader (notices.html)
+  const noticesContainer = document.getElementById('noticesListContainer') || document.querySelector('.notice-list');
+  if (noticesContainer && (window.location.pathname.includes('notices.html') || document.getElementById('noticesListContainer'))) {
+    fetch('/api/v1/notices')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
+          noticesContainer.innerHTML = data.data.map(item => {
+            const { day, month } = formatNoticeDate(item.published_at);
+            const title = escapeHtml(item.title);
+            const refNo = escapeHtml(item.ref_no || 'BNCC/NSTU');
+            const desc = item.description ? `<p style="margin: 0.35rem 0 0; color: var(--text-body); font-size: 0.9rem;">${escapeHtml(item.description)}</p>` : '';
+            const isActive = (item.status === 'published' || item.status === 'active');
+            const badgeClass = isActive ? 'notice-badge-active' : '';
+            const badgeStyle = !isActive ? 'background: #e2e8f0; color: #475569; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;' : '';
+            const badgeText = isActive ? 'Active' : (item.status ? escapeHtml(item.status) : 'Concluded');
+
+            return `
+              <article class="notice-item">
+                <div class="notice-left">
+                  <div class="notice-date-badge">
+                    <div class="notice-date-day">${day}</div>
+                    <div class="notice-date-month">${month}</div>
+                  </div>
+                  <div class="notice-info">
+                    <h3 class="notice-info-title">${title}</h3>
+                    <div class="notice-meta">Ref: ${refNo} • Published: ${escapeHtml(item.published_at || 'Recent')} • Platoon HQ</div>
+                    ${desc}
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                  <span class="${badgeClass}" style="${badgeStyle}">${badgeText}</span>
+                  <a href="javascript:void(0)" onclick="alert('Notice Circular: ${refNo}')" class="btn btn-sm btn-primary">Download PDF</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 5.3 Dynamic Upcoming Events Loader (events.html)
+  const eventsContainer = document.getElementById('upcomingEventsGrid');
+  if (eventsContainer) {
+    fetch('/api/v1/events')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
+          eventsContainer.innerHTML = data.data.map(item => {
+            const title = escapeHtml(item.title);
+            const venue = escapeHtml(item.venue || 'NSTU Campus');
+            const dateStr = escapeHtml(item.starts_at ? (item.ends_at && item.ends_at !== item.starts_at ? `${item.starts_at} – ${item.ends_at}` : item.starts_at) : 'Scheduled');
+            const desc = item.description ? `<p style="color: var(--text-body); font-size: 0.95rem; margin-bottom: 1rem;">${escapeHtml(item.description)}</p>` : '';
+            const status = escapeHtml(item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Upcoming');
+
+            return `
+              <div class="card" style="padding: 1.75rem; border-left: 5px solid var(--gold-500);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                  <span class="badge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">EVENT</span>
+                  <span style="font-weight: 700; color: var(--gold-600);">${dateStr}</span>
+                </div>
+                <h3 style="margin-bottom: 0.5rem;">${title}</h3>
+                ${desc}
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                  📍 <strong>Venue:</strong> ${venue}
+                </div>
+                <div>
+                  <span class="notice-badge-active">${status}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 5.4 Homepage Ticker & Dispatches Synchronization (index.html)
+  const homeTickerText = document.querySelector('.top-notice-ticker .ticker-text');
+  if (homeTickerText) {
+    fetch('/api/v1/notices')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
+          const newest = data.data[0];
+          homeTickerText.innerHTML = `<a href="notices.html"><strong>${escapeHtml(newest.title)}:</strong> ${escapeHtml(newest.description || 'View official circular.')}</a>`;
+        }
+      })
+      .catch(() => {});
+  }
+
+  const homeDispatchesGrid = document.getElementById('homeDispatchesGrid');
+  if (homeDispatchesGrid) {
+    Promise.all([
+      fetch('/api/v1/notices').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/v1/news').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/v1/events').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([noticesData, newsData, eventsData]) => {
+      const cards = [];
+
+      if (noticesData?.success && noticesData.data?.[0]) {
+        const n = noticesData.data[0];
+        cards.push(`
+          <div class="dispatch-card">
+            <span class="dispatch-date">📅 ${escapeHtml(n.published_at || 'Recent')} • Notice</span>
+            <h3 class="dispatch-title"><a href="notices.html">${escapeHtml(n.title)}</a></h3>
+            <p class="dispatch-text">${escapeHtml(n.description || 'Official circular guidelines.')}</p>
+            <div>
+              <a href="notices.html" class="btn btn-outline btn-sm">View Circular →</a>
+            </div>
+          </div>
+        `);
+      }
+
+      if (newsData?.success && newsData.data?.[0]) {
+        const nw = newsData.data[0];
+        cards.push(`
+          <div class="dispatch-card">
+            <span class="dispatch-date">📅 ${escapeHtml(nw.published_at || 'Recent')} • ${(nw.category || 'News').toUpperCase()}</span>
+            <h3 class="dispatch-title"><a href="news.html">${escapeHtml(nw.title)}</a></h3>
+            <p class="dispatch-text">${escapeHtml(nw.summary || '')}</p>
+            <div>
+              <a href="news.html" class="btn btn-outline btn-sm">Read News →</a>
+            </div>
+          </div>
+        `);
+      }
+
+      if (eventsData?.success && eventsData.data?.[0]) {
+        const ev = eventsData.data[0];
+        cards.push(`
+          <div class="dispatch-card">
+            <span class="dispatch-date">📅 ${escapeHtml(ev.starts_at || 'Upcoming')} • Event</span>
+            <h3 class="dispatch-title"><a href="events.html">${escapeHtml(ev.title)}</a></h3>
+            <p class="dispatch-text">${escapeHtml(ev.description || `Venue: ${ev.venue || 'NSTU'}`)}</p>
+            <div>
+              <a href="events.html" class="btn btn-outline btn-sm">Event Details →</a>
+            </div>
+          </div>
+        `);
+      }
+
+      if (cards.length >= 2) {
+        homeDispatchesGrid.innerHTML = cards.join('');
+      }
+    });
+  }
 });

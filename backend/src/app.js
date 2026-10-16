@@ -20,7 +20,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve frontend static files seamlessly at root
 const frontendPath = path.resolve(__dirname, '../../frontend');
+const rootPath = path.resolve(__dirname, '../../');
 app.use(express.static(frontendPath));
+app.use(express.static(rootPath));
 
 // Serve uploaded assets
 const uploadsPath = path.resolve(__dirname, '../uploads');

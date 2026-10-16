@@ -56,26 +56,9 @@
               <th>Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="noticesTableBody">
             <tr>
-              <td><strong>Annual Training Camp (ATC) Schedule</strong></td>
-              <td>BNCC/NSTU/2026/08</td>
-              <td>2026-10-14</td>
-              <td><span class="admin-badge admin-badge--published">Active</span></td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Archive</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Special Convocation Drill Rehearsal</strong></td>
-              <td>BNCC/NSTU/2026/07</td>
-              <td>2026-10-08</td>
-              <td><span class="admin-badge admin-badge--published">Active</span></td>
-              <td>
-                <button class="btn-admin btn-admin-dark" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Archive</button>
-                <button class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Delete</button>
-              </td>
+              <td colspan="5" style="text-align: center; color: #64748b;">Loading notices & circulars...</td>
             </tr>
           </tbody>
         </table>
@@ -91,18 +74,18 @@
         <button type="button" onclick="AdminApp.closeModal('noticeModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
       </div>
       <div class="admin-modal-body">
-        <form onsubmit="event.preventDefault(); alert('Notice issued successfully!'); AdminApp.closeModal('noticeModal');">
+        <form id="noticeCreateForm">
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Circular Title *</label>
-            <input type="text" class="form-control" placeholder="e.g. Mandatory Drill Schedule" required>
+            <input type="text" id="noticeTitleInput" class="form-control" placeholder="e.g. Mandatory Drill Schedule" required>
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Reference Number *</label>
-            <input type="text" class="form-control" placeholder="e.g. BNCC/NSTU/2026/09" required>
+            <input type="text" id="noticeRefInput" class="form-control" placeholder="e.g. BNCC/NSTU/2026/09" required>
           </div>
           <div style="margin-bottom: 1rem;">
             <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Description / Directives *</label>
-            <textarea class="form-control" placeholder="Details of the circular..." required></textarea>
+            <textarea id="noticeDescInput" class="form-control" placeholder="Details of the circular..." required></textarea>
           </div>
           <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
             <button type="button" class="btn-admin" onclick="AdminApp.closeModal('noticeModal')">Cancel</button>

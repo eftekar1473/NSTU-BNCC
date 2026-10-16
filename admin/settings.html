@@ -152,14 +152,38 @@
     document.getElementById('settingHeroTagline').addEventListener('input', (e) => {
       previewTagline.textContent = e.target.value;
     });
-    videoEnabledSelect.addEventListener('change', (e) => {
-      if (e.target.value === 'false') {
-        previewVideo.style.display = 'none';
-      } else {
-        previewVideo.style.display = 'block';
-        previewVideo.play();
-      }
-    });
+    async function loadSettings() {
+      try {
+        const res = await fetch('/api/v1/site-settings');
+        if (!res.ok) return;
+        const result = await res.json();
+        if (result && result.success && result.data) {
+          const s = result.data;
+          if (s.hero_heading) {
+            document.getElementById('settingHeroHeading').value = s.hero_heading;
+            previewHeading.textContent = s.hero_heading;
+          }
+          if (s.hero_description) {
+            document.getElementById('settingHeroTagline').value = s.hero_description;
+            previewTagline.textContent = s.hero_description;
+          }
+          if (s.primary_cta_label) document.getElementById('settingPrimaryLabel').value = s.primary_cta_label;
+          if (s.primary_cta_url) document.getElementById('settingPrimaryUrl').value = s.primary_cta_url;
+          if (s.secondary_cta_label) document.getElementById('settingSecondaryLabel').value = s.secondary_cta_label;
+          if (s.secondary_cta_url) document.getElementById('settingSecondaryUrl').value = s.secondary_cta_url;
+          if (s.video_enabled !== undefined) {
+            videoEnabledSelect.value = String(s.video_enabled);
+            if (s.video_enabled === false || s.video_enabled === 'false') {
+              previewVideo.style.display = 'none';
+            } else {
+              previewVideo.style.display = 'block';
+              previewVideo.play().catch(() => {});
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    loadSettings();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
