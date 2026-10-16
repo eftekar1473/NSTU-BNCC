@@ -1212,18 +1212,19 @@ a:hover {
   position: sticky;
   top: var(--header-height);
   z-index: 900;
-  background: rgba(7, 16, 30, 0.94);
-  backdrop-filter: blur(14px);
+  background: rgba(7, 16, 30, 0.96);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-gold-subtle);
-  padding: 0.75rem 0;
+  padding: 0.65rem 0;
   transition: var(--transition);
 }
 .about-subnav__container {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.65rem;
   overflow-x: auto;
-  padding-bottom: 2px;
+  padding: 2px 0.5rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -1232,36 +1233,47 @@ a:hover {
 }
 .subnav-pill {
   white-space: nowrap;
-  padding: 0.45rem 1rem;
-  font-size: 0.84rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.86rem;
   font-weight: 600;
   border-radius: 50px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: #cbd5e1;
   border: 1px solid var(--border-glass);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  cursor: pointer;
+  user-select: none;
 }
 .subnav-pill:hover {
   color: #ffffff;
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(212, 175, 55, 0.16);
   border-color: var(--gold-500);
   transform: translateY(-1px);
 }
 .subnav-pill.active {
-  color: var(--bg-deep);
-  background: var(--gold-400);
-  font-weight: 700;
-  border-color: var(--gold-400);
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
+  color: #040913 !important;
+  background: var(--gold-400) !important;
+  font-weight: 800 !important;
+  border-color: var(--gold-400) !important;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.5) !important;
 }
 
-/* Section Anchor Spacing Adjustment */
+/* Section Anchor Spacing & Gap Elimination */
 .about-section-block {
-  scroll-margin-top: calc(var(--header-height) + 65px);
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+  scroll-margin-top: calc(var(--header-height) + 55px);
+}
+.about-section-block--first,
+#glance.about-section-block {
+  padding-top: 1.5rem !important;
+}
+.about-section-block .section-header {
+  margin-bottom: 2rem;
 }
 
 /* Stat Cards */
@@ -2012,6 +2024,7 @@ a:hover {
   .values-grid { grid-template-columns: repeat(2, 1fr); }
   .roles-grid { grid-template-columns: repeat(2, 1fr); }
   .about-two-col { grid-template-columns: 1fr; gap: 2rem; }
+  .about-subnav__container { justify-content: flex-start; }
 }
 
 @media (max-width: 768px) {

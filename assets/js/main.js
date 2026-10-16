@@ -105,49 +105,115 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSections = document.querySelectorAll('.about-section-block');
 
   if (aboutSubnav && aboutSections.length > 0 && subnavPills.length > 0) {
+    let isClickScrolling = false;
+    let scrollTimer = null;
+
+    const setActivePill = (targetId) => {
+      subnavPills.forEach((pill) => {
+        const pillHref = pill.getAttribute('href');
+        if (pillHref === `#${targetId}`) {
+          pill.classList.add('active');
+          pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+
+      const dropdownLinks = document.querySelectorAll('.dropdown-link');
+      dropdownLinks.forEach((dLink) => {
+        const dHref = dLink.getAttribute('href');
+        if (dHref && dHref.includes(`#${targetId}`)) {
+          dLink.classList.add('active');
+        } else {
+          dLink.classList.remove('active');
+        }
+      });
+    };
+
+    // Smooth scroll and immediate active state upon pill click
+    subnavPills.forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        const targetId = pill.getAttribute('href').replace('#', '');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        setActivePill(targetId);
+
+        isClickScrolling = true;
+        clearTimeout(scrollTimer);
+
+        const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
+        const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
+        const totalOffset = headerHeight + subnavHeight + 8;
+        const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - totalOffset;
+
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
+        });
+
+        if (history.pushState) {
+          history.pushState(null, null, `#${targetId}`);
+        }
+
+        scrollTimer = setTimeout(() => {
+          isClickScrolling = false;
+        }, 750);
+      });
+    });
+
     const updateActiveSection = () => {
-      const scrollPos = window.scrollY + 140; // Offset for sticky headers
+      if (isClickScrolling) return;
+
+      const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
+      const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
+      const triggerY = headerHeight + subnavHeight + 35;
+
       let currentSectionId = '';
 
+      // Check which section intersects triggerY using viewport coordinates
       aboutSections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        if (scrollPos >= top && scrollPos < top + height) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > triggerY) {
           currentSectionId = section.getAttribute('id');
         }
       });
 
-      if (!currentSectionId && window.scrollY < 200 && aboutSections[0]) {
+      // Bottom of page check: activate last section if near the bottom
+      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 70)) {
+        currentSectionId = aboutSections[aboutSections.length - 1].getAttribute('id');
+      }
+
+      // Top of page check: activate first section if near top of the page
+      if (window.scrollY < 180 && aboutSections[0]) {
         currentSectionId = aboutSections[0].getAttribute('id');
       }
 
       if (currentSectionId) {
-        subnavPills.forEach((pill) => {
-          const pillHref = pill.getAttribute('href');
-          if (pillHref === `#${currentSectionId}`) {
-            pill.classList.add('active');
-            // Scroll pill into view smoothly in subnav if overflowing
-            pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          } else {
-            pill.classList.remove('active');
-          }
-        });
-
-        // Also update dropdown link active state
-        const dropdownLinks = document.querySelectorAll('.dropdown-link');
-        dropdownLinks.forEach((dLink) => {
-          const dHref = dLink.getAttribute('href');
-          if (dHref && dHref.includes(`#${currentSectionId}`)) {
-            dLink.classList.add('active');
-          } else {
-            dLink.classList.remove('active');
-          }
-        });
+        setActivePill(currentSectionId);
       }
     };
 
     window.addEventListener('scroll', updateActiveSection, { passive: true });
-    updateActiveSection(); // Run on initial load
+
+    // Handle initial load if hash is present
+    if (window.location.hash) {
+      const hashId = window.location.hash.substring(1);
+      const targetEl = document.getElementById(hashId);
+      if (targetEl) {
+        setActivePill(hashId);
+        setTimeout(() => {
+          const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
+          const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
+          const totalOffset = headerHeight + subnavHeight + 8;
+          const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - totalOffset;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }, 150);
+      }
+    } else {
+      updateActiveSection();
+    }
   }
 
   // 3. Lightbox Modal Controller for Gallery & Media
