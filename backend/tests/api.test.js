@@ -152,6 +152,32 @@ async function runTests() {
       headers: { Authorization: `Bearer ${token}` }
     }, { hero_heading: 'NSTU BNCC' });
 
+    // Test 8: Platoon Public & Admin Endpoints
+    const platoonsRes = await makeRequest('/api/v1/platoons');
+    assert(platoonsRes.status === 200 && platoonsRes.data.data, 'GET /api/v1/platoons returns 200 with platoon data');
+    assert(platoonsRes.data.data.platoon1_name === 'PUO Md Mahbubul Alam', 'Platoon 1 commander name matches default');
+    assert(platoonsRes.data.data.platoon2_name === 'PUO Smarnima Gosh jui', 'Platoon 2 commander name matches default');
+
+    const unauthPlatoonAdmin = await makeRequest('/api/v1/admin/platoons', { method: 'PATCH' }, { title: 'Hacked' });
+    assert(unauthPlatoonAdmin.status === 401, 'PATCH /api/v1/admin/platoons rejects unauthenticated requests with 401');
+
+    const authPlatoonAdmin = await makeRequest('/api/v1/admin/platoons', {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` }
+    }, {
+      title: 'Platoon 1 & Platoon 2 — Elite Contingents'
+    });
+    assert(authPlatoonAdmin.status === 200 && authPlatoonAdmin.data.data.title === 'Platoon 1 & Platoon 2 — Elite Contingents', 'Authorized Admin can update platoon settings');
+
+    const updatedPlatoons = await makeRequest('/api/v1/platoons');
+    assert(updatedPlatoons.data.data.title === 'Platoon 1 & Platoon 2 — Elite Contingents', 'Public platoons API reflects admin updates');
+
+    // Reset platoon title back to standard
+    await makeRequest('/api/v1/admin/platoons', {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` }
+    }, { title: 'Platoon 1 & Platoon 2' });
+
   } catch (err) {
     console.error('Test execution error:', err);
     failed++;

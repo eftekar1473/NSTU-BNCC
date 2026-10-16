@@ -135,6 +135,96 @@
           </form>
         </div>
       </div>
+
+      <!-- Platoon Section Configuration Form -->
+      <div class="admin-panel" style="margin-top: 2rem;">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">🎖️ Homepage Platoons Section Configuration</h3>
+          <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Manage Platoon 1 &amp; 2 text, commanders, and media</span>
+        </div>
+        <div style="padding: 1.5rem;">
+          <form id="platoonSettingsForm">
+            <!-- Header banner settings -->
+            <h4 style="color: var(--admin-gold); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Section Header Banner</h4>
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Section Badge</label>
+                <input type="text" id="settingPlatoonBadge" class="form-control" value="PLATOONS" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Section Title</label>
+                <input type="text" id="settingPlatoonTitle" class="form-control" value="Platoon 1 &amp; Platoon 2" required>
+              </div>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Section Subtitle</label>
+              <textarea id="settingPlatoonSubtitle" class="form-control" style="min-height: 60px;" required>Two specialized contingents representing NSTU with dignity, power, and camaraderie.</textarea>
+            </div>
+
+            <!-- Center Cadets Group -->
+            <h4 style="color: var(--admin-gold); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Center Cadets Group Showcase</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Cadets Image Asset Path / URL</label>
+                <input type="text" id="settingCadetsImage" class="form-control" value="assets/platoons/cadets.jpeg" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Cadets Group Caption</label>
+                <input type="text" id="settingCadetsCaption" class="form-control" value="Proud cadet and Puo’s of NSTU BNCC" required>
+              </div>
+            </div>
+
+            <!-- Platoon 1 & 2 Columns -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+              <!-- Platoon 1 (Left) -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h4 style="color: var(--admin-gold); margin-bottom: 1rem;">Platoon 1 (Male Wing)</h4>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Name</label>
+                  <input type="text" id="settingP1Name" class="form-control" value="PUO Md Mahbubul Alam" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Title / Rank</label>
+                  <input type="text" id="settingP1Title" class="form-control" value="Platoon – 01 Commander" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Photo Asset Path / URL</label>
+                  <input type="text" id="settingP1Image" class="form-control" value="assets/platoons/platoon 1.png" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Platoon 1 Description</label>
+                  <textarea id="settingP1Desc" class="form-control" style="min-height: 100px;" required>Platoon-1 represents the male cadet wing of NSTU BNCC. Operating with military precision, cadets undergo structured physical training, tactical drills, ceremonial marching, and survival skills.</textarea>
+                </div>
+              </div>
+
+              <!-- Platoon 2 (Right) -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h4 style="color: var(--admin-gold); margin-bottom: 1rem;">Platoon 2 (Female Wing)</h4>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Name</label>
+                  <input type="text" id="settingP2Name" class="form-control" value="PUO Smarnima Gosh jui" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Title / Rank</label>
+                  <input type="text" id="settingP2Title" class="form-control" value="Platoon – 02 Commander" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Photo Asset Path / URL</label>
+                  <input type="text" id="settingP2Image" class="form-control" value="assets/platoons/platoon 2.png" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Platoon 2 Description</label>
+                  <textarea id="settingP2Desc" class="form-control" style="min-height: 100px;" required>Platoon-2 is the premier female cadet contingent at NSTU, demonstrating high standards of leadership, stamina, and civic service. The platoon plays an indispensable role in university ceremonies and national camps.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn-admin btn-admin-gold">💾 Save Platoon Live Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -185,6 +275,32 @@
     }
     loadSettings();
 
+    // Load platoon settings
+    async function loadPlatoonSettings() {
+      try {
+        const res = await fetch('/api/v1/platoons');
+        if (!res.ok) return;
+        const result = await res.json();
+        if (result && result.success && result.data) {
+          const p = result.data;
+          if (p.badge) document.getElementById('settingPlatoonBadge').value = p.badge;
+          if (p.title) document.getElementById('settingPlatoonTitle').value = p.title;
+          if (p.subtitle) document.getElementById('settingPlatoonSubtitle').value = p.subtitle;
+          if (p.cadets_image) document.getElementById('settingCadetsImage').value = p.cadets_image;
+          if (p.cadets_caption) document.getElementById('settingCadetsCaption').value = p.cadets_caption;
+          if (p.platoon1_name) document.getElementById('settingP1Name').value = p.platoon1_name;
+          if (p.platoon1_title) document.getElementById('settingP1Title').value = p.platoon1_title;
+          if (p.platoon1_image) document.getElementById('settingP1Image').value = p.platoon1_image;
+          if (p.platoon1_desc) document.getElementById('settingP1Desc').value = p.platoon1_desc;
+          if (p.platoon2_name) document.getElementById('settingP2Name').value = p.platoon2_name;
+          if (p.platoon2_title) document.getElementById('settingP2Title').value = p.platoon2_title;
+          if (p.platoon2_image) document.getElementById('settingP2Image').value = p.platoon2_image;
+          if (p.platoon2_desc) document.getElementById('settingP2Desc').value = p.platoon2_desc;
+        }
+      } catch (e) {}
+    }
+    loadPlatoonSettings();
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = {
@@ -216,6 +332,47 @@
         alert('Settings applied successfully in current session!');
       }
     });
+
+    const platoonForm = document.getElementById('platoonSettingsForm');
+    if (platoonForm) {
+      platoonForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          badge: document.getElementById('settingPlatoonBadge').value,
+          title: document.getElementById('settingPlatoonTitle').value,
+          subtitle: document.getElementById('settingPlatoonSubtitle').value,
+          cadets_image: document.getElementById('settingCadetsImage').value,
+          cadets_caption: document.getElementById('settingCadetsCaption').value,
+          platoon1_name: document.getElementById('settingP1Name').value,
+          platoon1_title: document.getElementById('settingP1Title').value,
+          platoon1_image: document.getElementById('settingP1Image').value,
+          platoon1_desc: document.getElementById('settingP1Desc').value,
+          platoon2_name: document.getElementById('settingP2Name').value,
+          platoon2_title: document.getElementById('settingP2Title').value,
+          platoon2_image: document.getElementById('settingP2Image').value,
+          platoon2_desc: document.getElementById('settingP2Desc').value
+        };
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch('/api/v1/admin/platoons', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            alert('Platoon Settings successfully saved and live on homepage!');
+          } else {
+            alert('Failed to update platoon settings on server.');
+          }
+        } catch (err) {
+          alert('Network error while saving platoon settings.');
+        }
+      });
+    }
   </script>
 </body>
 </html>

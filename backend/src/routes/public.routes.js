@@ -85,10 +85,25 @@ router.get('/activities', (req, res) => {
 });
 
 // GET /api/v1/platoons
-router.get('/platoons', (req, res) => {
+router.get('/platoons', async (req, res) => {
+  const store = db.getStore();
+  let platoonSettings = store.platoon_settings;
+
+  if (db.isPostgres()) {
+    try {
+      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_settings'");
+      if (result.rows && result.rows.length > 0) {
+        platoonSettings = JSON.parse(result.rows[0].setting_value);
+      }
+    } catch (err) {
+      console.warn('[Platoons Query Fallback]:', err.message);
+    }
+  }
+
   res.json({
     success: true,
-    data: [
+    data: platoonSettings,
+    platoons: [
       { id: 1, name: 'Platoon 1', type: 'Male Cadets', status: 'active' },
       { id: 2, name: 'Platoon 2', type: 'Female Cadets', status: 'active' }
     ]

@@ -34,6 +34,21 @@ const inMemoryStore = {
     poster_asset_path: 'assets/media/nstu-bncc-hero-poster.webp',
     overlay_preset: 'navy-dark'
   },
+  platoon_settings: {
+    badge: 'PLATOONS',
+    title: 'Platoon 1 & Platoon 2',
+    subtitle: 'Two specialized contingents representing NSTU with dignity, power, and camaraderie.',
+    cadets_image: 'assets/platoons/cadets.jpeg',
+    cadets_caption: "Proud cadet and Puo's of NSTU BNCC",
+    platoon1_name: 'PUO Md Mahbubul Alam',
+    platoon1_title: 'Platoon – 01 Commander',
+    platoon1_image: 'assets/platoons/platoon 1.png',
+    platoon1_desc: 'Platoon-1 represents the male cadet wing of NSTU BNCC. Operating with military precision, cadets undergo structured physical training, tactical drills, ceremonial marching, and survival skills.',
+    platoon2_name: 'PUO Smarnima Gosh jui',
+    platoon2_title: 'Platoon – 02 Commander',
+    platoon2_image: 'assets/platoons/platoon 2.png',
+    platoon2_desc: 'Platoon-2 is the premier female cadet contingent at NSTU, demonstrating high standards of leadership, stamina, and civic service. The platoon plays an indispensable role in university ceremonies and national camps.'
+  },
   news: [
     {
       id: 1,

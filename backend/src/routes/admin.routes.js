@@ -54,6 +54,89 @@ router.patch('/site-settings', (req, res) => {
   });
 });
 
+// GET /api/v1/admin/platoons
+router.get('/platoons', async (req, res) => {
+  const store = db.getStore();
+  let platoonSettings = store.platoon_settings;
+
+  if (db.isPostgres()) {
+    try {
+      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_settings'");
+      if (result.rows && result.rows.length > 0) {
+        platoonSettings = JSON.parse(result.rows[0].setting_value);
+      }
+    } catch (err) {
+      console.warn('[Admin Platoons Query Fallback]:', err.message);
+    }
+  }
+
+  res.json({
+    success: true,
+    data: platoonSettings
+  });
+});
+
+// PATCH /api/v1/admin/platoons
+router.patch('/platoons', async (req, res) => {
+  const store = db.getStore();
+  const updates = req.body;
+
+  if (!store.platoon_settings) {
+    store.platoon_settings = {};
+  }
+
+  const allowedKeys = [
+    'badge',
+    'title',
+    'subtitle',
+    'cadets_image',
+    'cadets_caption',
+    'platoon1_name',
+    'platoon1_title',
+    'platoon1_image',
+    'platoon1_desc',
+    'platoon2_name',
+    'platoon2_title',
+    'platoon2_image',
+    'platoon2_desc'
+  ];
+
+  allowedKeys.forEach((key) => {
+    if (updates[key] !== undefined) {
+      store.platoon_settings[key] = String(updates[key]).trim();
+    }
+  });
+
+  if (db.isPostgres()) {
+    try {
+      await db.query(
+        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
+         VALUES ('platoon_settings', $1, CURRENT_TIMESTAMP)
+         ON CONFLICT (setting_key)
+         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
+        [JSON.stringify(store.platoon_settings)]
+      );
+    } catch (err) {
+      console.warn('[Postgres Platoon Update Warning]:', err.message);
+    }
+  }
+
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user?.email || 'admin',
+    action: 'UPDATE_PLATOONS_SETTINGS',
+    entity_type: 'platoon_settings',
+    details: 'Homepage platoon section parameters updated',
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    success: true,
+    message: 'Platoon section settings updated successfully.',
+    data: store.platoon_settings
+  });
+});
+
 // POST /api/v1/admin/news
 router.post('/news', (req, res) => {
   const { title, summary, body, category, status } = req.body;

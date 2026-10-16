@@ -504,4 +504,45 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 5.5 Dynamic Platoon Section Synchronization (index.html)
+  const homePlatoonsSection = document.getElementById('homePlatoonsSection');
+  if (homePlatoonsSection) {
+    fetch('/api/v1/platoons')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && data.data) {
+          const p = data.data;
+          const badgeEl = document.getElementById('platoonBadge');
+          const titleEl = document.getElementById('platoonTitle');
+          const subtitleEl = document.getElementById('platoonSubtitle');
+          const p1ImgEl = document.getElementById('platoon1Img');
+          const p1NameEl = document.getElementById('platoon1Name');
+          const p1TitleEl = document.getElementById('platoon1Title');
+          const cadetsImgEl = document.getElementById('platoonCadetsImg');
+          const cadetsCaptionEl = document.getElementById('platoonCadetsCaption');
+          const p2ImgEl = document.getElementById('platoon2Img');
+          const p2NameEl = document.getElementById('platoon2Name');
+          const p2TitleEl = document.getElementById('platoon2Title');
+          const p1DescEl = document.getElementById('platoon1Desc');
+          const p2DescEl = document.getElementById('platoon2Desc');
+
+          if (badgeEl && p.badge) badgeEl.textContent = p.badge;
+          if (titleEl && p.title) titleEl.textContent = p.title;
+          if (subtitleEl && p.subtitle) subtitleEl.textContent = p.subtitle;
+          if (p1ImgEl && p.platoon1_image) p1ImgEl.src = p.platoon1_image;
+          if (p1NameEl && p.platoon1_name) p1NameEl.textContent = p.platoon1_name;
+          if (p1TitleEl && p.platoon1_title) p1TitleEl.textContent = p.platoon1_title;
+          if (cadetsImgEl && p.cadets_image) cadetsImgEl.src = p.cadets_image;
+          if (cadetsCaptionEl && p.cadets_caption) cadetsCaptionEl.textContent = p.cadets_caption;
+          if (p2ImgEl && p.platoon2_image) p2ImgEl.src = p.platoon2_image;
+          if (p2NameEl && p.platoon2_name) p2NameEl.textContent = p.platoon2_name;
+          if (p2TitleEl && p.platoon2_title) p2TitleEl.textContent = p.platoon2_title;
+          if (p1DescEl && p.platoon1_desc) p1DescEl.textContent = p.platoon1_desc;
+          if (p2DescEl && p.platoon2_desc) p2DescEl.textContent = p.platoon2_desc;
+        }
+      })
+      .catch(() => {});
+  }
 });
+
