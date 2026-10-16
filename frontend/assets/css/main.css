@@ -1786,6 +1786,134 @@ a:hover {
   border-radius: 4px;
 }
 
+/* Responsive Data & Hierarchy Tables */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.data-table th {
+  background: rgba(12, 26, 46, 0.95);
+  color: var(--gold-400);
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--border-gold-subtle);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+.data-table tr:hover td {
+  background: rgba(212, 175, 55, 0.05);
+  color: #ffffff;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Wing & Unit Badges */
+.wing-pills-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.wing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  color: #cbd5e1;
+}
+.wing-pill--army {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}
+.wing-pill--navy {
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+.wing-pill--air {
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #c084fc;
+}
+.wing-pill--def {
+  border-color: rgba(250, 204, 21, 0.4);
+  color: #fde047;
+}
+
+/* Ranks Badges Grid */
+.rank-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.rank-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.rank-card:hover {
+  border-color: var(--border-gold-subtle);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), var(--gold-glow);
+}
+.rank-card__abbr {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-400);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.rank-card__name {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+.rank-card__level {
+  color: var(--text-sub);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .rank-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .rank-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Responsive Media Queries */
 @media (max-width: 1024px) {
   .footer-grid {
