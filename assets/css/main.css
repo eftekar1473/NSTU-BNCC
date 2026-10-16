@@ -1338,6 +1338,13 @@ a:hover {
   gap: 3rem;
   align-items: center;
 }
+.about-two-col--stacked {
+  align-items: start;
+}
+.about-two-col--spirit {
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+}
 .about-image-frame {
   position: relative;
   border-radius: var(--radius-lg);
@@ -1370,6 +1377,116 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* Officer Stack (BNCC at a Glance) */
+.officer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.officer-card {
+  display: flex;
+  flex-direction: column;
+}
+.officer-card__image-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-dark), 0 4px 16px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 16 / 9;
+}
+.officer-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.officer-card__img--dg {
+  object-position: center 20%;
+}
+.officer-card__img--rc {
+  object-position: center 15%;
+}
+.officer-card__img--ra {
+  object-position: center 25%;
+}
+.officer-card:hover .officer-card__img {
+  transform: scale(1.03);
+}
+.officer-card__info {
+  text-align: center;
+  padding: 0.65rem 0.5rem 0.25rem 0.5rem;
+}
+.officer-card__role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+.officer-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+/* Spirit Stack (Spirit of BNCC) */
+.spirit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.spirit-photo-card {
+  display: flex;
+  flex-direction: column;
+}
+.spirit-photo-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-dark), 0 4px 16px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 16 / 9;
+}
+.spirit-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.spirit-photo-img--relief {
+  object-position: center 40%;
+}
+.spirit-photo-img--parade {
+  object-position: center center;
+}
+.spirit-photo-img--drill {
+  object-position: center 30%;
+}
+.spirit-photo-card:hover .spirit-photo-img {
+  transform: scale(1.03);
+}
+.spirit-photo-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 0.85rem 0.5rem 0.85rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 9, 19, 0.88) 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  letter-spacing: 0.02em;
 }
 
 /* Metadata List */
@@ -2023,7 +2140,8 @@ a:hover {
   .stat-grid { grid-template-columns: repeat(3, 1fr); }
   .values-grid { grid-template-columns: repeat(2, 1fr); }
   .roles-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-two-col { grid-template-columns: 1fr; gap: 2rem; }
+  .about-two-col,
+  .about-two-col--spirit { grid-template-columns: 1fr; gap: 2rem; }
   .about-subnav__container { justify-content: flex-start; }
 }
 
