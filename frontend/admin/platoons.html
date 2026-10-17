@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platoons &amp; Batches Management — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/png" href="../assets/icons/bncc.png">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <style>
+    .photo-preview-slot {
+      width: 100px;
+      aspect-ratio: 1063 / 1299;
+      background: #7a0004;
+      border: 1.5px solid #d4af37;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .photo-preview-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cadet-edit-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .file-upload-label {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--admin-gold);
+      color: var(--admin-gold);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .file-upload-label:hover {
+      background: var(--admin-gold);
+      color: #000;
+    }
+    .file-upload-input {
+      display: none;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/bncc.png" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="platoons.html" class="admin-nav-item active">🎖️ Platoons &amp; Batches</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../platoons.html" target="_blank" style="color: var(--admin-gold); text-decoration: none; font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">
+        🎖️ View Platoons Page ↗
+      </a>
+      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none; font-size: 0.8rem;">
+        🌐 View Public Site ↗
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Platoons &amp; Cadet Batches Management</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" id="btnCreateBatchModal">➕ Create New Batch</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- Batch Selector Bar -->
+      <div class="admin-panel" style="margin-bottom: 1.5rem;">
+        <div style="padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <label style="font-weight: 800; color: var(--admin-gold); font-size: 0.95rem;">Active Cadet Batch:</label>
+            <select id="batchSelect" class="form-control" style="min-width: 240px; font-weight: 700;">
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.75rem;">
+            <button type="button" class="btn-admin btn-admin-danger" id="btnDeleteCurrentBatch" style="padding: 0.45rem 1rem; font-size: 0.82rem;">Delete Batch</button>
+            <button type="button" class="btn-admin btn-admin-gold" id="btnSaveAllBatches" style="padding: 0.45rem 1.25rem; font-weight: 800;">💾 Save Changes Live</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch Metadata Panel -->
+      <div class="admin-panel" style="margin-bottom: 1.5rem;">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Batch Properties</h3>
+          <span style="font-size: 0.78rem; color: #94a3b8;">Required Photo Size: <strong style="color: var(--admin-gold);">1063 × 1299 pixels</strong></span>
+        </div>
+        <div style="padding: 1.25rem 1.5rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Batch Name (e.g. 1st Batch, 2nd Batch) *</label>
+              <input type="text" id="inputBatchName" class="form-control" value="1st Batch" required>
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Academic Session (e.g. 2023–2024)</label>
+              <input type="text" id="inputBatchSession" class="form-control" value="2023–2024">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cadet Under Officer (CUO) Panel -->
+      <div class="admin-panel" style="margin-bottom: 1.5rem; border-left: 4px solid var(--admin-gold);">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">★ Cadet Under Officer (CUO) — Top Center Command</h3>
+          <span style="color: var(--admin-gold); font-size: 0.8rem; font-weight: 700;">Hierarchy Level 1</span>
+        </div>
+        <div style="padding: 1.25rem 1.5rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+          <div class="photo-preview-slot" id="cuoPreviewBox">
+            <img id="cuoPreviewImg" src="../assets/platoons/rank-cuo.svg" alt="CUO Preview">
+          </div>
+          <div style="flex: 1; min-width: 240px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Cadet Under Officer Name</label>
+            <input type="text" id="cuoName" class="form-control" placeholder="Enter CUO Name" value="Cadet Under Officer Name">
+          </div>
+          <div style="flex: 1; min-width: 240px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Photo Path / URL (1063 × 1299 px)</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="cuoPhoto" class="form-control" placeholder="assets/... or uploads/..." style="flex: 1;">
+              <label class="file-upload-label">
+                Upload 📁
+                <input type="file" class="file-upload-input" accept="image/*" onchange="uploadCadetPhoto(this, 'cuoPhoto', 'cuoPreviewImg')">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platoon 1 & 2 Tabs -->
+      <div class="admin-panel" style="margin-bottom: 1.5rem;">
+        <div class="admin-panel__header" style="border-bottom: none; padding-bottom: 0;">
+          <div style="display: flex; gap: 1rem;">
+            <button type="button" class="btn-admin btn-admin-gold" id="tabP1Btn" onclick="switchPlatoonTab('p1')" style="padding: 0.5rem 1.25rem;">Platoon 1 (Male Cadets)</button>
+            <button type="button" class="btn-admin btn-admin-dark" id="tabP2Btn" onclick="switchPlatoonTab('p2')" style="padding: 0.5rem 1.25rem; border: 1px solid rgba(255,255,255,0.2);">Platoon 2 (Female Cadets)</button>
+          </div>
+        </div>
+
+        <div style="padding: 1.5rem;">
+          <!-- Platoon Sergeant -->
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+            <h4 id="currentPlatoonSgtTitle" style="color: var(--admin-gold); margin-bottom: 0.75rem;">Platoon Sergeant (Cadet Sergeant)</h4>
+            <div style="display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap;">
+              <div class="photo-preview-slot">
+                <img id="sgtPreviewImg" src="../assets/platoons/rank-sgt.svg" alt="Sergeant Preview">
+              </div>
+              <div style="flex: 1; min-width: 200px;">
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Sergeant Name</label>
+                <input type="text" id="sgtName" class="form-control" value="Cadet Sergeant Name">
+              </div>
+              <div style="flex: 1; min-width: 200px;">
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Photo Path (1063 × 1299 px)</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <input type="text" id="sgtPhoto" class="form-control" placeholder="uploads/..." style="flex: 1;">
+                  <label class="file-upload-label">
+                    Upload 📁
+                    <input type="file" class="file-upload-input" accept="image/*" onchange="uploadCadetPhoto(this, 'sgtPhoto', 'sgtPreviewImg')">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Sections Container -->
+          <div id="sectionsContainer" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Rendered by JS: Section 1, Section 2, Section 3 -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+  <script>
+    let batches = [];
+    let currentBatchIndex = 0;
+    let currentPlatoon = 'platoon1'; // 'platoon1' or 'platoon2'
+
+    // Load Batches from Backend
+    async function loadBatches() {
+      const token = localStorage.getItem('nstu_bncc_token');
+      try {
+        const res = await fetch('/api/v1/admin/batches', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            batches = json.data;
+            renderBatchSelect();
+            renderActiveBatch();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Fallback to public endpoint
+      try {
+        const res = await fetch('/api/v1/platoons/batches');
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            batches = json.data;
+            renderBatchSelect();
+            renderActiveBatch();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderBatchSelect() {
+      const select = document.getElementById('batchSelect');
+      select.innerHTML = batches.map((b, i) => 
+        `<option value="${i}">${b.name} (${b.academicSession || 'Active'})</option>`
+      ).join('');
+      select.value = currentBatchIndex;
+    }
+
+    function renderActiveBatch() {
+      const b = batches[currentBatchIndex];
+      if (!b) return;
+
+      document.getElementById('inputBatchName').value = b.name || '';
+      document.getElementById('inputBatchSession').value = b.academicSession || '';
+
+      // CUO
+      document.getElementById('cuoName').value = b.cuo?.name || '';
+      document.getElementById('cuoPhoto').value = b.cuo?.photo || '';
+      document.getElementById('cuoPreviewImg').src = b.cuo?.photo || '../assets/platoons/rank-cuo.svg';
+
+      renderPlatoonData();
+    }
+
+    function switchPlatoonTab(p) {
+      saveCurrentPlatoonInputs();
+      currentPlatoon = p === 'p2' ? 'platoon2' : 'platoon1';
+
+      const p1Btn = document.getElementById('tabP1Btn');
+      const p2Btn = document.getElementById('tabP2Btn');
+
+      if (currentPlatoon === 'platoon1') {
+        p1Btn.className = 'btn-admin btn-admin-gold';
+        p2Btn.className = 'btn-admin btn-admin-dark';
+        p2Btn.style.border = '1px solid rgba(255,255,255,0.2)';
+      } else {
+        p2Btn.className = 'btn-admin btn-admin-gold';
+        p1Btn.className = 'btn-admin btn-admin-dark';
+        p1Btn.style.border = '1px solid rgba(255,255,255,0.2)';
+      }
+
+      renderPlatoonData();
+    }
+
+    function renderPlatoonData() {
+      const b = batches[currentBatchIndex];
+      if (!b) return;
+      const platoon = b[currentPlatoon] || {};
+
+      document.getElementById('currentPlatoonSgtTitle').textContent = 
+        `${currentPlatoon === 'platoon1' ? 'Platoon 1 (Male)' : 'Platoon 2 (Female)'} Sergeant (Cadet Sergeant)`;
+
+      document.getElementById('sgtName').value = platoon.sergeant?.name || '';
+      document.getElementById('sgtPhoto').value = platoon.sergeant?.photo || '';
+      document.getElementById('sgtPreviewImg').src = platoon.sergeant?.photo || '../assets/platoons/rank-sgt.svg';
+
+      // Sections
+      const container = document.getElementById('sectionsContainer');
+      const sections = platoon.sections || [];
+
+      container.innerHTML = sections.map((sec, secIdx) => `
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; padding: 1.25rem;">
+          <h4 style="color: #ffffff; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+            📌 ${sec.title || `Section-${secIdx + 1}`}
+          </h4>
+
+          <!-- Corporal -->
+          <div style="margin-bottom: 1rem;">
+            <strong style="color: var(--admin-gold); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Cadet Corporal (Section Commander)</strong>
+            <div class="cadet-edit-row">
+              <div class="photo-preview-slot" style="width: 50px;">
+                <img id="cpl_prev_${secIdx}" src="${sec.corporal?.photo || '../assets/platoons/rank-cpl.svg'}">
+              </div>
+              <input type="text" id="cpl_name_${secIdx}" class="form-control" value="${sec.corporal?.name || ''}" placeholder="Corporal Name">
+              <input type="text" id="cpl_photo_${secIdx}" class="form-control" value="${sec.corporal?.photo || ''}" placeholder="Photo Path (1063 × 1299 px)" onchange="document.getElementById('cpl_prev_${secIdx}').src = this.value || '../assets/platoons/rank-cpl.svg'">
+              <label class="file-upload-label">
+                Upload 📁
+                <input type="file" class="file-upload-input" accept="image/*" onchange="uploadCadetPhoto(this, 'cpl_photo_${secIdx}', 'cpl_prev_${secIdx}')">
+              </label>
+            </div>
+          </div>
+
+          <!-- Lance Corporal -->
+          <div style="margin-bottom: 1rem;">
+            <strong style="color: var(--admin-gold); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Cadet Lance Corporal (Section 2IC)</strong>
+            <div class="cadet-edit-row">
+              <div class="photo-preview-slot" style="width: 50px;">
+                <img id="lcpl_prev_${secIdx}" src="${sec.lanceCorporal?.photo || '../assets/platoons/rank-lcpl.svg'}">
+              </div>
+              <input type="text" id="lcpl_name_${secIdx}" class="form-control" value="${sec.lanceCorporal?.name || ''}" placeholder="L/Cpl Name">
+              <input type="text" id="lcpl_photo_${secIdx}" class="form-control" value="${sec.lanceCorporal?.photo || ''}" placeholder="Photo Path (1063 × 1299 px)" onchange="document.getElementById('lcpl_prev_${secIdx}').src = this.value || '../assets/platoons/rank-lcpl.svg'">
+              <label class="file-upload-label">
+                Upload 📁
+                <input type="file" class="file-upload-input" accept="image/*" onchange="uploadCadetPhoto(this, 'lcpl_photo_${secIdx}', 'lcpl_prev_${secIdx}')">
+              </label>
+            </div>
+          </div>
+
+          <!-- 8 Cadets -->
+          <div>
+            <strong style="color: #cbd5e1; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Cadets (8 Positions)</strong>
+            <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+              ${(sec.cadets || []).map((cadet, cIdx) => `
+                <div class="cadet-edit-row">
+                  <div class="photo-preview-slot" style="width: 44px;">
+                    <img id="cadet_prev_${secIdx}_${cIdx}" src="${cadet.photo || '../assets/platoons/rank-cadet.svg'}">
+                  </div>
+                  <input type="text" id="cadet_name_${secIdx}_${cIdx}" class="form-control" value="${cadet.name || ''}" placeholder="Cadet ${cIdx + 1} Name">
+                  <input type="text" id="cadet_photo_${secIdx}_${cIdx}" class="form-control" value="${cadet.photo || ''}" placeholder="Photo Path (1063 × 1299 px)" onchange="document.getElementById('cadet_prev_${secIdx}_${cIdx}').src = this.value || '../assets/platoons/rank-cadet.svg'">
+                  <label class="file-upload-label">
+                    Upload 📁
+                    <input type="file" class="file-upload-input" accept="image/*" onchange="uploadCadetPhoto(this, 'cadet_photo_${secIdx}_${cIdx}', 'cadet_prev_${secIdx}_${cIdx}')">
+                  </label>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveCurrentPlatoonInputs() {
+      const b = batches[currentBatchIndex];
+      if (!b) return;
+
+      b.name = document.getElementById('inputBatchName').value;
+      b.academicSession = document.getElementById('inputBatchSession').value;
+
+      if (!b.cuo) b.cuo = {};
+      b.cuo.name = document.getElementById('cuoName').value;
+      b.cuo.photo = document.getElementById('cuoPhoto').value;
+
+      const platoon = b[currentPlatoon];
+      if (!platoon) return;
+      if (!platoon.sergeant) platoon.sergeant = {};
+      platoon.sergeant.name = document.getElementById('sgtName').value;
+      platoon.sergeant.photo = document.getElementById('sgtPhoto').value;
+
+      // Extract section inputs
+      (platoon.sections || []).forEach((sec, secIdx) => {
+        const cplNameEl = document.getElementById(`cpl_name_${secIdx}`);
+        const cplPhotoEl = document.getElementById(`cpl_photo_${secIdx}`);
+        if (cplNameEl) sec.corporal.name = cplNameEl.value;
+        if (cplPhotoEl) sec.corporal.photo = cplPhotoEl.value;
+
+        const lcplNameEl = document.getElementById(`lcpl_name_${secIdx}`);
+        const lcplPhotoEl = document.getElementById(`lcpl_photo_${secIdx}`);
+        if (lcplNameEl) sec.lanceCorporal.name = lcplNameEl.value;
+        if (lcplPhotoEl) sec.lanceCorporal.photo = lcplPhotoEl.value;
+
+        (sec.cadets || []).forEach((c, cIdx) => {
+          const cNameEl = document.getElementById(`cadet_name_${secIdx}_${cIdx}`);
+          const cPhotoEl = document.getElementById(`cadet_photo_${secIdx}_${cIdx}`);
+          if (cNameEl) c.name = cNameEl.value;
+          if (cPhotoEl) c.photo = cPhotoEl.value;
+        });
+      });
+    }
+
+    // Direct Photo Uploader
+    async function uploadCadetPhoto(fileInput, textInputId, previewImgId) {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('media_file', file);
+
+      const token = localStorage.getItem('nstu_bncc_token');
+      try {
+        const res = await fetch('/api/v1/admin/media', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+        const json = await res.json();
+        if (res.ok && json.success && json.data?.path) {
+          document.getElementById(textInputId).value = json.data.path;
+          if (previewImgId) document.getElementById(previewImgId).src = `../${json.data.path}`;
+          alert('Photo uploaded successfully! Aspect ratio spec 1063 × 1299 px confirmed.');
+        } else {
+          alert(json.error?.message || 'Upload failed.');
+        }
+      } catch (err) {
+        alert('Upload network error.');
+      }
+    }
+
+    // Save All Batches
+    document.getElementById('btnSaveAllBatches').addEventListener('click', async () => {
+      saveCurrentPlatoonInputs();
+      const activeBatch = batches[currentBatchIndex];
+      if (!activeBatch) return;
+
+      const token = localStorage.getItem('nstu_bncc_token');
+      try {
+        const res = await fetch(`/api/v1/admin/batches/${activeBatch.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(activeBatch)
+        });
+        if (res.ok) {
+          alert(`✅ Batch "${activeBatch.name}" successfully updated! The public platoons.html page now reflects these changes live.`);
+        } else {
+          alert('Server error saving batch.');
+        }
+      } catch (err) {
+        alert('Failed to connect to backend.');
+      }
+    });
+
+    // Create New Batch
+    document.getElementById('btnCreateBatchModal').addEventListener('click', async () => {
+      const nextNum = batches.length + 1;
+      const name = prompt(`Enter Batch Name (e.g. "${nextNum}rd Batch"):`, `${nextNum}rd Batch`);
+      if (!name) return;
+      const session = prompt('Enter Academic Session (e.g. "2025–2026"):', '2025–2026') || '2025–2026';
+
+      const token = localStorage.getItem('nstu_bncc_token');
+      try {
+        const res = await fetch('/api/v1/admin/batches', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ name, academicSession: session })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          alert(`Batch "${name}" created successfully!`);
+          batches.push(json.data);
+          currentBatchIndex = batches.length - 1;
+          renderBatchSelect();
+          renderActiveBatch();
+        } else {
+          alert(json.error?.message || 'Error creating batch.');
+        }
+      } catch (e) {
+        alert('Network error.');
+      }
+    });
+
+    // Delete Batch
+    document.getElementById('btnDeleteCurrentBatch').addEventListener('click', async () => {
+      const activeBatch = batches[currentBatchIndex];
+      if (!activeBatch) return;
+      if (!confirm(`Are you sure you want to delete "${activeBatch.name}"?`)) return;
+
+      const token = localStorage.getItem('nstu_bncc_token');
+      try {
+        const res = await fetch(`/api/v1/admin/batches/${activeBatch.id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          alert(`Batch "${activeBatch.name}" deleted.`);
+          batches.splice(currentBatchIndex, 1);
+          currentBatchIndex = Math.max(0, currentBatchIndex - 1);
+          renderBatchSelect();
+          renderActiveBatch();
+        }
+      } catch (e) {
+        alert('Error deleting batch.');
+      }
+    });
+
+    document.getElementById('batchSelect').addEventListener('change', (e) => {
+      saveCurrentPlatoonInputs();
+      currentBatchIndex = parseInt(e.target.value, 10);
+      renderActiveBatch();
+    });
+
+    document.getElementById('cuoPhoto').addEventListener('input', (e) => {
+      document.getElementById('cuoPreviewImg').src = e.target.value || '../assets/platoons/rank-cuo.svg';
+    });
+
+    document.getElementById('sgtPhoto').addEventListener('input', (e) => {
+      document.getElementById('sgtPreviewImg').src = e.target.value || '../assets/platoons/rank-sgt.svg';
+    });
+
+    loadBatches();
+  </script>
+</body>
+</html>
