@@ -15,7 +15,7 @@
       academicSession: '2023–2024',
       status: '1st Pioneer Cadet Batch',
       cuo: {
-        name: 'Cadet Under Officer Name',
+        name: 'Md Himel Rana',
         role: 'Cadet Under Officer (CUO)',
         photo: '',
         rank: 'cuo'
@@ -24,9 +24,9 @@
         title: 'Platoon 1 (Male Cadets)',
         badge: 'PLATOON — 01',
         sergeant: {
-          name: 'Cadet Sergeant Name',
+          name: 'Eftekar Hossen',
           role: 'Platoon Sergeant',
-          photo: '',
+          photo: 'uploads/WhatsApp_Image_2026-10-15_at_8_32_11_PM_1792213258054.jpeg',
           rank: 'sgt'
         },
         sections: [
@@ -245,10 +245,24 @@
   }
 
   /**
+   * Resolves photo URL to absolute Render backend origin if relative path provided
+   */
+  function resolvePhotoUrl(photo) {
+    if (!photo || !photo.trim()) return '';
+    const trimmed = photo.trim();
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+      return trimmed;
+    }
+    const clean = trimmed.startsWith('/') ? trimmed.slice(1) : trimmed;
+    return `https://nstu-bncc-backend.onrender.com/${clean}`;
+  }
+
+  /**
    * Renders a single cadet card with photo placeholder (1063 x 1299 px) and rank badge
    */
   function renderCadetCard(cadet, rankType, extraClass = '') {
-    const hasPhoto = Boolean(cadet.photo && cadet.photo.trim().length > 0);
+    const photoUrl = resolvePhotoUrl(cadet.photo);
+    const hasPhoto = Boolean(photoUrl);
     const svgPath = `assets/platoons/rank-${rankType}.svg`;
     const displayName = cadet.name || 'Cadet Name';
     const displayRole = cadet.role || '';
@@ -257,7 +271,10 @@
       <div class="cadet-slot-card cadet-slot-card--${rankType} ${extraClass}">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           ${hasPhoto ? `
-            <img class="cadet-photo-img" src="${escapeHtml(cadet.photo)}" alt="${escapeHtml(displayName)}" loading="lazy">
+            <img class="cadet-photo-img" src="${escapeHtml(photoUrl)}" alt="${escapeHtml(displayName)}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+            <div class="cadet-placeholder-badge" style="display: none;">
+              <img src="${svgPath}" alt="${rankType.toUpperCase()} Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
           ` : `
             <div class="cadet-placeholder-badge">
               <img src="${svgPath}" alt="${rankType.toUpperCase()} Insignia" class="rank-insignia-svg" loading="lazy">
@@ -545,13 +562,17 @@
    */
   async function fetchBackendBatches() {
     const candidateEndpoints = [
+      'https://nstu-bncc-backend.onrender.com/api/v1/platoons/batches',
       '/api/v1/platoons/batches',
       'http://localhost:5000/api/v1/platoons/batches'
     ];
 
     for (const url of candidateEndpoints) {
       try {
-        const response = await fetch(url, { mode: 'cors' });
+        const response = await fetch(url, { 
+          mode: 'cors',
+          cache: 'no-store'
+        });
         if (response.ok) {
           const json = await response.json();
           if (json.success && Array.isArray(json.data) && json.data.length > 0) {

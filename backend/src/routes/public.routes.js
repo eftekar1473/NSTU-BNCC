@@ -11,7 +11,7 @@ const db = require('../config/db');
 router.get('/health', (req, res) => {
   res.json({
     success: true,
-    version: '2.1.1',
+    version: '2.1.2',
     timestamp: new Date().toISOString()
   });
 });
@@ -120,11 +120,26 @@ router.get('/platoons', async (req, res) => {
 });
 
 // GET /api/v1/platoons/batches
-router.get('/platoons/batches', (req, res) => {
+router.get('/platoons/batches', async (req, res) => {
   const store = db.getStore();
+  let batches = store.platoon_batches || [];
+
+  if (db.isPostgres()) {
+    try {
+      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_batches'");
+      if (result.rows && result.rows.length > 0) {
+        batches = JSON.parse(result.rows[0].setting_value);
+        store.platoon_batches = batches;
+      }
+    } catch (err) {
+      console.warn('[Batches Query Fallback]:', err.message);
+    }
+  }
+
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.json({
     success: true,
-    data: store.platoon_batches || []
+    data: batches
   });
 });
 

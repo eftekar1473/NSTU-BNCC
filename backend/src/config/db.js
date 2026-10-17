@@ -55,11 +55,11 @@ const inMemoryStore = {
       name: '1st Batch',
       academicSession: '2023–2024',
       status: '1st Pioneer Cadet Batch',
-      cuo: { name: 'Cadet Under Officer Name', role: 'Cadet Under Officer (CUO)', photo: '', rank: 'cuo' },
+      cuo: { name: 'Md Himel Rana', role: 'Cadet Under Officer (CUO)', photo: '', rank: 'cuo' },
       platoon1: {
         title: 'Platoon 1 (Male Cadets)',
         badge: 'PLATOON — 01',
-        sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+        sergeant: { name: 'Eftekar Hossen', role: 'Platoon Sergeant', photo: 'uploads/WhatsApp_Image_2026-10-15_at_8_32_11_PM_1792213258054.jpeg', rank: 'sgt' },
         sections: [
           {
             number: 1,
