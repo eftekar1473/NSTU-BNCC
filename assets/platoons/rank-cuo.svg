@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 489" width="400" height="489">
+  <defs>
+    <linearGradient id="cuoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#990006"/>
+      <stop offset="50%" stop-color="#7a0004"/>
+      <stop offset="100%" stop-color="#550003"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a1"/>
+      <stop offset="40%" stop-color="#facc15"/>
+      <stop offset="70%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="6" y="6" width="388" height="477" rx="14" fill="url(#cuoBg)" stroke="url(#goldGrad)" stroke-width="6"/>
+  <rect x="18" y="18" width="364" height="453" rx="8" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4,3"/>
+
+  <!-- BNCC Arc/Title -->
+  <text x="200" y="65" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="34" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="8" filter="url(#shadow)">BNCC</text>
+
+  <!-- CUO Star & Emblem Insignia -->
+  <g transform="translate(200, 210)" filter="url(#shadow)">
+    <!-- Laurel Wreath -->
+    <path d="M-85,25 C-105,-25 -80,-85 -25,-105 C-20,-75 -45,-30 -45,15 Z" fill="url(#goldGrad)"/>
+    <path d="M85,25 C105,-25 80,-85 25,-105 C20,-75 45,-30 45,15 Z" fill="url(#goldGrad)"/>
+
+    <!-- Central Star / Diamond Pip -->
+    <polygon points="0,-75 18,-25 70,-25 28,8 44,58 0,26 -44,58 -28,8 -70,-25 -18,-25" fill="url(#goldGrad)" stroke="#7a0004" stroke-width="2"/>
+    <circle cx="0" cy="-6" r="14" fill="#7a0004" stroke="url(#goldGrad)" stroke-width="3"/>
+
+    <!-- Crossed Swords / Baton -->
+    <path d="M-55,75 L55,-35 M-50,80 L-60,70 M45,-40 L60,-25" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M55,75 L-55,-35 M50,80 L60,70 M-45,-40 L-60,-25" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rank Title Banner -->
+  <rect x="25" y="375" width="350" height="52" rx="8" fill="#1e0002" stroke="url(#goldGrad)" stroke-width="2"/>
+  <text x="200" y="411" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="21" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="3" filter="url(#shadow)">CADET UNDER OFFICER</text>
+
+  <!-- Photo Size Specification Marker -->
+  <text x="200" y="455" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#facc15" text-anchor="middle" opacity="0.75" letter-spacing="1">PHOTO SPEC: 1063 × 1299 PX</text>
+</svg>

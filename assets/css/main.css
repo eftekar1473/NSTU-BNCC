@@ -2319,3 +2319,657 @@ a:hover {
     font-size: 1.05rem;
   }
 }
+/* ==========================================================================
+   PLATOONS SECTION — Military Rank Hierarchy & Batch Switching
+   Photo Specifications: 1063 × 1299 px (Aspect Ratio 1063:1299)
+   Chain of Command: CUO -> Platoon Sgt -> Cpl -> L/Cpl -> Cadets
+   ========================================================================== */
+
+.platoon-hierarchy-section {
+  padding: 2.5rem 0 5rem 0;
+  position: relative;
+}
+
+.hierarchy-container {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* --- Upper Batch Selector Toolbar --- */
+.batch-control-bar {
+  background: rgba(12, 26, 46, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.4rem;
+  margin-bottom: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.batch-dropdown-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.batch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.batch-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.batch-dropdown-btn {
+  background: linear-gradient(135deg, #1b3252 0%, #0d1e34 100%);
+  border: 1.5px solid var(--gold-500);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+}
+
+.batch-dropdown-btn:hover {
+  background: #1f3c64;
+  border-color: var(--gold-300);
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.35);
+  transform: translateY(-1px);
+}
+
+.batch-btn-arrow {
+  color: var(--gold-400);
+  transition: transform 0.2s ease;
+}
+
+.batch-dropdown-container.is-open .batch-btn-arrow {
+  transform: rotate(180deg);
+}
+
+.batch-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 230px;
+  background: #081220;
+  border: 1.5px solid var(--gold-500);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+  z-index: 120;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.batch-dropdown-container.is-open .batch-dropdown-menu {
+  display: flex;
+  animation: batchMenuPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes batchMenuPop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.batch-dropdown-item {
+  padding: 0.8rem 1.15rem;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.15s ease;
+}
+
+.batch-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.batch-dropdown-item:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: #ffffff;
+  padding-left: 1.35rem;
+}
+
+.batch-dropdown-item.active {
+  background: rgba(212, 175, 55, 0.22);
+  color: var(--gold-300);
+  font-weight: 800;
+  border-left: 4px solid var(--gold-400);
+}
+
+.batch-item-star {
+  color: var(--gold-400);
+  font-size: 0.85rem;
+}
+
+.batch-item-session {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.batch-status-display {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.batch-indicator-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.platoon-view-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(4, 9, 19, 0.6);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.filter-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+}
+
+.filter-btn.active {
+  background: var(--gold-500);
+  color: #040913;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+}
+
+/* --- Rank Hierarchy Banners (Green with Arrows) --- */
+.hierarchy-rank-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  position: relative;
+  width: 100%;
+}
+
+.rank-banner-pill {
+  background: #00c02b;
+  color: #000000;
+  font-weight: 900;
+  font-size: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  padding: 0.32rem 1.6rem;
+  border-radius: 3px;
+  box-shadow: 0 3px 12px rgba(0, 192, 43, 0.45);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rank-banner-arrow {
+  flex: 1;
+  height: 2px;
+  background: #2563eb;
+  position: relative;
+}
+
+.rank-banner-arrow--left::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 9px solid #2563eb;
+}
+
+.rank-banner-arrow--right::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 9px solid #2563eb;
+}
+
+/* --- CUO Stage (Centered Top Slot) --- */
+.cuo-command-stage {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0 1.75rem 0;
+}
+
+.cadet-card--cuo-top {
+  width: 175px;
+}
+
+/* --- Platoons Formation Dual Box Wrapper --- */
+.platoons-formation-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.platoon-box {
+  background: rgba(6, 14, 26, 0.85);
+  border: 2px solid #1e3a5f;
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.15rem 1.5rem 1.15rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.platoon-box--p1 {
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+.platoon-box--p2 {
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+.platoon-box-header {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+.platoon-badge {
+  display: inline-block;
+  padding: 0.25rem 0.95rem;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.platoon-badge--male {
+  background: rgba(37, 99, 235, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+}
+
+.platoon-badge--female {
+  background: rgba(225, 29, 72, 0.18);
+  color: #fb7185;
+  border: 1px solid rgba(225, 29, 72, 0.6);
+}
+
+.platoon-box-title {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Platoon Sergeant Tier */
+.platoon-sergeant-tier {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.cadet-card--sgt-top {
+  width: 125px;
+}
+
+/* Inner Rank Divider within Platoons */
+.inner-rank-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.divider-pill {
+  background: #00c02b;
+  color: #000000;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 0.25rem 1rem;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 192, 43, 0.4);
+  white-space: nowrap;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2px;
+  background: #2563eb;
+}
+
+/* --- Sections Grid (Section-1, Section-2, Section-3) --- */
+.platoon-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.section-column {
+  background: rgba(12, 26, 46, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.section-column-header {
+  text-align: center;
+  margin-bottom: 0.85rem;
+  width: 100%;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.section-header-title {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: block;
+  letter-spacing: 0.02em;
+}
+
+.section-rank-unit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.section-rank-unit .cadet-slot-card {
+  width: 100%;
+  max-width: 105px;
+}
+
+.section-micro-divider {
+  width: 100%;
+  text-align: center;
+  margin: 0.6rem 0 0.5rem 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-micro-divider span {
+  background: #00c02b;
+  color: #000000;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 0.15rem 0.55rem;
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+}
+
+.section-micro-divider::before,
+.section-micro-divider::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: #2563eb;
+}
+
+.section-micro-divider::before {
+  margin-right: 4px;
+}
+
+.section-micro-divider::after {
+  margin-left: 4px;
+}
+
+/* --- Cadets 2x4 Grid (8 Cadets per section) --- */
+.section-cadets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem 0.45rem;
+  width: 100%;
+}
+
+.cadet-card--grid-item {
+  width: 100%;
+}
+
+/* --- Single Cadet Card & Photo Box (1063 x 1299 px Aspect Ratio) --- */
+.cadet-slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cadet-photo-frame {
+  width: 100%;
+  aspect-ratio: 1063 / 1299;
+  position: relative;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #8a0005 0%, #630003 100%);
+  border: 1.5px solid rgba(225, 29, 72, 0.65);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cadet-photo-frame:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-400);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(250, 204, 21, 0.3);
+}
+
+.cadet-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cadet-placeholder-badge {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-insignia-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.photo-size-spec {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #facc15;
+  font-size: 0.52rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 1px 3px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.cadet-photo-frame:hover .photo-size-spec {
+  opacity: 1;
+}
+
+/* Cadet Metadata & Below Photo Name */
+.cadet-meta {
+  width: 100%;
+  text-align: center;
+  margin-top: 5px;
+  padding: 0 2px;
+}
+
+.cadet-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.cadet-rank-sub {
+  font-size: 0.62rem;
+  color: var(--gold-400);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+/* Specific Card Sizes for Ranks */
+.cadet-slot-card--cuo .cadet-name {
+  font-size: 0.92rem;
+}
+.cadet-slot-card--cuo .cadet-rank-sub {
+  font-size: 0.75rem;
+}
+
+.cadet-slot-card--sgt .cadet-name {
+  font-size: 0.82rem;
+}
+.cadet-slot-card--sgt .cadet-rank-sub {
+  font-size: 0.7rem;
+}
+
+/* Hidden state for non-selected batches */
+.batch-hierarchy-container.is-hidden {
+  display: none !important;
+}
+
+.batch-hierarchy-container.is-active {
+  display: block;
+  animation: batchFadeIn 0.25s ease-out;
+}
+
+@keyframes batchFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Platoon Responsive Filters */
+#hierarchyBatchesStage.filter-view-p1 .platoon-box--p2 {
+  display: none !important;
+}
+
+#hierarchyBatchesStage.filter-view-p1 .platoons-formation-wrapper {
+  grid-template-columns: 1fr;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#hierarchyBatchesStage.filter-view-p2 .platoon-box--p1 {
+  display: none !important;
+}
+
+#hierarchyBatchesStage.filter-view-p2 .platoons-formation-wrapper {
+  grid-template-columns: 1fr;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 1350px) {
+  .platoons-formation-wrapper {
+    gap: 1.25rem;
+  }
+  .platoon-sections-grid {
+    gap: 0.65rem;
+  }
+  .section-column {
+    padding: 0.65rem 0.35rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .platoons-formation-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .batch-control-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .batch-dropdown-group {
+    justify-content: space-between;
+  }
+  .platoon-view-filters {
+    width: 100%;
+    justify-content: center;
+  }
+  .filter-btn {
+    flex: 1;
+    text-align: center;
+  }
+  .platoon-sections-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .section-column {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

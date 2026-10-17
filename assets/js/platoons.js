@@ -1,0 +1,625 @@
+/**
+ * NSTU BNCC — Platoons Hierarchy & Batch Management Module
+ * Handles military chain-of-command rendering, dynamic batch switching,
+ * photo placeholder framing (1063 × 1299 px), and backend data synchronization.
+ */
+
+(function () {
+  'use strict';
+
+  // Default Built-in Batch Dataset (Fallback and Static Preview)
+  const DEFAULT_BATCHES = [
+    {
+      id: 'batch-1',
+      name: '1st Batch',
+      academicSession: '2023–2024',
+      status: '1st Pioneer Cadet Batch',
+      cuo: {
+        name: 'Cadet Under Officer Name',
+        role: 'Cadet Under Officer (CUO)',
+        photo: '',
+        rank: 'cuo'
+      },
+      platoon1: {
+        title: 'Platoon 1 (Male Cadets)',
+        badge: 'PLATOON — 01',
+        sergeant: {
+          name: 'Cadet Sergeant Name',
+          role: 'Platoon Sergeant',
+          photo: '',
+          rank: 'sgt'
+        },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 1}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 17}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          }
+        ]
+      },
+      platoon2: {
+        title: 'Platoon 2 (Female Cadets)',
+        badge: 'PLATOON — 02',
+        sergeant: {
+          name: 'Cadet Sergeant Name',
+          role: 'Platoon Sergeant',
+          photo: '',
+          rank: 'sgt'
+        },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 1}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 17}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          }
+        ]
+      }
+    },
+    {
+      id: 'batch-2',
+      name: '2nd Batch',
+      academicSession: '2024–2025',
+      status: 'Current Operational Batch',
+      cuo: {
+        name: 'Cadet Under Officer (2nd Batch)',
+        role: 'Cadet Under Officer (CUO)',
+        photo: '',
+        rank: 'cuo'
+      },
+      platoon1: {
+        title: 'Platoon 1 (Male Cadets)',
+        badge: 'PLATOON — 01',
+        sergeant: {
+          name: 'Cadet Sergeant (2nd Batch)',
+          role: 'Platoon Sergeant',
+          photo: '',
+          rank: 'sgt'
+        },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 1}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 17}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          }
+        ]
+      },
+      platoon2: {
+        title: 'Platoon 2 (Female Cadets)',
+        badge: 'PLATOON — 02',
+        sergeant: {
+          name: 'Cadet Sergeant (2nd Batch)',
+          role: 'Platoon Sergeant',
+          photo: '',
+          rank: 'sgt'
+        },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 1}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({
+              name: `Cadet Name ${i + 17}`,
+              role: 'Cadet',
+              photo: '',
+              rank: 'cadet'
+            }))
+          }
+        ]
+      }
+    }
+  ];
+
+  // Active state store
+  let activeBatches = [...DEFAULT_BATCHES];
+  let currentSelectedBatchId = 'batch-1';
+
+  /**
+   * Escape HTML utility to prevent XSS
+   */
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  /**
+   * Renders a single cadet card with photo placeholder (1063 x 1299 px) and rank badge
+   */
+  function renderCadetCard(cadet, rankType, extraClass = '') {
+    const hasPhoto = Boolean(cadet.photo && cadet.photo.trim().length > 0);
+    const svgPath = `assets/platoons/rank-${rankType}.svg`;
+    const displayName = cadet.name || 'Cadet Name';
+    const displayRole = cadet.role || '';
+
+    return `
+      <div class="cadet-slot-card cadet-slot-card--${rankType} ${extraClass}">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          ${hasPhoto ? `
+            <img class="cadet-photo-img" src="${escapeHtml(cadet.photo)}" alt="${escapeHtml(displayName)}" loading="lazy">
+          ` : `
+            <div class="cadet-placeholder-badge">
+              <img src="${svgPath}" alt="${rankType.toUpperCase()} Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          `}
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">${escapeHtml(displayName)}</div>
+          ${displayRole ? `<div class="cadet-rank-sub">${escapeHtml(displayRole)}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Renders a single platoon box (Platoon 1 or Platoon 2)
+   */
+  function renderPlatoonBox(platoonData, platoonKey) {
+    const isP2 = platoonKey === 'platoon2';
+    const badgeClass = isP2 ? 'platoon-badge--female' : 'platoon-badge--male';
+
+    return `
+      <div class="platoon-box ${isP2 ? 'platoon-box--p2' : 'platoon-box--p1'}" id="${platoonKey}-box">
+        <!-- Platoon Header -->
+        <div class="platoon-box-header">
+          <span class="platoon-badge ${badgeClass}">${escapeHtml(platoonData.badge || 'PLATOON')}</span>
+          <h3 class="platoon-box-title">${escapeHtml(platoonData.title)}</h3>
+        </div>
+
+        <!-- Platoon Sergeant Row -->
+        <div class="platoon-sergeant-tier">
+          ${renderCadetCard(platoonData.sergeant, 'sgt', 'cadet-card--sgt-top')}
+        </div>
+
+        <!-- Shared Rank Divider inside Platoon: Cadet Corporal -->
+        <div class="inner-rank-divider">
+          <span class="divider-line"></span>
+          <span class="divider-pill">Cadet Corporal</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <!-- 3 Sections Row -->
+        <div class="platoon-sections-grid">
+          ${platoonData.sections.map(section => `
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">${escapeHtml(section.title)}</span>
+              </div>
+
+              <!-- Corporal Slot -->
+              <div class="section-rank-unit unit--cpl">
+                ${renderCadetCard(section.corporal, 'cpl')}
+              </div>
+
+              <!-- Inner Divider: Lance Corporal -->
+              <div class="section-micro-divider">
+                <span>Cadet Lance Corporal</span>
+              </div>
+
+              <!-- Lance Corporal Slot -->
+              <div class="section-rank-unit unit--lcpl">
+                ${renderCadetCard(section.lanceCorporal, 'lcpl')}
+              </div>
+
+              <!-- Inner Divider: Cadets -->
+              <div class="section-micro-divider">
+                <span>Cadet</span>
+              </div>
+
+              <!-- Cadets 2x4 Grid (8 Cadets) -->
+              <div class="section-cadets-grid">
+                ${section.cadets.map(cadet => renderCadetCard(cadet, 'cadet', 'cadet-card--grid-item')).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Generates the entire military hierarchy view for a specific batch
+   */
+  function renderBatchHierarchy(batch) {
+    return `
+      <div class="batch-hierarchy-container" id="batch-view-${batch.id}" data-batch-id="${batch.id}">
+        <!-- Top Level 1: Cadet Under Officer (CUO) Banner & Card -->
+        <div class="hierarchy-rank-banner rank-banner--cuo">
+          <div class="rank-banner-arrow rank-banner-arrow--left"></div>
+          <span class="rank-banner-pill">Cadet Under Officer</span>
+          <div class="rank-banner-arrow rank-banner-arrow--right"></div>
+        </div>
+
+        <!-- CUO Centered Card -->
+        <div class="cuo-command-stage">
+          ${renderCadetCard(batch.cuo, 'cuo', 'cadet-card--cuo-top')}
+        </div>
+
+        <!-- Level 2: Cadet Sergeant Global Banner -->
+        <div class="hierarchy-rank-banner rank-banner--sgt">
+          <div class="rank-banner-arrow rank-banner-arrow--left"></div>
+          <span class="rank-banner-pill">Cadet Sergeant</span>
+          <div class="rank-banner-arrow rank-banner-arrow--right"></div>
+        </div>
+
+        <!-- Dual Platoons Formation (Platoon-1 and Platoon-2 Side-by-Side) -->
+        <div class="platoons-formation-wrapper" id="formation-${batch.id}">
+          ${renderPlatoonBox(batch.platoon1, 'platoon1')}
+          ${renderPlatoonBox(batch.platoon2, 'platoon2')}
+        </div>
+      </div>
+    `;
+  }
+
+  /**
+   * Populates the custom Batch Dropdown menu options
+   */
+  function populateBatchDropdown() {
+    const dropdownMenu = document.getElementById('batchDropdownList');
+    const selectedTextEl = document.getElementById('selectedBatchText');
+    const headingEl = document.getElementById('batchCurrentHeading');
+
+    if (!dropdownMenu) return;
+
+    dropdownMenu.innerHTML = '';
+
+    activeBatches.forEach(batch => {
+      const isSelected = batch.id === currentSelectedBatchId;
+      const item = document.createElement('div');
+      item.className = `batch-dropdown-item ${isSelected ? 'active' : ''}`;
+      item.setAttribute('role', 'option');
+      item.setAttribute('data-batch-id', batch.id);
+      item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      item.innerHTML = `
+        <span class="batch-item-star">★</span>
+        <span class="batch-item-title">${escapeHtml(batch.name)}</span>
+        ${batch.academicSession ? `<span class="batch-item-session">(${escapeHtml(batch.academicSession)})</span>` : ''}
+      `;
+
+      item.addEventListener('click', () => {
+        selectBatch(batch.id);
+        closeDropdown();
+      });
+
+      dropdownMenu.appendChild(item);
+    });
+
+    const activeObj = activeBatches.find(b => b.id === currentSelectedBatchId) || activeBatches[0];
+    if (activeObj) {
+      if (selectedTextEl) selectedTextEl.textContent = activeObj.name;
+      if (headingEl) headingEl.textContent = `${activeObj.name} Hierarchy`;
+    }
+  }
+
+  /**
+   * Switch the visible batch.
+   * Requirement 9: Only the selected batch is shown! All other batches remain strictly hidden.
+   */
+  function selectBatch(batchId) {
+    currentSelectedBatchId = batchId;
+
+    // Update Dropdown UI
+    const selectedTextEl = document.getElementById('selectedBatchText');
+    const headingEl = document.getElementById('batchCurrentHeading');
+    const allItems = document.querySelectorAll('.batch-dropdown-item');
+
+    allItems.forEach(item => {
+      const isMatch = item.getAttribute('data-batch-id') === batchId;
+      item.classList.toggle('active', isMatch);
+      item.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const targetBatch = activeBatches.find(b => b.id === batchId);
+    if (targetBatch) {
+      if (selectedTextEl) selectedTextEl.textContent = targetBatch.name;
+      if (headingEl) headingEl.textContent = `${targetBatch.name} Hierarchy`;
+    }
+
+    // Toggle display of batch hierarchy containers
+    const allBatchViews = document.querySelectorAll('.batch-hierarchy-container');
+    allBatchViews.forEach(view => {
+      const viewBatchId = view.getAttribute('data-batch-id');
+      if (viewBatchId === batchId) {
+        view.style.display = 'block';
+        view.classList.remove('is-hidden');
+        view.classList.add('is-active');
+      } else {
+        view.style.display = 'none';
+        view.classList.remove('is-active');
+        view.classList.add('is-hidden');
+      }
+    });
+
+    // Save to session or history state without hash jump
+    if (window.history && window.history.replaceState) {
+      const url = new URL(window.location);
+      url.searchParams.set('batch', batchId);
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  /**
+   * Toggles dropdown open/closed state
+   */
+  function toggleDropdown() {
+    const container = document.getElementById('batchDropdownContainer');
+    const btn = document.getElementById('batchSelectBtn');
+    if (!container || !btn) return;
+
+    const isOpen = container.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  /**
+   * Closes the dropdown
+   */
+  function closeDropdown() {
+    const container = document.getElementById('batchDropdownContainer');
+    const btn = document.getElementById('batchSelectBtn');
+    if (container) container.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  /**
+   * Renders all batches into the DOM stage
+   */
+  function renderAllBatchesStage() {
+    const stage = document.getElementById('hierarchyBatchesStage');
+    if (!stage) return;
+
+    stage.innerHTML = activeBatches.map(renderBatchHierarchy).join('');
+
+    // Ensure only the selected batch is visible
+    selectBatch(currentSelectedBatchId);
+  }
+
+  /**
+   * Setup interactive listeners
+   */
+  function setupListeners() {
+    const selectBtn = document.getElementById('batchSelectBtn');
+    if (selectBtn) {
+      selectBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleDropdown();
+      });
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener('click', function (e) {
+      const container = document.getElementById('batchDropdownContainer');
+      if (container && !container.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    // Close dropdown on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDropdown();
+      }
+    });
+
+    // Platoon filter buttons (Both Platoons / Platoon 1 / Platoon 2) for responsive usability
+    const filterBtns = document.querySelectorAll('.platoon-view-filters .filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        const view = this.getAttribute('data-view');
+        const stage = document.getElementById('hierarchyBatchesStage');
+        if (stage) {
+          stage.classList.remove('filter-view-p1', 'filter-view-p2');
+          if (view === 'platoon-1') stage.classList.add('filter-view-p1');
+          if (view === 'platoon-2') stage.classList.add('filter-view-p2');
+        }
+      });
+    });
+  }
+
+  /**
+   * Fetch batches from backend API (/api/v1/platoons/batches) with fallback
+   */
+  async function fetchBackendBatches() {
+    const candidateEndpoints = [
+      '/api/v1/platoons/batches',
+      'http://localhost:5000/api/v1/platoons/batches'
+    ];
+
+    for (const url of candidateEndpoints) {
+      try {
+        const response = await fetch(url, { mode: 'cors' });
+        if (response.ok) {
+          const json = await response.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            activeBatches = json.data;
+            renderAllBatchesStage();
+            populateBatchDropdown();
+            return;
+          }
+        }
+      } catch (e) {
+        // Continue to next candidate
+      }
+    }
+
+    // Default static fallback
+    renderAllBatchesStage();
+    populateBatchDropdown();
+  }
+
+  /**
+   * Public API for adding batches dynamically from backend or console
+   */
+  window.addPlatoonBatch = function (newBatch) {
+    if (!newBatch || !newBatch.id) {
+      console.error('Invalid batch object. Must have at least an "id" property.');
+      return;
+    }
+
+    const existingIndex = activeBatches.findIndex(b => b.id === newBatch.id);
+    if (existingIndex >= 0) {
+      activeBatches[existingIndex] = newBatch;
+    } else {
+      activeBatches.push(newBatch);
+    }
+
+    renderAllBatchesStage();
+    populateBatchDropdown();
+    selectBatch(newBatch.id);
+  };
+
+  window.selectPlatoonBatch = selectBatch;
+
+  function initModule() {
+    // Check URL parameters for batch (e.g. ?batch=batch-2)
+    const urlParams = new URLSearchParams(window.location.search);
+    const queryBatch = urlParams.get('batch');
+    if (queryBatch && activeBatches.some(b => b.id === queryBatch)) {
+      currentSelectedBatchId = queryBatch;
+    }
+
+    setupListeners();
+
+    // If stage is empty, render default batches; if already pre-rendered, just sync dropdown and selection
+    const stage = document.getElementById('hierarchyBatchesStage');
+    if (stage && (!stage.children || stage.children.length === 0)) {
+      renderAllBatchesStage();
+    } else {
+      selectBatch(currentSelectedBatchId);
+    }
+    populateBatchDropdown();
+
+    // Check backend in background for any updates
+    fetchBackendBatches();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModule);
+  } else {
+    initModule();
+  }
+})();

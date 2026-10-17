@@ -7,6 +7,15 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
 
+// GET /api/v1/health
+router.get('/health', (req, res) => {
+  res.json({
+    success: true,
+    version: '2.1.1',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // GET /api/v1/site-settings
 router.get('/site-settings', (req, res) => {
   const store = db.getStore();
