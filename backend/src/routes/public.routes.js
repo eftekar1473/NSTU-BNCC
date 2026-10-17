@@ -119,6 +119,19 @@ router.get('/platoons/batches', (req, res) => {
   });
 });
 
+// GET /api/v1/platoons/batches/:id
+router.get('/platoons/batches/:id', (req, res) => {
+  const store = db.getStore();
+  const batch = (store.platoon_batches || []).find(b => b.id === req.params.id);
+  if (!batch) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Batch ${req.params.id} not found.` }
+    });
+  }
+  res.json({ success: true, data: batch });
+});
+
 // GET /api/v1/achievements
 router.get('/achievements', (req, res) => {
   res.json({

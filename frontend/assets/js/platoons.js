@@ -544,22 +544,29 @@
    * Fetch batches from backend API (/api/v1/platoons/batches) with fallback
    */
   async function fetchBackendBatches() {
-    try {
-      const response = await fetch('/api/v1/platoons/batches');
-      if (response.ok) {
-        const json = await response.json();
-        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          activeBatches = json.data;
-          renderAllBatchesStage();
-          populateBatchDropdown();
-          return;
+    const candidateEndpoints = [
+      '/api/v1/platoons/batches',
+      'http://localhost:5000/api/v1/platoons/batches'
+    ];
+
+    for (const url of candidateEndpoints) {
+      try {
+        const response = await fetch(url, { mode: 'cors' });
+        if (response.ok) {
+          const json = await response.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            activeBatches = json.data;
+            renderAllBatchesStage();
+            populateBatchDropdown();
+            return;
+          }
         }
+      } catch (e) {
+        // Continue to next candidate
       }
-    } catch (e) {
-      // Backend not running or endpoint not yet configured; graceful fallback to DEFAULT_BATCHES
-      console.info('[Platoons Module] Backend batches API inactive or unreachable. Using initialized batch structures.', e.message);
     }
 
+    // Default static fallback
     renderAllBatchesStage();
     populateBatchDropdown();
   }
@@ -596,6 +603,17 @@
     }
 
     setupListeners();
+
+    // If stage is empty, render default batches; if already pre-rendered, just sync dropdown and selection
+    const stage = document.getElementById('hierarchyBatchesStage');
+    if (stage && (!stage.children || stage.children.length === 0)) {
+      renderAllBatchesStage();
+    } else {
+      selectBatch(currentSelectedBatchId);
+    }
+    populateBatchDropdown();
+
+    // Check backend in background for any updates
     fetchBackendBatches();
   }
 

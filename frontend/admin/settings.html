@@ -225,6 +225,100 @@
           </form>
         </div>
       </div>
+
+      <!-- Cadet Batches & Platoons Hierarchy Manager (platoons.html) -->
+      <div class="admin-panel" style="margin-top: 2rem;">
+        <div class="admin-panel__header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 class="admin-panel__title">🎖️ Cadet Batches &amp; Platoon Hierarchy Manager (platoons.html)</h3>
+            <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Manage batches, CUO, commanders, and cadets for the Platoons page. Photo Spec: <strong>1063 × 1299 px</strong></span>
+          </div>
+          <button type="button" class="btn-admin btn-admin-gold" id="btnCreateNewBatch" style="padding: 0.45rem 1rem; font-size: 0.85rem;">+ Create New Batch</button>
+        </div>
+        <div style="padding: 1.5rem;">
+          <!-- Batch Selector Bar -->
+          <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08);">
+            <label style="font-weight: 700; color: var(--admin-gold);">Select Batch to Edit:</label>
+            <select id="adminBatchSelector" class="form-control" style="max-width: 260px;">
+              <option value="batch-1">1st Batch (2023–2024)</option>
+              <option value="batch-2">2nd Batch (2024–2025)</option>
+            </select>
+            <button type="button" class="btn-admin btn-admin-danger" id="btnDeleteBatch" style="margin-left: auto; padding: 0.4rem 0.85rem; font-size: 0.8rem;">Delete Batch</button>
+          </div>
+
+          <!-- Batch Edit Form -->
+          <form id="batchHierarchyForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Batch Name *</label>
+                <input type="text" id="batchEditName" class="form-control" value="1st Batch" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Academic Session</label>
+                <input type="text" id="batchEditSession" class="form-control" value="2023–2024">
+              </div>
+            </div>
+
+            <!-- CUO Section -->
+            <div style="background: rgba(212,175,55,0.04); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem;">
+              <h4 style="color: var(--admin-gold); margin-bottom: 0.75rem;">★ Cadet Under Officer (CUO) — Top Center Slot</h4>
+              <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 1rem;">Photo requirement: 1063 × 1299 px portrait photo. Leave URL blank to use default rank crest.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">CUO Name</label>
+                  <input type="text" id="cuoNameInput" class="form-control" value="Cadet Under Officer Name">
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">CUO Photo URL / Asset Path (1063 × 1299 px)</label>
+                  <input type="text" id="cuoPhotoInput" class="form-control" placeholder="uploads/cuo_photo.jpg or assets/...">
+                </div>
+              </div>
+            </div>
+
+            <!-- Platoon 1 & 2 Sergeants -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <!-- Platoon 1 Sgt -->
+              <div style="background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.3); border-radius: 8px; padding: 1.25rem;">
+                <h4 style="color: #60a5fa; margin-bottom: 0.75rem;">Platoon 1 (Male) — Cadet Sergeant</h4>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Sergeant Name</label>
+                  <input type="text" id="p1SgtNameInput" class="form-control" value="Cadet Sergeant Name">
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Photo URL / Path (1063 × 1299 px)</label>
+                  <input type="text" id="p1SgtPhotoInput" class="form-control" placeholder="uploads/p1_sgt.jpg">
+                </div>
+              </div>
+
+              <!-- Platoon 2 Sgt -->
+              <div style="background: rgba(225,29,72,0.05); border: 1px solid rgba(225,29,72,0.3); border-radius: 8px; padding: 1.25rem;">
+                <h4 style="color: #fb7185; margin-bottom: 0.75rem;">Platoon 2 (Female) — Cadet Sergeant</h4>
+                <div style="margin-bottom: 1rem;">
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Sergeant Name</label>
+                  <input type="text" id="p2SgtNameInput" class="form-control" value="Cadet Sergeant Name">
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Photo URL / Path (1063 × 1299 px)</label>
+                  <input type="text" id="p2SgtPhotoInput" class="form-control" placeholder="uploads/p2_sgt.jpg">
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct JSON / Detailed Hierarchy Payload Editor -->
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <label style="font-weight: 700; color: #ffffff;">Batch Full Hierarchy Data (JSON Format):</label>
+                <small style="color: var(--admin-gold);">Contains all 63 cadet positions, sections, photos, and names</small>
+              </div>
+              <textarea id="batchJsonEditor" class="form-control" style="min-height: 220px; font-family: monospace; font-size: 0.82rem; line-height: 1.4;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn-admin btn-admin-gold">💾 Save Batch to Backend</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -373,6 +467,197 @@
         }
       });
     }
+
+    // --- Cadet Batches Manager Logic ---
+    let loadedBatches = [];
+    const batchSelectEl = document.getElementById('adminBatchSelector');
+    const batchForm = document.getElementById('batchHierarchyForm');
+    const btnCreateBatch = document.getElementById('btnCreateNewBatch');
+    const btnDelBatch = document.getElementById('btnDeleteBatch');
+
+    async function loadAdminBatches() {
+      try {
+        const token = localStorage.getItem('nstu_bncc_token');
+        const res = await fetch('/api/v1/admin/batches', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            loadedBatches = json.data;
+            populateAdminBatchSelect();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Fallback: try public endpoint
+      try {
+        const res = await fetch('/api/v1/platoons/batches');
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data)) {
+            loadedBatches = json.data;
+            populateAdminBatchSelect();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function populateAdminBatchSelect() {
+      if (!batchSelectEl) return;
+      batchSelectEl.innerHTML = loadedBatches.map(b => 
+        `<option value="${b.id}">${b.name} (${b.academicSession || 'Active'})</option>`
+      ).join('');
+      if (loadedBatches.length > 0) {
+        displayBatchData(loadedBatches[0].id);
+      }
+    }
+
+    function displayBatchData(batchId) {
+      const batch = loadedBatches.find(b => b.id === batchId);
+      if (!batch) return;
+
+      document.getElementById('batchEditName').value = batch.name || '';
+      document.getElementById('batchEditSession').value = batch.academicSession || '';
+
+      // CUO
+      document.getElementById('cuoNameInput').value = batch.cuo?.name || '';
+      document.getElementById('cuoPhotoInput').value = batch.cuo?.photo || '';
+
+      // Sergeants
+      document.getElementById('p1SgtNameInput').value = batch.platoon1?.sergeant?.name || '';
+      document.getElementById('p1SgtPhotoInput').value = batch.platoon1?.sergeant?.photo || '';
+      document.getElementById('p2SgtNameInput').value = batch.platoon2?.sergeant?.name || '';
+      document.getElementById('p2SgtPhotoInput').value = batch.platoon2?.sergeant?.photo || '';
+
+      // Full JSON payload
+      document.getElementById('batchJsonEditor').value = JSON.stringify(batch, null, 2);
+    }
+
+    if (batchSelectEl) {
+      batchSelectEl.addEventListener('change', (e) => {
+        displayBatchData(e.target.value);
+      });
+    }
+
+    if (btnCreateBatch) {
+      btnCreateBatch.addEventListener('click', async () => {
+        const nextNum = loadedBatches.length + 1;
+        const name = prompt(`Enter new batch name (e.g. "${nextNum}th Batch" or "3rd Batch"):`, `${nextNum}rd Batch`);
+        if (!name) return;
+
+        const session = prompt('Enter academic session (e.g. "2025–2026"):', '2025–2026') || '2025–2026';
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch('/api/v1/admin/batches', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ name, academicSession: session })
+          });
+          const json = await res.json();
+          if (res.ok && json.success) {
+            alert(`Batch "${name}" created successfully!`);
+            loadedBatches.push(json.data);
+            populateAdminBatchSelect();
+            batchSelectEl.value = json.data.id;
+            displayBatchData(json.data.id);
+          } else {
+            alert(json.error?.message || 'Error creating batch on server.');
+          }
+        } catch (err) {
+          alert('Network error connecting to batch creation endpoint.');
+        }
+      });
+    }
+
+    if (btnDelBatch) {
+      btnDelBatch.addEventListener('click', async () => {
+        const activeId = batchSelectEl.value;
+        if (!confirm(`Are you sure you want to delete batch ${activeId}?`)) return;
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch(`/api/v1/admin/batches/${activeId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (res.ok) {
+            alert(`Batch ${activeId} deleted.`);
+            loadedBatches = loadedBatches.filter(b => b.id !== activeId);
+            populateAdminBatchSelect();
+          }
+        } catch (err) {
+          alert('Failed to delete batch.');
+        }
+      });
+    }
+
+    if (batchForm) {
+      batchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const activeId = batchSelectEl.value;
+        const batch = loadedBatches.find(b => b.id === activeId);
+        if (!batch) return;
+
+        // Try parsing JSON if modified directly, or update from form fields
+        let payload = batch;
+        const jsonVal = document.getElementById('batchJsonEditor').value.trim();
+        if (jsonVal) {
+          try {
+            payload = JSON.parse(jsonVal);
+          } catch (jsonErr) {
+            alert('Invalid JSON in Batch Full Hierarchy Data editor. Please check JSON syntax.');
+            return;
+          }
+        }
+
+        // Merge inputs
+        payload.name = document.getElementById('batchEditName').value;
+        payload.academicSession = document.getElementById('batchEditSession').value;
+
+        if (!payload.cuo) payload.cuo = {};
+        payload.cuo.name = document.getElementById('cuoNameInput').value;
+        payload.cuo.photo = document.getElementById('cuoPhotoInput').value;
+
+        if (!payload.platoon1) payload.platoon1 = {};
+        if (!payload.platoon1.sergeant) payload.platoon1.sergeant = {};
+        payload.platoon1.sergeant.name = document.getElementById('p1SgtNameInput').value;
+        payload.platoon1.sergeant.photo = document.getElementById('p1SgtPhotoInput').value;
+
+        if (!payload.platoon2) payload.platoon2 = {};
+        if (!payload.platoon2.sergeant) payload.platoon2.sergeant = {};
+        payload.platoon2.sergeant.name = document.getElementById('p2SgtNameInput').value;
+        payload.platoon2.sergeant.photo = document.getElementById('p2SgtPhotoInput').value;
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch(`/api/v1/admin/batches/${activeId}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            alert(`Batch "${payload.name}" successfully updated in backend! The platoons.html page now shows this updated hierarchy.`);
+            const idx = loadedBatches.findIndex(b => b.id === activeId);
+            if (idx >= 0) loadedBatches[idx] = payload;
+            populateAdminBatchSelect();
+          } else {
+            alert('Server error updating batch.');
+          }
+        } catch (err) {
+          alert('Network error communicating with batch update endpoint.');
+        }
+      });
+    }
+
+    loadAdminBatches();
   </script>
 </body>
 </html>

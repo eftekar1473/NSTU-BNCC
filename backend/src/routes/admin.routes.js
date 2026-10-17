@@ -137,6 +137,194 @@ router.patch('/platoons', async (req, res) => {
   });
 });
 
+// --- Cadet Batches & Platoon Hierarchy Admin Endpoints ---
+
+function buildDefaultBatchStructure(batchId, batchName, session) {
+  return {
+    id: batchId,
+    name: batchName,
+    academicSession: session || '2025–2026',
+    status: 'Operational Batch',
+    cuo: { name: 'Cadet Under Officer Name', role: 'Cadet Under Officer (CUO)', photo: '', rank: 'cuo' },
+    platoon1: {
+      title: 'Platoon 1 (Male Cadets)',
+      badge: 'PLATOON — 01',
+      sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+      sections: [1, 2, 3].map(secNum => ({
+        number: secNum,
+        title: `Section-${secNum}`,
+        corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+        lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+        cadets: Array.from({ length: 8 }, (_, i) => ({
+          name: `Cadet Name ${(secNum - 1) * 8 + i + 1}`,
+          role: 'Cadet',
+          photo: '',
+          rank: 'cadet'
+        }))
+      }))
+    },
+    platoon2: {
+      title: 'Platoon 2 (Female Cadets)',
+      badge: 'PLATOON — 02',
+      sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+      sections: [1, 2, 3].map(secNum => ({
+        number: secNum,
+        title: `Section-${secNum}`,
+        corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+        lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+        cadets: Array.from({ length: 8 }, (_, i) => ({
+          name: `Cadet Name ${(secNum - 1) * 8 + i + 1}`,
+          role: 'Cadet',
+          photo: '',
+          rank: 'cadet'
+        }))
+      }))
+    }
+  };
+}
+
+// GET /api/v1/admin/batches (List all batches)
+router.get('/batches', (req, res) => {
+  const store = db.getStore();
+  res.json({
+    success: true,
+    data: store.platoon_batches || []
+  });
+});
+
+// POST /api/v1/admin/batches (Create new batch)
+router.post('/batches', async (req, res) => {
+  const store = db.getStore();
+  if (!store.platoon_batches) store.platoon_batches = [];
+
+  const { name, academicSession, template } = req.body;
+  if (!name) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Batch name is required (e.g. "3rd Batch").' }
+    });
+  }
+
+  const batchCount = store.platoon_batches.length + 1;
+  const batchId = `batch-${batchCount}`;
+
+  const newBatch = template && typeof template === 'object'
+    ? { ...template, id: batchId, name, academicSession: academicSession || template.academicSession }
+    : buildDefaultBatchStructure(batchId, name, academicSession);
+
+  store.platoon_batches.push(newBatch);
+
+  if (db.isPostgres()) {
+    try {
+      await db.query(
+        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
+         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
+         ON CONFLICT (setting_key)
+         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
+        [JSON.stringify(store.platoon_batches)]
+      );
+    } catch (err) {
+      console.warn('[Postgres Batches Save Warning]:', err.message);
+    }
+  }
+
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user?.email || 'admin',
+    action: 'CREATE_CADET_BATCH',
+    entity_type: 'platoon_batches',
+    details: `Added new cadet batch: ${name}`,
+    created_at: new Date().toISOString()
+  });
+
+  res.status(201).json({
+    success: true,
+    message: `Batch "${name}" created successfully.`,
+    data: newBatch
+  });
+});
+
+// GET /api/v1/admin/batches/:id (Get specific batch details)
+router.get('/batches/:id', (req, res) => {
+  const store = db.getStore();
+  const batch = (store.platoon_batches || []).find(b => b.id === req.params.id);
+  if (!batch) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Batch ${req.params.id} not found.` }
+    });
+  }
+  res.json({ success: true, data: batch });
+});
+
+// PUT /api/v1/admin/batches/:id (Update entire batch structure, commanders, or cadets)
+router.put('/batches/:id', async (req, res) => {
+  const store = db.getStore();
+  const index = (store.platoon_batches || []).findIndex(b => b.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Batch ${req.params.id} not found.` }
+    });
+  }
+
+  store.platoon_batches[index] = { ...store.platoon_batches[index], ...req.body, id: req.params.id };
+
+  if (db.isPostgres()) {
+    try {
+      await db.query(
+        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
+         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
+         ON CONFLICT (setting_key)
+         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
+        [JSON.stringify(store.platoon_batches)]
+      );
+    } catch (err) {
+      console.warn('[Postgres Batches Update Warning]:', err.message);
+    }
+  }
+
+  res.json({
+    success: true,
+    message: `Batch ${req.params.id} updated successfully.`,
+    data: store.platoon_batches[index]
+  });
+});
+
+// DELETE /api/v1/admin/batches/:id (Delete batch)
+router.delete('/batches/:id', async (req, res) => {
+  const store = db.getStore();
+  const index = (store.platoon_batches || []).findIndex(b => b.id === req.params.id);
+  if (index === -1) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Batch ${req.params.id} not found.` }
+    });
+  }
+
+  const removed = store.platoon_batches.splice(index, 1)[0];
+
+  if (db.isPostgres()) {
+    try {
+      await db.query(
+        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
+         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
+         ON CONFLICT (setting_key)
+         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
+        [JSON.stringify(store.platoon_batches)]
+      );
+    } catch (err) {
+      console.warn('[Postgres Batches Delete Warning]:', err.message);
+    }
+  }
+
+  res.json({
+    success: true,
+    message: `Batch ${req.params.id} deleted successfully.`,
+    data: removed
+  });
+});
+
 // POST /api/v1/admin/news
 router.post('/news', (req, res) => {
   const { title, summary, body, category, status } = req.body;
