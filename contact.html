@@ -58,110 +58,148 @@
   </header>
 
   <main id="main-content">
-    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+    <section class="section section--dark contact-hero-section">
       <div class="container">
         <span class="section-pretitle" style="color: var(--gold-400);">Official Desk</span>
-        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Contact &amp; Inquiries</h1>
-        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Connect with the NSTU BNCC Platoon leadership, training cell, or administration desk.</p>
+        <h1 style="color: #ffffff; margin-bottom: 0.4rem;">Contact &amp; Inquiries</h1>
+        <p style="color: #cbd5e1; max-width: 620px; margin: 0 auto; font-size: 1.02rem;">Connect with the NSTU BNCC Platoon leadership, training cell, or administration desk.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section contact-main-section">
       <div class="container">
-        <div class="grid grid-2" style="gap: 3.5rem; align-items: flex-start;">
-          <!-- Contact Details Card -->
-          <div>
-            <!-- <span class="section-pretitle">Headquarters Desk</span> -->
-            <h2 style="margin-bottom: 1.25rem;">Platoon Office Location</h2>
-            <p>
-              For recruitment questions, drill attendance queries, official communications, and verified certifications, visit our platoon office during scheduled hours.
-            </p>
+        <div class="grid grid-2 contact-grid">
+          <!-- Left: Platoon Office Location Card -->
+          <div class="contact-card contact-card--info">
+            <div class="contact-card__header">
+              <span class="contact-card__badge">
+                <span class="contact-pulse-dot"></span>
+                Headquarters Desk
+              </span>
+              <h2 class="contact-card__title">Platoon Office Location</h2>
+              <p class="contact-card__intro">
+                For recruitment questions, drill attendance queries, official communications, and verified certifications, visit our platoon office during scheduled hours.
+              </p>
+            </div>
 
-            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
-              <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
-                  📍
-                </div>
-                <div>
-                  <h4 style="margin: 0 0 0.25rem 0;">Campus Location</h4>
-                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
-                    Shaheed Cadet Sergent Rumi Bhaban,<br>
+            <div class="contact-info-list">
+              <!-- Campus Location -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">📍</div>
+                <div class="contact-info-text">
+                  <h4>Campus Location</h4>
+                  <p>
+                    Shaheed Cadet Sergeant Rumi Bhaban,<br>
                     Noakhali Science and Technology University,<br>
                     Sonapur, Noakhali-3814, Bangladesh.
                   </p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
-                  ✉️
-                </div>
-                <div>
-                  <h4 style="margin: 0 0 0.25rem 0;">Official Email</h4>
-                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
-                    <a href="mailto:bncc@nstu.edu.bd">bncc@nstu.edu.bd</a> (Official Institutional Inbox)
+              <!-- Official Email -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">✉️</div>
+                <div class="contact-info-text">
+                  <h4>Official Email</h4>
+                  <p>
+                    <a href="mailto:bncc@nstu.edu.bd" class="contact-link">bncc@nstu.edu.bd</a>
+                    <span class="contact-badge-sub">Institutional Inbox</span>
                   </p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
-                  ⏰
-                </div>
-                <div>
-                  <h4 style="margin: 0 0 0.25rem 0;">Office Hours</h4>
-                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
-                    Sunday – Thursday: 09:00 AM – 04:00 PM<br>
-                    Friday &amp; Saturday: Field Drills &amp; Parades
+              <!-- Office Hours -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon" aria-hidden="true">⏰</div>
+                <div class="contact-info-text">
+                  <h4>Office Hours</h4>
+                  <p>
+                    <strong>Sunday – Thursday:</strong> 09:00 AM – 04:00 PM<br>
+                    <strong>Friday &amp; Saturday:</strong> Field Drills &amp; Parades
                   </p>
                 </div>
               </div>
 
-              <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                <div style="background: var(--navy-800); color: var(--gold-400); width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
-                  f
+              <!-- Facebook Page -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon contact-info-icon--fb" aria-hidden="true">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </div>
-                <div>
-                  <h4 style="margin: 0 0 0.25rem 0;">Facebook Page</h4>
-                  <p style="margin: 0; color: var(--text-body); font-size: 0.92rem;">
-                    <a href="https://www.facebook.com/share/1CPsBLD7qm/" target="_blank" rel="noopener noreferrer">নোবিপ্রবি বিএনসিসি</a>
+                <div class="contact-info-text">
+                  <h4>Facebook Page</h4>
+                  <p>
+                    <a href="https://www.facebook.com/share/1CPsBLD7qm/" target="_blank" rel="noopener noreferrer" class="contact-link contact-link--fb">
+                      নোবিপ্রবি বিএনসিসি <span style="font-size: 0.85em;">↗</span>
+                    </a>
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Contact Form -->
-          <div class="card" style="padding: 2.25rem;">
-            <h3 style="margin-bottom: 0.5rem; color: var(--navy-900);">Send an Inquiry Message</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-              Submit your inquiry directly to our platoon administrative desk.
-            </p>
+          <!-- Right: Send an Inquiry Message Form Card -->
+          <div class="contact-card contact-card--form">
+            <div class="contact-card__header">
+              <span class="contact-card__badge">
+                <span class="contact-pulse-dot contact-pulse-dot--gold"></span>
+                Direct Desk
+              </span>
+              <h2 class="contact-card__title">Send an Inquiry Message</h2>
+              <p class="contact-card__intro">
+                Submit your inquiry directly to our platoon administrative desk.
+              </p>
+            </div>
 
             <div id="contactStatus"></div>
 
-            <form id="nstuContactForm" novalidate>
+            <form id="nstuContactForm" class="contact-form" novalidate>
               <div class="form-group">
-                <label for="sender_name" class="form-label">Full Name *</label>
-                <input type="text" id="sender_name" name="sender_name" class="form-control" placeholder="e.g. Cadet Candidate Rahim" required>
+                <label for="sender_name" class="form-label">
+                  <span>Full Name</span>
+                  <span class="req">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="sender_name" name="sender_name" class="form-control" placeholder="e.g. Cadet Candidate Rahim" required autocomplete="name">
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="sender_email" class="form-label">Email Address *</label>
-                <input type="email" id="sender_email" name="sender_email" class="form-control" placeholder="e.g. student@nstu.edu.bd" required>
+                <label for="sender_email" class="form-label">
+                  <span>Email Address</span>
+                  <span class="req">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <span class="input-icon">✉️</span>
+                  <input type="email" id="sender_email" name="sender_email" class="form-control" placeholder="e.g. student@nstu.edu.bd" required autocomplete="email">
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="subject" class="form-label">Subject *</label>
-                <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Recruitment Inquiry 2026" required>
+                <label for="subject" class="form-label">
+                  <span>Subject</span>
+                  <span class="req">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <span class="input-icon">📋</span>
+                  <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g. Recruitment Inquiry 2026" required>
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="message" class="form-label">Your Message *</label>
-                <textarea id="message" name="message" class="form-control" placeholder="Write your message or inquiry here..." required></textarea>
+                <label for="message" class="form-label">
+                  <span>Your Message</span>
+                  <span class="req">*</span>
+                </label>
+                <div class="input-wrapper input-wrapper--textarea">
+                  <textarea id="message" name="message" class="form-control" rows="4" placeholder="Write your message or inquiry here..." required></textarea>
+                </div>
               </div>
 
-              <button type="submit" class="btn btn-gold" style="width: 100%;">Send Message</button>
+              <button type="submit" class="btn btn-gold contact-submit-btn">
+                <span>Send Message</span>
+                <span class="btn-arrow" aria-hidden="true">➔</span>
+              </button>
             </form>
           </div>
         </div>
