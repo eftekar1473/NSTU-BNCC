@@ -110,6 +110,15 @@ router.get('/platoons', async (req, res) => {
   });
 });
 
+// GET /api/v1/platoons/batches
+router.get('/platoons/batches', (req, res) => {
+  const store = db.getStore();
+  res.json({
+    success: true,
+    data: store.platoon_batches || []
+  });
+});
+
 // GET /api/v1/achievements
 router.get('/achievements', (req, res) => {
   res.json({

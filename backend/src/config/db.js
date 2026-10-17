@@ -49,6 +49,134 @@ const inMemoryStore = {
     platoon2_image: 'assets/platoons/platoon 2.png',
     platoon2_desc: 'Platoon-2 is the premier female cadet contingent at NSTU, demonstrating high standards of leadership, stamina, and civic service. The platoon plays an indispensable role in university ceremonies and national camps.'
   },
+  platoon_batches: [
+    {
+      id: 'batch-1',
+      name: '1st Batch',
+      academicSession: '2023–2024',
+      status: '1st Pioneer Cadet Batch',
+      cuo: { name: 'Cadet Under Officer Name', role: 'Cadet Under Officer (CUO)', photo: '', rank: 'cuo' },
+      platoon1: {
+        title: 'Platoon 1 (Male Cadets)',
+        badge: 'PLATOON — 01',
+        sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          }
+        ]
+      },
+      platoon2: {
+        title: 'Platoon 2 (Female Cadets)',
+        badge: 'PLATOON — 02',
+        sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          }
+        ]
+      }
+    },
+    {
+      id: 'batch-2',
+      name: '2nd Batch',
+      academicSession: '2024–2025',
+      status: 'Current Operational Batch',
+      cuo: { name: 'Cadet Under Officer (2nd Batch)', role: 'Cadet Under Officer (CUO)', photo: '', rank: 'cuo' },
+      platoon1: {
+        title: 'Platoon 1 (Male Cadets)',
+        badge: 'PLATOON — 01',
+        sergeant: { name: 'Cadet Sergeant (2nd Batch)', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          }
+        ]
+      },
+      platoon2: {
+        title: 'Platoon 2 (Female Cadets)',
+        badge: 'PLATOON — 02',
+        sergeant: { name: 'Cadet Sergeant (2nd Batch)', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
+        sections: [
+          {
+            number: 1,
+            title: 'Section-1',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 2,
+            title: 'Section-2',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          },
+          {
+            number: 3,
+            title: 'Section-3',
+            corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+            lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+          }
+        ]
+      }
+    }
+  ],
   news: [
     {
       id: 1,

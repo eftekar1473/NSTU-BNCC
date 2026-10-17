@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 489" width="400" height="489">
+  <defs>
+    <linearGradient id="sgtBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#990006"/>
+      <stop offset="50%" stop-color="#7a0004"/>
+      <stop offset="100%" stop-color="#550003"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a1"/>
+      <stop offset="40%" stop-color="#facc15"/>
+      <stop offset="70%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="6" y="6" width="388" height="477" rx="14" fill="url(#sgtBg)" stroke="url(#goldGrad)" stroke-width="6"/>
+  <rect x="18" y="18" width="364" height="453" rx="8" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="4,3"/>
+
+  <!-- BNCC Arc/Title -->
+  <text x="200" y="68" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="36" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="8" filter="url(#shadow)">BNCC</text>
+
+  <!-- 3 Chevrons (Cadet Sergeant) -->
+  <g filter="url(#shadow)">
+    <!-- Chevron 1 (Top) -->
+    <path d="M 60,165 L 200,105 L 340,165 L 340,195 L 200,135 L 60,195 Z" fill="url(#goldGrad)" stroke="#660000" stroke-width="1.5"/>
+
+    <!-- Chevron 2 (Middle) -->
+    <path d="M 60,230 L 200,170 L 340,230 L 340,260 L 200,200 L 60,260 Z" fill="url(#goldGrad)" stroke="#660000" stroke-width="1.5"/>
+
+    <!-- Chevron 3 (Bottom) -->
+    <path d="M 60,295 L 200,235 L 340,295 L 340,325 L 200,265 L 60,325 Z" fill="url(#goldGrad)" stroke="#660000" stroke-width="1.5"/>
+  </g>
+
+  <!-- Rank Title Banner -->
+  <rect x="35" y="375" width="330" height="52" rx="8" fill="#1e0002" stroke="url(#goldGrad)" stroke-width="2"/>
+  <text x="200" y="411" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="24" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="4" filter="url(#shadow)">CADET SGT</text>
+
+  <!-- Photo Size Specification Marker -->
+  <text x="200" y="455" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#facc15" text-anchor="middle" opacity="0.75" letter-spacing="1">PHOTO SPEC: 1063 × 1299 PX</text>
+</svg>
