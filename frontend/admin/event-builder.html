@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Event Builder — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/png" href="../assets/icons/bncc.png">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/events.css">
+  <link rel="stylesheet" href="../assets/css/builder.css">
+</head>
+<body class="builder-body">
+
+  <!-- Top Navigation & Action Bar -->
+  <header class="builder-topbar">
+    <div class="builder-topbar-left">
+      <a href="events.html" class="builder-back-link">
+        <span>←</span> <span>Exit to Events</span>
+      </a>
+      <div class="builder-title-badge-group">
+        <h3 id="builderEventTitleDisplay" style="margin: 0; color: #ffffff; font-size: 1.15rem; font-family: 'Hind Siliguri', sans-serif;">
+          নতুন ইভেন্ট
+        </h3>
+        <span id="builderStatusBadge" class="builder-status-pill is-draft">
+          DRAFT
+        </span>
+      </div>
+    </div>
+
+    <div class="builder-topbar-actions">
+      <span id="saveStatusIndicator" style="font-size: 0.82rem; color: #94a3b8; margin-right: 0.5rem;">
+        Unsaved changes
+      </span>
+      <button type="button" id="previewModalBtn" class="btn-admin" style="font-size: 0.85rem;">
+        👁️ Live Preview
+      </button>
+      <a href="#" id="exportPdfActionBtn" target="_blank" class="btn-admin" style="font-size: 0.85rem; text-decoration: none;">
+        📄 PDF Export
+      </a>
+      <button type="button" id="saveDraftBtn" class="btn-admin btn-admin-dark" style="font-size: 0.85rem;">
+        💾 Save Draft
+      </button>
+      <button type="button" id="publishToggleBtn" class="btn-admin btn-admin-gold" style="font-size: 0.85rem;">
+        🚀 Publish Event
+      </button>
+    </div>
+  </header>
+
+  <!-- Mode Selector Tabs: Layout Editor vs Event Metadata -->
+  <nav class="builder-mode-tabs">
+    <div class="builder-mode-tab is-active" id="modeCanvasTab" data-tab="canvasSection">
+      <span>📐</span> <span>Multi-Page Visual Canvas</span>
+    </div>
+    <div class="builder-mode-tab" id="modeMetaTab" data-tab="metaSection">
+      <span>⚙️</span> <span>Event Metadata &amp; Cover Media</span>
+    </div>
+  </nav>
+
+  <!-- Workspace Container -->
+  <main class="builder-workspace">
+
+    <!-- TAB 1: VISUAL MULTI-PAGE CANVAS -->
+    <section id="canvasSection">
+      <!-- Page Tabs & Page Management Toolbar (FR-06) -->
+      <div class="builder-page-manager">
+        <div class="builder-page-tabs-list" id="builderPageTabsList">
+          <!-- Page Tabs dynamically generated -->
+        </div>
+        <div class="builder-page-actions">
+          <button type="button" id="addPageBtn" class="btn-admin btn-admin-gold" style="padding: 0.4rem 0.75rem; font-size: 0.82rem;">
+            ➕ Add Page
+          </button>
+          <button type="button" id="duplicatePageBtn" class="btn-admin" style="padding: 0.4rem 0.65rem; font-size: 0.82rem;" title="Duplicate Active Page">
+            ⎘ Duplicate
+          </button>
+          <button type="button" id="pageSettingsBtn" class="btn-admin" style="padding: 0.4rem 0.65rem; font-size: 0.82rem;" title="Page Theme & Margins">
+            ⚙️ Settings
+          </button>
+          <button type="button" id="deletePageBtn" class="btn-admin btn-admin-danger" style="padding: 0.4rem 0.65rem; font-size: 0.82rem;" title="Delete Active Page">
+            🗑️
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Page Sheet Canvas -->
+      <div class="builder-canvas-container">
+        <div class="builder-canvas-sheet" id="activePageCanvasSheet">
+          <div class="builder-canvas-header">
+            <span id="canvasPageTitleDisplay">পাতা ১: সূচনা</span>
+            <span id="canvasPageNumberDisplay">Page 1 of 1</span>
+          </div>
+
+          <!-- Draggable Block List (FR-07, FR-08) -->
+          <div class="builder-blocks-list" id="builderBlocksList">
+            <!-- Blocks rendered dynamically -->
+          </div>
+
+          <!-- Floating "Add Block" Palette (FR-07) -->
+          <div class="builder-add-blocks-bar">
+            <div class="builder-add-blocks-title">➕ Add Content Block to This Page</div>
+            <div class="builder-add-blocks-buttons">
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('heading')">
+                <span>H</span> Heading
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('paragraph')">
+                <span>¶</span> Paragraph / Text
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('image')">
+                <span>🖼️</span> Single Image
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('two_column')">
+                <span>☷</span> Two-Column Layout
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('gallery')">
+                <span>📷</span> Image Gallery
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('quote')">
+                <span>“</span> Callout Quote
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('divider')">
+                <span>—</span> Divider / Spacer
+              </button>
+              <button type="button" class="btn-add-block" onclick="BuilderApp.addBlock('table')">
+                <span>▦</span> Data Table
+              </button>
+              <button type="button" class="btn-add-block" style="border-color: #d4af37; color: #facc15;" onclick="BuilderApp.addBlock('acknowledgement')">
+                <span>🎖️</span> কৃতজ্ঞতা (Acknowledgement)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: METADATA & COVER MEDIA (FR-03 & FR-04) -->
+    <section id="metaSection" style="display: none;">
+      <div class="builder-metadata-panel">
+        <h3 style="margin-top: 0; color: #ffffff; border-bottom: 1px solid var(--builder-border); padding-bottom: 0.75rem;">
+          Event Metadata &amp; Cover Wallpaper Settings
+        </h3>
+
+        <div class="builder-form-group">
+          <label>Event Title (Bengali or English) *</label>
+          <input type="text" id="metaTitleInput" class="builder-input" placeholder="e.g. ব্যাটালিয়ন ক্যাম্প – ২০২৫" required>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <div class="builder-form-group" style="flex: 1;">
+            <label>URL Slug (Unique identifier) *</label>
+            <input type="text" id="metaSlugInput" class="builder-input" placeholder="e.g. battalion-camp-2025" required>
+            <div class="form-help">Will form the public link: /events/battalion-camp-2025</div>
+          </div>
+          <div class="builder-form-group" style="flex: 1;">
+            <label>Category *</label>
+            <select id="metaCategorySelect" class="builder-select">
+              <option value="Camp">Camp (ক্যাম্প)</option>
+              <option value="Ceremony">Ceremony (আনুষ্ঠানিকতা)</option>
+              <option value="Training">Training (প্রশিক্ষণ)</option>
+              <option value="Drill">Drill (প্যারেড ও ড্রিল)</option>
+              <option value="Social">Social / Volunteer (সমাজসেবা)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <div class="builder-form-group" style="flex: 1;">
+            <label>Event Date or Date Range</label>
+            <input type="text" id="metaDateInput" class="builder-input" placeholder="e.g. ১০ – ১৬ জানুয়ারি ২০২৫">
+          </div>
+          <div class="builder-form-group" style="flex: 1;">
+            <label>Venue / Location</label>
+            <input type="text" id="metaVenueInput" class="builder-input" placeholder="e.g. NSTU Central Ground & Comilla">
+          </div>
+        </div>
+
+        <div class="builder-form-group">
+          <label>Author / Byline (Optional)</label>
+          <input type="text" id="metaAuthorInput" class="builder-input" placeholder="e.g. মাঈশা মালিহা, ক্যাডেট কর্পোরাল">
+        </div>
+
+        <div class="builder-form-group">
+          <label>Short Description (Used on event cards and SEO preview) *</label>
+          <textarea id="metaShortDescInput" class="builder-textarea" rows="3" placeholder="A concise summary of the regimental event..."></textarea>
+        </div>
+
+        <!-- Separate Cover Wallpaper (FR-04) -->
+        <div class="builder-form-group">
+          <label>Event Cover Wallpaper (Separate from content images) *</label>
+          <div class="builder-cover-preview-box">
+            <img id="metaCoverPreviewImg" src="../assets/media/nstu-bncc-hero-poster.webp" alt="Cover Preview">
+            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+              <input type="file" id="coverFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+              <button type="button" class="btn-admin btn-admin-gold" onclick="document.getElementById('coverFileInput').click()">
+                📷 Upload New Cover Image
+              </button>
+              <input type="text" id="metaCoverUrlInput" class="builder-input" style="max-width: 320px;" placeholder="Or paste image URL...">
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-form-group">
+          <label>SEO Title &amp; Social Meta Tag</label>
+          <input type="text" id="metaSeoTitleInput" class="builder-input" placeholder="e.g. ব্যাটালিয়ন ক্যাম্প ২০২৫ | NSTU BNCC">
+        </div>
+
+        <div style="text-align: right; margin-top: 2rem;">
+          <button type="button" id="saveMetaBtn" class="btn-admin btn-admin-gold">
+            💾 Save Metadata Changes
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Page Settings Modal (FR-11) -->
+  <div id="pageSettingsModal" class="builder-modal-backdrop">
+    <div class="builder-modal-window" style="max-width: 500px;">
+      <div class="builder-modal-header">
+        <h4 style="margin: 0; color: #ffffff;">Page Settings</h4>
+        <button type="button" onclick="BuilderApp.closeModal('pageSettingsModal')" style="background: none; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="builder-modal-body">
+        <div class="builder-form-group">
+          <label>Page Title / Label</label>
+          <input type="text" id="pageTitleSettingInput" class="builder-input">
+        </div>
+        <div class="builder-form-group">
+          <label>Background Theme</label>
+          <select id="pageThemeSettingSelect" class="builder-select">
+            <option value="white">Default Clean White (#ffffff)</option>
+            <option value="parchment">Editorial Parchment (#fdfbf7)</option>
+            <option value="slate">Regimental Light Slate (#f8fafc)</option>
+            <option value="dark">Regimental Navy Dark (#0c1a2e)</option>
+          </select>
+        </div>
+        <div class="builder-form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="pageShowHeaderSetting" checked>
+            <span>Show Running BNCC Header</span>
+          </label>
+        </div>
+        <div class="builder-form-group">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="pageShowFooterSetting" checked>
+            <span>Show Running BNCC Footer with Page Number</span>
+          </label>
+        </div>
+      </div>
+      <div class="builder-modal-footer">
+        <button type="button" class="btn-admin" onclick="BuilderApp.closeModal('pageSettingsModal')">Cancel</button>
+        <button type="button" class="btn-admin btn-admin-gold" id="savePageSettingsBtn">Apply Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Preview Modal (FR-12) -->
+  <div id="livePreviewModal" class="builder-modal-backdrop">
+    <div class="builder-modal-window" style="max-width: 1050px; height: 90vh;">
+      <div class="builder-modal-header">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <h4 style="margin: 0; color: #ffffff;">Live Multi-Page Preview</h4>
+          <div style="display: flex; gap: 0.4rem;">
+            <button type="button" class="btn-admin is-active" id="previewModeDesktop" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">🖥️ Desktop Web</button>
+            <button type="button" class="btn-admin" id="previewModeMobile" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">📱 Mobile (375px)</button>
+            <button type="button" class="btn-admin" id="previewModeA4" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">📄 A4 Paginated Print</button>
+          </div>
+        </div>
+        <button type="button" onclick="BuilderApp.closeModal('livePreviewModal')" style="background: none; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer;">✕</button>
+      </div>
+      <div class="builder-modal-body" style="background: #1e293b; padding: 2rem; display: flex; justify-content: center; overflow-y: auto;">
+        <div id="previewContainerFrame" style="width: 100%; max-width: 860px; transition: all 0.3s ease;">
+          <!-- Dynamically previewed sheets -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Image File Input for Block Uploads -->
+  <input type="file" id="blockImageFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+
+  <script src="../assets/js/admin.js"></script>
+  <script>
+    const BuilderApp = (function() {
+      'use strict';
+
+      let eventData = null;
+      let activePageIndex = 0;
+      let isDirty = false;
+      let pendingUploadCallback = null;
+
+      function getToken() {
+        return localStorage.getItem('nstu_bncc_token') || '';
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getEventIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('id') || '1';
+      }
+
+      function markDirty() {
+        isDirty = true;
+        document.getElementById('saveStatusIndicator').textContent = '⚠️ Unsaved changes';
+        document.getElementById('saveStatusIndicator').style.color = '#fde047';
+      }
+
+      function markClean() {
+        isDirty = false;
+        document.getElementById('saveStatusIndicator').textContent = '✔ All changes saved';
+        document.getElementById('saveStatusIndicator').style.color = '#4ade80';
+      }
+
+      // Check Authentication
+      if (!getToken()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Warn before discarding unsaved changes (FR-06 & FR-21)
+      window.addEventListener('beforeunload', (e) => {
+        if (isDirty) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
+      // Load Event Data from Backend
+      async function loadEvent() {
+        const id = getEventIdFromUrl();
+        try {
+          const res = await fetch(`/api/v1/admin/events/${id}`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+          });
+          const json = await res.json();
+
+          if (res.ok && json.success && json.data) {
+            eventData = json.data;
+            if (!Array.isArray(eventData.pages) || eventData.pages.length === 0) {
+              eventData.pages = [{
+                id: 'p_1',
+                title: 'পাতা ১',
+                settings: { theme: 'white', showHeader: true, showFooter: true },
+                blocks: []
+              }];
+            }
+            populateMetadataForm();
+            renderBuilderHeader();
+            renderPageTabs();
+            renderActivePageBlocks();
+            markClean();
+          } else {
+            alert(json.error?.message || 'Failed to load event data.');
+            window.location.href = 'events.html';
+          }
+        } catch (err) {
+          alert('Failed to connect to backend server.');
+        }
+      }
+
+      function renderBuilderHeader() {
+        document.getElementById('builderEventTitleDisplay').textContent = eventData.title || 'ইভেন্ট বিল্ডার';
+        const badge = document.getElementById('builderStatusBadge');
+        badge.className = `builder-status-pill is-${eventData.status || 'draft'}`;
+        badge.textContent = (eventData.status || 'draft').toUpperCase();
+
+        const publishBtn = document.getElementById('publishToggleBtn');
+        if (eventData.status === 'published') {
+          publishBtn.textContent = '⏸ Unpublish Event';
+          publishBtn.className = 'btn-admin btn-admin-dark';
+        } else {
+          publishBtn.textContent = '🚀 Publish Event';
+          publishBtn.className = 'btn-admin btn-admin-gold';
+        }
+
+        document.getElementById('exportPdfActionBtn').href = `../event-print.html?slug=${encodeURIComponent(eventData.slug)}`;
+      }
+
+      function populateMetadataForm() {
+        document.getElementById('metaTitleInput').value = eventData.title || '';
+        document.getElementById('metaSlugInput').value = eventData.slug || '';
+        document.getElementById('metaCategorySelect').value = eventData.category || 'Camp';
+        document.getElementById('metaDateInput').value = eventData.event_date || '';
+        document.getElementById('metaVenueInput').value = eventData.venue || '';
+        document.getElementById('metaAuthorInput').value = eventData.author || '';
+        document.getElementById('metaShortDescInput').value = eventData.short_description || '';
+        document.getElementById('metaCoverUrlInput').value = eventData.cover_image_url || '';
+        document.getElementById('metaCoverPreviewImg').src = eventData.cover_image_url ? `../${eventData.cover_image_url}` : '../assets/media/nstu-bncc-hero-poster.webp';
+        document.getElementById('metaSeoTitleInput').value = eventData.seo_title || '';
+      }
+
+      // --- PAGE MANAGEMENT (FR-06) ---
+      function renderPageTabs() {
+        const container = document.getElementById('builderPageTabsList');
+        const pages = eventData.pages;
+
+        container.innerHTML = pages.map((page, idx) => `
+          <div class="builder-page-tab-item ${idx === activePageIndex ? 'is-active' : ''}" data-index="${idx}">
+            <span>${idx + 1}.</span> <span>${escapeHtml(page.title || `পাতা ${idx + 1}`)}</span>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.builder-page-tab-item').forEach(tab => {
+          tab.addEventListener('click', () => {
+            activePageIndex = parseInt(tab.dataset.index, 10);
+            renderPageTabs();
+            renderActivePageBlocks();
+          });
+        });
+
+        // Update canvas header
+        const activePage = pages[activePageIndex] || pages[0];
+        document.getElementById('canvasPageTitleDisplay').textContent = activePage.title || `পাতা ${activePageIndex + 1}`;
+        document.getElementById('canvasPageNumberDisplay').textContent = `Page ${activePageIndex + 1} of ${pages.length}`;
+      }
+
+      function addPage() {
+        const newPageNum = eventData.pages.length + 1;
+        const newPage = {
+          id: `page_${Date.now()}`,
+          title: `পাতা ${newPageNum}`,
+          settings: { theme: 'white', showHeader: true, showFooter: true },
+          blocks: [
+            {
+              id: `b_${Date.now()}`,
+              type: 'heading',
+              content: { title: `পাতা ${newPageNum} এর শিরোনাম`, level: 2, align: 'left' }
+            },
+            {
+              id: `b_${Date.now() + 1}`,
+              type: 'paragraph',
+              content: { text: 'এখানে আপনার নতুন পাতার অনুচ্ছেদ বা বিবরণ লিখুন।' }
+            }
+          ]
+        };
+
+        eventData.pages.push(newPage);
+        activePageIndex = eventData.pages.length - 1;
+        markDirty();
+        renderPageTabs();
+        renderActivePageBlocks();
+      }
+
+      function duplicatePage() {
+        const current = eventData.pages[activePageIndex];
+        if (!current) return;
+
+        const copy = JSON.parse(JSON.stringify(current));
+        copy.id = `page_${Date.now()}`;
+        copy.title = `${current.title} (Copy)`;
+        copy.blocks = (copy.blocks || []).map(b => ({ ...b, id: `b_${Math.random().toString(36).substring(2, 9)}` }));
+
+        eventData.pages.splice(activePageIndex + 1, 0, copy);
+        activePageIndex = activePageIndex + 1;
+        markDirty();
+        renderPageTabs();
+        renderActivePageBlocks();
+      }
+
+      function deletePage() {
+        if (eventData.pages.length <= 1) {
+          alert('An event publication must have at least one page.');
+          return;
+        }
+
+        const current = eventData.pages[activePageIndex];
+        if (!confirm(`Are you sure you want to delete "${current.title}"?\nAll content blocks on this page will be removed.`)) {
+          return;
+        }
+
+        eventData.pages.splice(activePageIndex, 1);
+        if (activePageIndex >= eventData.pages.length) {
+          activePageIndex = eventData.pages.length - 1;
+        }
+        markDirty();
+        renderPageTabs();
+        renderActivePageBlocks();
+      }
+
+      // --- CONTENT BLOCKS CANVAS & DRAG/DROP (FR-07, FR-08) ---
+      function renderActivePageBlocks() {
+        const container = document.getElementById('builderBlocksList');
+        const activePage = eventData.pages[activePageIndex];
+        if (!activePage) return;
+
+        const blocks = activePage.blocks || [];
+
+        if (blocks.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: #94a3b8; border: 2px dashed #e2e8f0; border-radius: 8px;">
+              <p style="margin: 0 0 0.5rem 0; font-size: 1.1rem; font-weight: 600;">No content blocks on this page yet.</p>
+              <p style="margin: 0; font-size: 0.9rem;">Click any block below to add it to this page.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = blocks.map((block, idx) => `
+          <div class="builder-block-card" id="blockCard_${block.id}" draggable="true" data-index="${idx}" data-id="${block.id}">
+            <div class="builder-block-card-header">
+              <div class="builder-block-drag-title">
+                <span class="builder-block-drag-handle" title="Drag to reorder">⠿</span>
+                <span>${getBlockBadge(block.type)}</span>
+              </div>
+              <div class="builder-block-card-tools">
+                <button type="button" class="btn-block-tool" title="Move Up" onclick="BuilderApp.moveBlock(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn-block-tool" title="Move Down" onclick="BuilderApp.moveBlock(${idx}, 1)" ${idx === blocks.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="btn-block-tool" title="Duplicate Block" onclick="BuilderApp.duplicateBlock(${idx})">⎘</button>
+                <button type="button" class="btn-block-tool btn-delete" title="Delete Block" onclick="BuilderApp.deleteBlock(${idx})">🗑️</button>
+              </div>
+            </div>
+            <div class="builder-block-content-area">
+              ${renderBlockEditor(block, idx)}
+            </div>
+          </div>
+        `).join('');
+
+        setupDragAndDrop();
+      }
+
+      function getBlockBadge(type) {
+        switch (type) {
+          case 'heading': return '🏷️ Heading Block';
+          case 'paragraph': return '¶ Text / Paragraph';
+          case 'image': return '🖼️ Single Image';
+          case 'two_column': return '☷ Two-Column Layout';
+          case 'gallery': return '📷 Image Gallery';
+          case 'quote': return '“ Callout Quote';
+          case 'divider': return '— Divider';
+          case 'table': return '▦ Data Table';
+          case 'acknowledgement': return '🎖️ কৃতজ্ঞতা (Acknowledgement)';
+          default: return 'Block';
+        }
+      }
+
+      function renderBlockEditor(block, idx) {
+        const c = block.content || {};
+
+        switch (block.type) {
+          case 'heading': {
+            return `
+              <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <select class="builder-block-input" style="width: 120px;" onchange="BuilderApp.updateBlockProp(${idx}, 'level', parseInt(this.value, 10))">
+                  <option value="1" ${c.level === 1 ? 'selected' : ''}>H1 — Major</option>
+                  <option value="2" ${c.level === 2 ? 'selected' : ''}>H2 — Section</option>
+                  <option value="3" ${c.level === 3 ? 'selected' : ''}>H3 — Minor</option>
+                </select>
+                <select class="builder-block-input" style="width: 120px;" onchange="BuilderApp.updateBlockProp(${idx}, 'align', this.value)">
+                  <option value="left" ${c.align === 'left' ? 'selected' : ''}>Left Align</option>
+                  <option value="center" ${c.align === 'center' ? 'selected' : ''}>Center Align</option>
+                  <option value="right" ${c.align === 'right' ? 'selected' : ''}>Right Align</option>
+                </select>
+              </div>
+              <input type="text" class="builder-block-input" style="font-weight: 700; font-size: 1.15rem;" value="${escapeHtml(c.title || '')}" placeholder="হেডিং টাইটেল লিখুন..." oninput="BuilderApp.updateBlockProp(${idx}, 'title', this.value)">
+              <input type="text" class="builder-block-input" value="${escapeHtml(c.subtitle || '')}" placeholder="উপশিরোনাম (ঐচ্ছিক)..." oninput="BuilderApp.updateBlockProp(${idx}, 'subtitle', this.value)">
+            `;
+          }
+
+          case 'paragraph': {
+            return `
+              <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                <label style="font-size: 0.82rem; display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
+                  <input type="checkbox" ${c.lead ? 'checked' : ''} onchange="BuilderApp.updateBlockProp(${idx}, 'lead', this.checked)">
+                  <span>Lead Paragraph (বড় ফন্ট / সূচনা)</span>
+                </label>
+                <select class="builder-block-input" style="width: 130px; margin: 0;" onchange="BuilderApp.updateBlockProp(${idx}, 'align', this.value)">
+                  <option value="justify" ${c.align === 'justify' ? 'selected' : ''}>Justify</option>
+                  <option value="left" ${c.align === 'left' ? 'selected' : ''}>Left</option>
+                  <option value="center" ${c.align === 'center' ? 'selected' : ''}>Center</option>
+                </select>
+              </div>
+              <textarea class="builder-block-textarea" rows="4" placeholder="অনুচ্ছেদের বিবরণ লিখুন..." oninput="BuilderApp.updateBlockProp(${idx}, 'text', this.value)">${escapeHtml(c.text || '')}</textarea>
+            `;
+          }
+
+          case 'image': {
+            return `
+              <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;">
+                <button type="button" class="btn-admin btn-admin-gold" style="font-size: 0.78rem;" onclick="BuilderApp.triggerImageUpload(${idx})">
+                  📷 Upload Image
+                </button>
+                <select class="builder-block-input" style="width: 140px; margin: 0;" onchange="BuilderApp.updateBlockProp(${idx}, 'size', this.value)">
+                  <option value="full" ${c.size === 'full' ? 'selected' : ''}>Full Width</option>
+                  <option value="large" ${c.size === 'large' ? 'selected' : ''}>Large (85%)</option>
+                  <option value="medium" ${c.size === 'medium' ? 'selected' : ''}>Medium (65%)</option>
+                  <option value="small" ${c.size === 'small' ? 'selected' : ''}>Small (45%)</option>
+                </select>
+                <input type="text" class="builder-block-input" style="margin: 0; flex: 1;" placeholder="Image URL / Path..." value="${escapeHtml(c.url || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'url', this.value)">
+              </div>
+              ${c.url ? `<div style="text-align: center; margin-bottom: 0.5rem;"><img src="../${escapeHtml(c.url)}" style="max-height: 180px; max-width: 100%; border-radius: 4px;" onerror="this.style.display='none'"></div>` : ''}
+              <input type="text" class="builder-block-input" placeholder="ছবির ক্যাপশন (Caption)..." value="${escapeHtml(c.caption || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'caption', this.value)">
+            `;
+          }
+
+          case 'two_column': {
+            const left = c.left || {};
+            const right = c.right || {};
+            return `
+              <div style="margin-bottom: 0.5rem;">
+                <label style="font-size: 0.8rem; font-weight: 700;">Column Split Ratio:</label>
+                <select class="builder-block-input" style="width: 130px;" onchange="BuilderApp.updateBlockProp(${idx}, 'ratio', this.value)">
+                  <option value="50-50" ${c.ratio === '50-50' ? 'selected' : ''}>50% - 50%</option>
+                  <option value="60-40" ${c.ratio === '60-40' ? 'selected' : ''}>60% - 40%</option>
+                  <option value="40-60" ${c.ratio === '40-60' ? 'selected' : ''}>40% - 60%</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div style="border: 1px solid #e2e8f0; padding: 0.75rem; border-radius: 6px;">
+                  <strong style="font-size: 0.82rem; color: #475569;">Left Column:</strong>
+                  <select class="builder-block-input" style="margin-top: 0.35rem;" onchange="BuilderApp.updateTwoColType(${idx}, 'left', this.value)">
+                    <option value="text" ${left.type === 'text' ? 'selected' : ''}>Text</option>
+                    <option value="image" ${left.type === 'image' ? 'selected' : ''}>Image</option>
+                  </select>
+                  ${left.type === 'image' ? `
+                    <button type="button" class="btn-admin" style="font-size: 0.75rem; margin-bottom: 0.35rem;" onclick="BuilderApp.triggerTwoColUpload(${idx}, 'left')">📷 Upload</button>
+                    <input type="text" class="builder-block-input" placeholder="Image URL..." value="${escapeHtml(left.url || '')}" oninput="BuilderApp.updateTwoColProp(${idx}, 'left', 'url', this.value)">
+                    <input type="text" class="builder-block-input" placeholder="Caption..." value="${escapeHtml(left.caption || '')}" oninput="BuilderApp.updateTwoColProp(${idx}, 'left', 'caption', this.value)">
+                  ` : `
+                    <textarea class="builder-block-textarea" rows="3" placeholder="Left text..." oninput="BuilderApp.updateTwoColProp(${idx}, 'left', 'text', this.value)">${escapeHtml(left.text || '')}</textarea>
+                  `}
+                </div>
+                <div style="border: 1px solid #e2e8f0; padding: 0.75rem; border-radius: 6px;">
+                  <strong style="font-size: 0.82rem; color: #475569;">Right Column:</strong>
+                  <select class="builder-block-input" style="margin-top: 0.35rem;" onchange="BuilderApp.updateTwoColType(${idx}, 'right', this.value)">
+                    <option value="text" ${right.type === 'text' ? 'selected' : ''}>Text</option>
+                    <option value="image" ${right.type === 'image' ? 'selected' : ''}>Image</option>
+                  </select>
+                  ${right.type === 'image' ? `
+                    <button type="button" class="btn-admin" style="font-size: 0.75rem; margin-bottom: 0.35rem;" onclick="BuilderApp.triggerTwoColUpload(${idx}, 'right')">📷 Upload</button>
+                    <input type="text" class="builder-block-input" placeholder="Image URL..." value="${escapeHtml(right.url || '')}" oninput="BuilderApp.updateTwoColProp(${idx}, 'right', 'url', this.value)">
+                    <input type="text" class="builder-block-input" placeholder="Caption..." value="${escapeHtml(right.caption || '')}" oninput="BuilderApp.updateTwoColProp(${idx}, 'right', 'caption', this.value)">
+                  ` : `
+                    <textarea class="builder-block-textarea" rows="3" placeholder="Right text..." oninput="BuilderApp.updateTwoColProp(${idx}, 'right', 'text', this.value)">${escapeHtml(right.text || '')}</textarea>
+                  `}
+                </div>
+              </div>
+            `;
+          }
+
+          case 'gallery': {
+            const images = Array.isArray(c.images) ? c.images : [];
+            return `
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <span style="font-size: 0.82rem; font-weight: 700;">Columns:</span>
+                  <select class="builder-block-input" style="width: 100px; margin: 0;" onchange="BuilderApp.updateBlockProp(${idx}, 'columns', parseInt(this.value, 10))">
+                    <option value="2" ${c.columns === 2 ? 'selected' : ''}>2 Columns</option>
+                    <option value="3" ${c.columns === 3 ? 'selected' : ''}>3 Columns</option>
+                    <option value="4" ${c.columns === 4 ? 'selected' : ''}>4 Columns</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-admin btn-admin-gold" style="font-size: 0.75rem;" onclick="BuilderApp.addGalleryImage(${idx})">
+                  ➕ Add Image to Gallery
+                </button>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                ${images.map((img, imgIdx) => `
+                  <div style="display: flex; gap: 0.5rem; align-items: center; background: #f8fafc; padding: 0.4rem; border-radius: 4px;">
+                    <img src="../${escapeHtml(img.url || '')}" style="width: 40px; height: 30px; object-fit: cover; border-radius: 3px;" onerror="this.src='../assets/media/nstu-bncc-hero-poster.webp'">
+                    <input type="text" class="builder-block-input" style="margin: 0; flex: 1;" placeholder="Image URL..." value="${escapeHtml(img.url || '')}" oninput="BuilderApp.updateGalleryItem(${idx}, ${imgIdx}, 'url', this.value)">
+                    <input type="text" class="builder-block-input" style="margin: 0; flex: 1;" placeholder="Caption..." value="${escapeHtml(img.caption || '')}" oninput="BuilderApp.updateGalleryItem(${idx}, ${imgIdx}, 'caption', this.value)">
+                    <button type="button" class="btn-admin btn-admin-danger" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="BuilderApp.removeGalleryImage(${idx}, ${imgIdx})">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+
+          case 'quote': {
+            return `
+              <textarea class="builder-block-textarea" rows="2" placeholder="উদ্ধৃতি / কোটেশন লিখুন..." oninput="BuilderApp.updateBlockProp(${idx}, 'text', this.value)">${escapeHtml(c.text || '')}</textarea>
+              <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+                <input type="text" class="builder-block-input" placeholder="ক্যাডেট / বক্তার নাম..." value="${escapeHtml(c.author || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'author', this.value)">
+                <input type="text" class="builder-block-input" placeholder="পদবী / ভূমিকা..." value="${escapeHtml(c.role || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'role', this.value)">
+              </div>
+            `;
+          }
+
+          case 'divider': {
+            return `
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <label style="font-size: 0.82rem; font-weight: 700;">Divider Style:</label>
+                <select class="builder-block-input" style="width: 160px; margin: 0;" onchange="BuilderApp.updateBlockProp(${idx}, 'style', this.value)">
+                  <option value="gold" ${c.style === 'gold' ? 'selected' : ''}>Gold Line</option>
+                  <option value="stars" ${c.style === 'stars' ? 'selected' : ''}>Regimental Stars (★ ★ ★)</option>
+                  <option value="line" ${c.style === 'line' ? 'selected' : ''}>Subtle Line</option>
+                  <option value="spacer" ${c.style === 'spacer' ? 'selected' : ''}>Blank Spacer</option>
+                </select>
+              </div>
+            `;
+          }
+
+          case 'table': {
+            const headers = (Array.isArray(c.headers) ? c.headers : []).join(', ');
+            const rowsText = (Array.isArray(c.rows) ? c.rows : []).map(r => r.join(', ')).join('\n');
+            return `
+              <input type="text" class="builder-block-input" placeholder="টেবিল ক্যাপশন..." value="${escapeHtml(c.caption || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'caption', this.value)">
+              <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Headers (comma separated):</label>
+              <input type="text" class="builder-block-input" value="${escapeHtml(headers)}" oninput="BuilderApp.updateTableHeaders(${idx}, this.value)">
+              <label style="font-size: 0.8rem; font-weight: 600; color: #475569;">Rows (one per line, comma separated):</label>
+              <textarea class="builder-block-textarea" rows="3" oninput="BuilderApp.updateTableRows(${idx}, this.value)">${escapeHtml(rowsText)}</textarea>
+            `;
+          }
+
+          case 'acknowledgement': {
+            return `
+              <div style="background: #fffbeb; padding: 1rem; border: 1.5px solid #d4af37; border-radius: 6px;">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <input type="text" class="builder-block-input" style="font-weight: 700; width: 140px;" value="${escapeHtml(c.title || 'কৃতজ্ঞতা')}" oninput="BuilderApp.updateBlockProp(${idx}, 'title', this.value)">
+                  <input type="text" class="builder-block-input" placeholder="ক্যাডেট / অবদানকারীর নাম (e.g. মাঈশা মালিহা)..." value="${escapeHtml(c.contributor || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'contributor', this.value)">
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <input type="text" class="builder-block-input" placeholder="পদবী (e.g. ক্যাডেট কর্পোরাল)..." value="${escapeHtml(c.rank || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'rank', this.value)">
+                  <input type="text" class="builder-block-input" placeholder="প্লাটুন / ইউনিট (e.g. প্লাটুন-২, NSTU BNCC)..." value="${escapeHtml(c.unit || '')}" oninput="BuilderApp.updateBlockProp(${idx}, 'unit', this.value)">
+                </div>
+                <textarea class="builder-block-textarea" rows="2" placeholder="কৃতজ্ঞতা স্বীকারোক্তি ও মন্তব্য..." oninput="BuilderApp.updateBlockProp(${idx}, 'note', this.value)">${escapeHtml(c.note || '')}</textarea>
+              </div>
+            `;
+          }
+
+          default:
+            return '';
+        }
+      }
+
+      // --- Block Manipulation Methods ---
+      function addBlock(type) {
+        const activePage = eventData.pages[activePageIndex];
+        if (!activePage) return;
+        if (!Array.isArray(activePage.blocks)) activePage.blocks = [];
+
+        let defaultContent = {};
+        switch (type) {
+          case 'heading': defaultContent = { title: 'নতুন শিরোনাম', level: 2, align: 'left' }; break;
+          case 'paragraph': defaultContent = { text: 'নতুন অনুচ্ছেদের বিস্তারিত বিবরণ লিখুন।' }; break;
+          case 'image': defaultContent = { url: 'assets/media/nstu-bncc-hero-poster.webp', caption: 'ছবির ক্যাপশন', size: 'full' }; break;
+          case 'two_column': defaultContent = { ratio: '50-50', left: { type: 'text', text: 'বাম কলামের লেখা...' }, right: { type: 'image', url: 'assets/platoons/cadets.jpeg', caption: 'ডান কলামের ছবি' } }; break;
+          case 'gallery': defaultContent = { columns: 3, images: [{ url: 'assets/platoons/cadets.jpeg', caption: 'ক্যাপশন ১' }, { url: 'assets/platoons/platoon 1.png', caption: 'ক্যাপশন ২' }] }; break;
+          case 'quote': defaultContent = { text: 'শৃঙ্খলা ও নেতৃত্বই সাফল্যের মূল চাবিকাঠি।', author: 'ক্যাডেট দিনলিপি' }; break;
+          case 'divider': defaultContent = { style: 'gold' }; break;
+          case 'table': defaultContent = { caption: 'সারসংক্ষেপ', headers: ['শাখা', 'অংশগ্রহণকারী', 'ফলাফল'], rows: [['প্লাটুন-১', '২৪', 'উত্তীর্ণ'], ['প্লাটুন-২', '২৪', 'উত্তীর্ণ']] }; break;
+          case 'acknowledgement': defaultContent = { title: 'কৃতজ্ঞতা', contributor: 'ক্যাডেটের নাম', rank: 'ক্যাডেট কর্পোরাল', unit: 'NSTU BNCC', note: 'অনুষ্ঠানে সক্রিয় অংশগ্রহণের জন্য আন্তরিক কৃতজ্ঞতা।' }; break;
+        }
+
+        activePage.blocks.push({
+          id: `b_${Date.now()}`,
+          type,
+          content: defaultContent
+        });
+
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function moveBlock(idx, direction) {
+        const blocks = eventData.pages[activePageIndex].blocks;
+        const targetIdx = idx + direction;
+        if (targetIdx < 0 || targetIdx >= blocks.length) return;
+
+        const temp = blocks[idx];
+        blocks[idx] = blocks[targetIdx];
+        blocks[targetIdx] = temp;
+
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function duplicateBlock(idx) {
+        const blocks = eventData.pages[activePageIndex].blocks;
+        const copy = JSON.parse(JSON.stringify(blocks[idx]));
+        copy.id = `b_${Date.now()}`;
+        blocks.splice(idx + 1, 0, copy);
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function deleteBlock(idx) {
+        eventData.pages[activePageIndex].blocks.splice(idx, 1);
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function updateBlockProp(idx, prop, val) {
+        const block = eventData.pages[activePageIndex].blocks[idx];
+        if (!block.content) block.content = {};
+        block.content[prop] = val;
+        markDirty();
+      }
+
+      function updateTwoColType(idx, colSide, type) {
+        const block = eventData.pages[activePageIndex].blocks[idx];
+        if (!block.content[colSide]) block.content[colSide] = {};
+        block.content[colSide].type = type;
+        if (type === 'image' && !block.content[colSide].url) {
+          block.content[colSide].url = 'assets/platoons/cadets.jpeg';
+        }
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function updateTwoColProp(idx, colSide, prop, val) {
+        const block = eventData.pages[activePageIndex].blocks[idx];
+        if (!block.content[colSide]) block.content[colSide] = {};
+        block.content[colSide][prop] = val;
+        markDirty();
+      }
+
+      function addGalleryImage(idx) {
+        const block = eventData.pages[activePageIndex].blocks[idx];
+        if (!Array.isArray(block.content.images)) block.content.images = [];
+        block.content.images.push({ url: 'assets/platoons/cadets.jpeg', caption: 'নতুন ছবি' });
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function removeGalleryImage(blockIdx, imgIdx) {
+        eventData.pages[activePageIndex].blocks[blockIdx].content.images.splice(imgIdx, 1);
+        markDirty();
+        renderActivePageBlocks();
+      }
+
+      function updateGalleryItem(blockIdx, imgIdx, prop, val) {
+        eventData.pages[activePageIndex].blocks[blockIdx].content.images[imgIdx][prop] = val;
+        markDirty();
+      }
+
+      function updateTableHeaders(idx, text) {
+        const headers = text.split(',').map(s => s.trim()).filter(Boolean);
+        eventData.pages[activePageIndex].blocks[idx].content.headers = headers;
+        markDirty();
+      }
+
+      function updateTableRows(idx, text) {
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        const rows = lines.map(line => line.split(',').map(s => s.trim()));
+        eventData.pages[activePageIndex].blocks[idx].content.rows = rows;
+        markDirty();
+      }
+
+      // Drag and Drop implementation (HTML5 drag & drop)
+      function setupDragAndDrop() {
+        const cards = document.querySelectorAll('.builder-block-card');
+        let draggedIndex = null;
+
+        cards.forEach(card => {
+          card.addEventListener('dragstart', (e) => {
+            draggedIndex = parseInt(card.dataset.index, 10);
+            card.classList.add('is-dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggedIndex);
+          });
+
+          card.addEventListener('dragend', () => {
+            card.classList.remove('is-dragging');
+            cards.forEach(c => c.style.borderTop = '');
+          });
+
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            card.style.borderTop = '3px solid #d4af37';
+          });
+
+          card.addEventListener('dragleave', () => {
+            card.style.borderTop = '';
+          });
+
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.style.borderTop = '';
+            const dropIndex = parseInt(card.dataset.index, 10);
+            if (draggedIndex === null || draggedIndex === dropIndex) return;
+
+            const blocks = eventData.pages[activePageIndex].blocks;
+            const moved = blocks.splice(draggedIndex, 1)[0];
+            blocks.splice(dropIndex, 0, moved);
+
+            markDirty();
+            renderActivePageBlocks();
+          });
+        });
+      }
+
+      // --- MEDIA ASSET UPLOAD (FR-04, FR-19) ---
+      function triggerImageUpload(blockIdx) {
+        const fileInput = document.getElementById('blockImageFileInput');
+        pendingUploadCallback = (uploadedUrl) => {
+          updateBlockProp(blockIdx, 'url', uploadedUrl);
+          renderActivePageBlocks();
+        };
+        fileInput.value = '';
+        fileInput.click();
+      }
+
+      function triggerTwoColUpload(blockIdx, colSide) {
+        const fileInput = document.getElementById('blockImageFileInput');
+        pendingUploadCallback = (uploadedUrl) => {
+          updateTwoColProp(blockIdx, colSide, 'url', uploadedUrl);
+          renderActivePageBlocks();
+        };
+        fileInput.value = '';
+        fileInput.click();
+      }
+
+      document.getElementById('blockImageFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('media_file', file);
+
+        try {
+          const res = await fetch('/api/v1/admin/media', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${getToken()}` },
+            body: formData
+          });
+          const json = await res.json();
+          if (res.ok && json.success && json.data) {
+            if (pendingUploadCallback) {
+              pendingUploadCallback(json.data.path);
+              pendingUploadCallback = null;
+            }
+          } else {
+            alert(json.error?.message || 'Image upload failed.');
+          }
+        } catch (err) {
+          alert('Network error uploading file.');
+        }
+      });
+
+      // Cover Wallpaper Upload
+      document.getElementById('coverFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('media_file', file);
+
+        try {
+          const res = await fetch('/api/v1/admin/media', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${getToken()}` },
+            body: formData
+          });
+          const json = await res.json();
+          if (res.ok && json.success && json.data) {
+            eventData.cover_image_url = json.data.path;
+            document.getElementById('metaCoverUrlInput').value = json.data.path;
+            document.getElementById('metaCoverPreviewImg').src = `../${json.data.path}`;
+            markDirty();
+          } else {
+            alert(json.error?.message || 'Cover upload failed.');
+          }
+        } catch (err) {
+          alert('Network error uploading cover.');
+        }
+      });
+
+      // --- SAVE & PUBLISH (FR-13, FR-21) ---
+      async function saveEvent(targetStatus = null) {
+        const id = eventData.id;
+
+        // Sync metadata from inputs if on meta tab or updated
+        eventData.title = document.getElementById('metaTitleInput').value.trim() || eventData.title;
+        eventData.slug = document.getElementById('metaSlugInput').value.trim() || eventData.slug;
+        eventData.category = document.getElementById('metaCategorySelect').value || eventData.category;
+        eventData.event_date = document.getElementById('metaDateInput').value.trim();
+        eventData.venue = document.getElementById('metaVenueInput').value.trim();
+        eventData.author = document.getElementById('metaAuthorInput').value.trim();
+        eventData.short_description = document.getElementById('metaShortDescInput').value.trim();
+        eventData.cover_image_url = document.getElementById('metaCoverUrlInput').value.trim() || eventData.cover_image_url;
+        eventData.seo_title = document.getElementById('metaSeoTitleInput').value.trim();
+
+        if (targetStatus) {
+          eventData.status = targetStatus;
+        }
+
+        try {
+          const res = await fetch(`/api/v1/admin/events/${id}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${getToken()}`
+            },
+            body: JSON.stringify(eventData)
+          });
+          const json = await res.json();
+
+          if (res.ok && json.success && json.data) {
+            eventData = json.data;
+            renderBuilderHeader();
+            markClean();
+            alert(`✔ Event "${eventData.title}" saved successfully!`);
+          } else {
+            alert(json.error?.message || 'Failed to save event.');
+          }
+        } catch (e) {
+          alert('Network connection error while saving.');
+        }
+      }
+
+      // --- LIVE PREVIEW (FR-12) ---
+      function openLivePreview() {
+        const modal = document.getElementById('livePreviewModal');
+        const frame = document.getElementById('previewContainerFrame');
+        const pages = eventData.pages || [];
+
+        // Render preview sheets
+        frame.innerHTML = pages.map((page, idx) => `
+          <div class="event-page-sheet" style="box-shadow: 0 4px 20px rgba(0,0,0,0.3); margin-bottom: 2rem;">
+            <div class="event-page-header">
+              <span>NSTU BNCC — ${escapeHtml(eventData.title)}</span>
+              <span>পাতা ${idx + 1} / ${pages.length}</span>
+            </div>
+            <div class="event-page-blocks">
+              ${(page.blocks || []).map(b => renderPreviewBlock(b)).join('')}
+            </div>
+            <div class="event-page-footer">
+              <span>নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুন</span>
+              <span>${idx + 1}</span>
+            </div>
+          </div>
+        `).join('');
+
+        modal.classList.add('is-open');
+      }
+
+      function renderPreviewBlock(block) {
+        const c = block.content || {};
+        switch (block.type) {
+          case 'heading':
+            return `<div class="block-heading" style="text-align: ${c.align || 'left'};"><h${c.level || 1}>${escapeHtml(c.title || '')}</h${c.level || 1}>${c.subtitle ? `<div class="block-heading-subtitle">${escapeHtml(c.subtitle)}</div>` : ''}</div>`;
+          case 'paragraph':
+            return `<div class="block-paragraph ${c.lead ? 'is-lead' : ''}" style="text-align: ${c.align || 'left'};">${escapeHtml(c.text || '')}</div>`;
+          case 'image':
+            return `<div class="block-image size-${c.size || 'full'}" style="text-align: ${c.align || 'center'};"><figure><img src="../${escapeHtml(c.url || '')}" alt=""><figcaption>${escapeHtml(c.caption || '')}</figcaption></figure></div>`;
+          case 'two_column': {
+            const left = c.left || {};
+            const right = c.right || {};
+            const colRender = (col) => col.type === 'image' ? `<img src="../${escapeHtml(col.url || '')}"><div style="font-size: 0.8rem; text-align: center;">${escapeHtml(col.caption || '')}</div>` : `<p>${escapeHtml(col.text || '')}</p>`;
+            return `<div class="block-two-column ratio-${c.ratio || '50-50'}"><div>${colRender(left)}</div><div>${colRender(right)}</div></div>`;
+          }
+          case 'gallery': {
+            const imgs = Array.isArray(c.images) ? c.images : [];
+            return `<div class="block-gallery"><div class="gallery-grid cols-${c.columns || 3}">${imgs.map(i => `<div class="gallery-item"><img src="../${escapeHtml(i.url || '')}"><div class="gallery-caption">${escapeHtml(i.caption || '')}</div></div>`).join('')}</div></div>`;
+          }
+          case 'quote':
+            return `<div class="block-quote"><div class="block-quote-text">“${escapeHtml(c.text || '')}”</div><div class="block-quote-author">— ${escapeHtml(c.author || '')}</div></div>`;
+          case 'divider':
+            return `<div class="block-divider"><div class="divider-${c.style || 'gold'}"></div></div>`;
+          case 'acknowledgement':
+            return `
+              <div class="block-acknowledgement">
+                <div class="acknowledgement-ribbon">🎖️ ${escapeHtml(c.title || 'কৃতজ্ঞতা')}</div>
+                <div class="acknowledgement-person">${escapeHtml(c.contributor || '')}</div>
+                <div class="acknowledgement-rank">${escapeHtml(c.rank || '')}</div>
+                <div class="acknowledgement-unit">${escapeHtml(c.unit || '')}</div>
+                <div class="acknowledgement-note">"${escapeHtml(c.note || '')}"</div>
+              </div>
+            `;
+          default:
+            return '';
+        }
+      }
+
+      function closeModal(modalId) {
+        const m = document.getElementById(modalId);
+        if (m) m.classList.remove('is-open');
+      }
+
+      // --- EVENT LISTENERS ---
+      document.getElementById('saveDraftBtn').addEventListener('click', () => saveEvent('draft'));
+      document.getElementById('publishToggleBtn').addEventListener('click', () => {
+        const nextStatus = eventData.status === 'published' ? 'unpublished' : 'published';
+        saveEvent(nextStatus);
+      });
+      document.getElementById('saveMetaBtn').addEventListener('click', () => saveEvent());
+
+      document.getElementById('addPageBtn').addEventListener('click', addPage);
+      document.getElementById('duplicatePageBtn').addEventListener('click', duplicatePage);
+      document.getElementById('deletePageBtn').addEventListener('click', deletePage);
+
+      // Page Settings Modal
+      document.getElementById('pageSettingsBtn').addEventListener('click', () => {
+        const current = eventData.pages[activePageIndex];
+        if (!current) return;
+        document.getElementById('pageTitleSettingInput').value = current.title || '';
+        document.getElementById('pageThemeSettingSelect').value = current.settings?.theme || 'white';
+        document.getElementById('pageShowHeaderSetting').checked = current.settings?.showHeader !== false;
+        document.getElementById('pageShowFooterSetting').checked = current.settings?.showFooter !== false;
+        document.getElementById('pageSettingsModal').classList.add('is-open');
+      });
+
+      document.getElementById('savePageSettingsBtn').addEventListener('click', () => {
+        const current = eventData.pages[activePageIndex];
+        if (!current) return;
+        current.title = document.getElementById('pageTitleSettingInput').value.trim() || current.title;
+        if (!current.settings) current.settings = {};
+        current.settings.theme = document.getElementById('pageThemeSettingSelect').value;
+        current.settings.showHeader = document.getElementById('pageShowHeaderSetting').checked;
+        current.settings.showFooter = document.getElementById('pageShowFooterSetting').checked;
+        closeModal('pageSettingsModal');
+        markDirty();
+        renderPageTabs();
+      });
+
+      // Preview Modal triggers & frame resizing
+      document.getElementById('previewModalBtn').addEventListener('click', openLivePreview);
+      document.getElementById('previewModeDesktop').addEventListener('click', (e) => {
+        document.querySelectorAll('#livePreviewModal .btn-admin').forEach(b => b.classList.remove('is-active'));
+        e.target.classList.add('is-active');
+        document.getElementById('previewContainerFrame').style.maxWidth = '860px';
+      });
+      document.getElementById('previewModeMobile').addEventListener('click', (e) => {
+        document.querySelectorAll('#livePreviewModal .btn-admin').forEach(b => b.classList.remove('is-active'));
+        e.target.classList.add('is-active');
+        document.getElementById('previewContainerFrame').style.maxWidth = '375px';
+      });
+      document.getElementById('previewModeA4').addEventListener('click', (e) => {
+        document.querySelectorAll('#livePreviewModal .btn-admin').forEach(b => b.classList.remove('is-active'));
+        e.target.classList.add('is-active');
+        document.getElementById('previewContainerFrame').style.maxWidth = '210mm';
+      });
+
+      // Mode switching between Canvas & Metadata
+      document.getElementById('modeCanvasTab').addEventListener('click', () => {
+        document.getElementById('modeCanvasTab').classList.add('is-active');
+        document.getElementById('modeMetaTab').classList.remove('is-active');
+        document.getElementById('canvasSection').style.display = 'block';
+        document.getElementById('metaSection').style.display = 'none';
+      });
+
+      document.getElementById('modeMetaTab').addEventListener('click', () => {
+        document.getElementById('modeMetaTab').classList.add('is-active');
+        document.getElementById('modeCanvasTab').classList.remove('is-active');
+        document.getElementById('metaSection').style.display = 'block';
+        document.getElementById('canvasSection').style.display = 'none';
+      });
+
+      // Initialize
+      loadEvent();
+
+      return {
+        addBlock,
+        moveBlock,
+        duplicateBlock,
+        deleteBlock,
+        updateBlockProp,
+        updateTwoColType,
+        updateTwoColProp,
+        addGalleryImage,
+        removeGalleryImage,
+        updateGalleryItem,
+        updateTableHeaders,
+        updateTableRows,
+        triggerImageUpload,
+        triggerTwoColUpload,
+        closeModal
+      };
+    })();
+  </script>
+</body>
+</html>

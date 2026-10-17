@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ইভেন্ট ও প্রকাশনা — NSTU BNCC</title>
+  <link rel="icon" type="image/png" href="assets/icons/bncc.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/events.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Standard Site Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link" aria-label="NSTU BNCC Home">
+        <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+        <div>
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item nav-item--dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle" id="aboutDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              About <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <li><a href="about.html#glance" class="dropdown-link">BNCC at a Glance</a></li>
+              <li><a href="about.html#history" class="dropdown-link">History of BNCC</a></li>
+              <li><a href="about.html#motto-values" class="dropdown-link">Motto &amp; Core Values</a></li>
+              <li><a href="about.html#spirit" class="dropdown-link">Spirit of BNCC</a></li>
+              <li><a href="about.html#objectives" class="dropdown-link">Objective of BNCC</a></li>
+              <li><a href="about.html#roles-responsibilities" class="dropdown-link">Roles &amp; Responsibilities</a></li>
+            </ul>
+          </li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link active">Events</a></li>
+          <li><a href="news.html" class="nav-link">News</a></li>
+          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Loading State -->
+    <div id="eventLoadingState" style="text-align: center; padding: 5rem 1rem;">
+      <div style="font-size: 2.5rem; margin-bottom: 1rem;">⏳</div>
+      <h3 style="color: #cbd5e1;">প্রকাশনা লোড হচ্ছে...</h3>
+      <p style="color: #64748b;">অনুগ্রহ করে অপেক্ষা করুন।</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="eventErrorState" style="display: none; text-align: center; padding: 5rem 1rem;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+      <h2 style="color: #ffffff; margin-bottom: 0.5rem;" id="eventErrorMessage">ইভেন্টটি খুঁজে পাওয়া যায়নি</h2>
+      <p style="color: #94a3b8; max-width: 500px; margin: 0 auto 1.5rem auto;">
+        অনুরোধকৃত ইভেন্ট বা প্রকাশনাটি প্রকাশিত হয়নি অথবা এর ঠিকানা পরিবর্তিত হয়েছে।
+      </p>
+      <a href="events.html" class="btn-event-action btn-event-gold">← সকল ইভেন্টে ফিরে যান</a>
+    </div>
+
+    <!-- Event Content Container -->
+    <article id="eventContentContainer" style="display: none;">
+      <!-- Hero Header -->
+      <section class="event-detail-hero">
+        <div class="container">
+          <div class="event-detail-toolbar">
+            <a href="events.html" class="event-detail-back">
+              <span>←</span> <span>সকল ইভেন্ট</span>
+            </a>
+            <div class="event-detail-actions">
+              <span id="draftIndicatorBadge" style="display: none; background: #ca8a04; color: #040913; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px;">
+                🔒 ADMIN DRAFT PREVIEW
+              </span>
+              <a href="#" id="editInBuilderBtn" class="btn-event-action btn-event-dark" style="display: none;">
+                ✏️ Edit Event
+              </a>
+              <button type="button" id="shareEventBtn" class="btn-event-action btn-event-dark">
+                🔗 Share
+              </button>
+              <a href="#" id="printPdfBtn" class="btn-event-action btn-event-gold" target="_blank">
+                📥 Download PDF / Print
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 0.75rem;">
+            <span class="badge" id="eventCategoryBadge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: 700; font-size: 0.82rem; border: 1px solid var(--gold-500);">
+              CAMP
+            </span>
+          </div>
+
+          <h1 class="event-detail-heading" id="eventTitle">ইভেন্ট শিরোনাম</h1>
+          <p id="eventShortDesc" style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.6; max-width: 800px; margin: 0 0 1.5rem 0; font-family: var(--event-font-bengali);"></p>
+
+          <div class="event-detail-meta-bar">
+            <div class="event-detail-meta-item">
+              <span>📅</span> <span id="eventDate">তারিখ</span>
+            </div>
+            <div class="event-detail-meta-item">
+              <span>📍</span> <span id="eventVenue">ভেন্যু</span>
+            </div>
+            <div class="event-detail-meta-item" id="eventAuthorWrapper">
+              <span>✍️</span> <span id="eventAuthor">প্রতিবেদক</span>
+            </div>
+            <div class="event-detail-meta-item">
+              <span>📖</span> <span id="eventPageCount">৫ পাতা</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Page Reader Section -->
+      <section class="section" style="padding-top: 2rem;">
+        <div class="container">
+          <!-- Reader View Controls & Tabs -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <div class="event-page-tabs" id="eventPageTabs">
+              <!-- Tabs populated by JS -->
+            </div>
+            <div>
+              <button type="button" id="viewModeToggleBtn" class="btn-event-action btn-event-dark" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                📖 সকল পাতা একসাথে দেখুন
+              </button>
+            </div>
+          </div>
+
+          <!-- Magazine Pages Container -->
+          <div class="event-pages-container" id="eventPagesContainer">
+            <!-- Pages & Content Blocks rendered here -->
+          </div>
+
+          <!-- Page Bottom Navigation (for single page view) -->
+          <div id="pageBottomNav" style="display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 1.5rem auto; padding: 1rem 0;">
+            <button type="button" id="prevPageBtn" class="btn-event-action btn-event-dark">
+              ← পূর্ববর্তী পাতা
+            </button>
+            <span id="pageNavIndicator" style="color: #94a3b8; font-weight: 600; font-size: 0.9rem;">
+              পাতা ১ / ৫
+            </span>
+            <button type="button" id="nextPageBtn" class="btn-event-action btn-event-dark">
+              পরবর্তী পাতা →
+            </button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Standard Site Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+            <div>
+              <strong style="color: #ffffff; font-size: 1.15rem; display: block; line-height: 1.2;">NSTU BNCC</strong>
+              <small style="color: var(--gold-400); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; font-size: 0.72rem;">ARMY WING</small>
+            </div>
+          </div>
+          <p>
+            Noakhali Science and Technology University Bangladesh National Cadet Corps represents youth empowerment, military discipline, and selfless community service.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-nav">
+            <li><a href="about.html">About NSTU BNCC</a></li>
+            <li><a href="platoons.html">Platoon Information</a></li>
+            <li><a href="activities.html">Training &amp; Drills</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="recruitment.html">Recruitment FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Affiliations</h4>
+          <ul class="footer-nav">
+            <li><a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">NSTU Official Website ↗</a></li>
+            <li><a href="https://bncc.info/" target="_blank" rel="noopener noreferrer">BNCC National HQ ↗</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="admin/login.html" style="color: var(--gold-400);">Admin Portal 🔒</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-developer">
+          <div class="footer-developer__photo-frame">
+            <img src="assets/Developer/developer.png" alt="Eftekar Hossen - Developer" class="footer-developer__img" width="125" height="155" loading="lazy">
+          </div>
+          <div class="footer-developer__info">
+            <span class="footer-developer__label">Developed by :</span>
+            <h4 class="footer-developer__name">Eftekar Hossen</h4>
+            <div class="footer-developer__rank">Cadet Sergeant</div>
+            <div class="footer-developer__meta">Platoon – 01</div>
+            <div class="footer-developer__meta">NSTU BNCC</div>
+            <div class="footer-developer__meta">6 Battalion , D Company</div>
+            <div class="footer-developer__meta">Mainamati Regiment</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      let currentEvent = null;
+      let activePageIndex = 0;
+      let isContinuousView = false;
+
+      // Extract slug from URL search param (?slug=...) or path (/events/:slug)
+      function getSlugFromUrl() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('slug')) return urlParams.get('slug');
+
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2 && parts[0] === 'events' && !parts[1].endsWith('.html')) {
+          return parts[1];
+        }
+        return 'battalion-camp-2025'; // Default fallback to Battalion Camp
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      async function fetchEventData() {
+        const slug = getSlugFromUrl();
+        const token = localStorage.getItem('nstu_bncc_token');
+        const headers = {};
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        try {
+          const res = await fetch(`/api/v1/events/${encodeURIComponent(slug)}`, { headers });
+          const json = await res.json();
+
+          if (res.ok && json.success && json.data) {
+            currentEvent = json.data;
+            renderEvent(currentEvent);
+          } else {
+            showError(json.error?.message || 'ইভেন্টটি খুঁজে পাওয়া যায়নি');
+          }
+        } catch (err) {
+          showError('সার্ভারের সাথে সংযোগ স্থাপন করা যায়নি।');
+        }
+      }
+
+      function showError(msg) {
+        document.getElementById('eventLoadingState').style.display = 'none';
+        document.getElementById('eventContentContainer').style.display = 'none';
+        document.getElementById('eventErrorMessage').textContent = msg;
+        document.getElementById('eventErrorState').style.display = 'block';
+      }
+
+      function renderEvent(event) {
+        document.getElementById('eventLoadingState').style.display = 'none';
+        document.getElementById('eventErrorState').style.display = 'none';
+        document.getElementById('eventContentContainer').style.display = 'block';
+
+        // Update page meta
+        document.title = `${event.title} — NSTU BNCC`;
+        document.getElementById('eventTitle').textContent = event.title;
+        document.getElementById('eventCategoryBadge').textContent = (event.category || 'Event').toUpperCase();
+        document.getElementById('eventShortDesc').textContent = event.short_description || '';
+        document.getElementById('eventDate').textContent = event.event_date || 'তারিখ নির্ধারিত হয়নি';
+        document.getElementById('eventVenue').textContent = event.venue || 'NSTU Campus';
+
+        if (event.author) {
+          document.getElementById('eventAuthor').textContent = event.author;
+          document.getElementById('eventAuthorWrapper').style.display = 'inline-flex';
+        } else {
+          document.getElementById('eventAuthorWrapper').style.display = 'none';
+        }
+
+        const pages = Array.isArray(event.pages) ? event.pages : [];
+        document.getElementById('eventPageCount').textContent = `${pages.length} পাতা`;
+
+        // Check Admin preview & edit shortcut
+        const token = localStorage.getItem('nstu_bncc_token');
+        if (token) {
+          const editBtn = document.getElementById('editInBuilderBtn');
+          editBtn.href = `admin/event-builder.html?id=${event.id}`;
+          editBtn.style.display = 'inline-flex';
+
+          if (event.status !== 'published') {
+            document.getElementById('draftIndicatorBadge').style.display = 'inline-block';
+          }
+        }
+
+        // Print PDF button
+        document.getElementById('printPdfBtn').href = `event-print.html?slug=${encodeURIComponent(event.slug)}`;
+
+        // Share button
+        document.getElementById('shareEventBtn').addEventListener('click', () => {
+          if (navigator.share) {
+            navigator.share({
+              title: event.title,
+              text: event.short_description,
+              url: window.location.href
+            }).catch(() => {});
+          } else {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+              alert('ইভেন্টের লিংক কপি করা হয়েছে!');
+            });
+          }
+        });
+
+        // Render Page Tabs
+        renderPageTabs(pages);
+        // Render Active Page Sheets
+        renderPagesContent(pages);
+      }
+
+      function renderPageTabs(pages) {
+        const tabsContainer = document.getElementById('eventPageTabs');
+        tabsContainer.innerHTML = pages.map((page, idx) => `
+          <button type="button" class="event-page-tab-btn ${idx === activePageIndex ? 'is-active' : ''}" data-index="${idx}">
+            ${escapeHtml(page.title || `পাতা ${idx + 1}`)}
+          </button>
+        `).join('');
+
+        tabsContainer.querySelectorAll('.event-page-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activePageIndex = parseInt(btn.dataset.index, 10);
+            isContinuousView = false;
+            updateTabStates();
+            renderPagesContent(currentEvent.pages);
+          });
+        });
+      }
+
+      function updateTabStates() {
+        const tabs = document.querySelectorAll('.event-page-tab-btn');
+        tabs.forEach((tab, idx) => {
+          if (!isContinuousView && idx === activePageIndex) {
+            tab.classList.add('is-active');
+          } else {
+            tab.classList.remove('is-active');
+          }
+        });
+      }
+
+      function renderBlock(block) {
+        const type = block.type;
+        const c = block.content || {};
+
+        switch (type) {
+          case 'heading': {
+            const level = c.level || 1;
+            const align = c.align || 'left';
+            const subtitle = c.subtitle ? `<div class="block-heading-subtitle">${escapeHtml(c.subtitle)}</div>` : '';
+            return `
+              <div class="block-heading" style="text-align: ${align};">
+                <h${level}>${escapeHtml(c.title || '')}</h${level}>
+                ${subtitle}
+              </div>
+            `;
+          }
+
+          case 'paragraph': {
+            const leadClass = c.lead ? 'is-lead' : '';
+            const align = c.align || 'left';
+            return `
+              <div class="block-paragraph ${leadClass}" style="text-align: ${align};">
+                ${escapeHtml(c.text || '')}
+              </div>
+            `;
+          }
+
+          case 'image': {
+            const size = c.size || 'full';
+            const align = c.align || 'center';
+            const caption = c.caption ? `<figcaption>${escapeHtml(c.caption)}</figcaption>` : '';
+            return `
+              <div class="block-image size-${size}" style="text-align: ${align};">
+                <figure>
+                  <img src="${escapeHtml(c.url || '')}" alt="${escapeHtml(c.alt || 'ইভেন্ট ছবি')}" loading="lazy">
+                  ${caption}
+                </figure>
+              </div>
+            `;
+          }
+
+          case 'two_column': {
+            const ratio = c.ratio || '50-50';
+            const left = c.left || {};
+            const right = c.right || {};
+
+            const renderCol = (col) => {
+              if (col.type === 'image') {
+                const cap = col.caption ? `<div style="font-size: 0.85rem; color: #64748b; font-style: italic; margin-top: 0.4rem; text-align: center;">${escapeHtml(col.caption)}</div>` : '';
+                return `<div><img src="${escapeHtml(col.url || '')}" alt="${escapeHtml(col.alt || '')}" loading="lazy">${cap}</div>`;
+              }
+              return `<p>${escapeHtml(col.text || '')}</p>`;
+            };
+
+            return `
+              <div class="block-two-column ratio-${ratio}">
+                <div class="col-content">${renderCol(left)}</div>
+                <div class="col-content">${renderCol(right)}</div>
+              </div>
+            `;
+          }
+
+          case 'gallery': {
+            const cols = c.columns || 3;
+            const images = Array.isArray(c.images) ? c.images : [];
+            return `
+              <div class="block-gallery">
+                <div class="gallery-grid cols-${cols}">
+                  ${images.map(img => `
+                    <div class="gallery-item">
+                      <img src="${escapeHtml(img.url || '')}" alt="${escapeHtml(img.alt || '')}" loading="lazy">
+                      ${img.caption ? `<div class="gallery-caption">${escapeHtml(img.caption)}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          case 'quote': {
+            return `
+              <div class="block-quote">
+                <div class="block-quote-text">“${escapeHtml(c.text || '')}”</div>
+                ${c.author ? `<div class="block-quote-author">— ${escapeHtml(c.author)}</div>` : ''}
+                ${c.role ? `<div class="block-quote-role">${escapeHtml(c.role)}</div>` : ''}
+              </div>
+            `;
+          }
+
+          case 'divider': {
+            const style = c.style || 'gold';
+            if (style === 'stars') {
+              return `<div class="block-divider"><div class="divider-stars">★ ★ ★</div></div>`;
+            } else if (style === 'line') {
+              return `<div class="block-divider"><div class="divider-line"></div></div>`;
+            }
+            return `<div class="block-divider"><div class="divider-gold"></div></div>`;
+          }
+
+          case 'table': {
+            const headers = Array.isArray(c.headers) ? c.headers : [];
+            const rows = Array.isArray(c.rows) ? c.rows : [];
+            return `
+              <div class="block-table">
+                ${c.caption ? `<div style="font-weight: 700; margin-bottom: 0.5rem;">${escapeHtml(c.caption)}</div>` : ''}
+                <table>
+                  ${headers.length > 0 ? `<thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>` : ''}
+                  <tbody>
+                    ${rows.map(row => `<tr>${(Array.isArray(row) ? row : []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          case 'acknowledgement': {
+            return `
+              <div class="block-acknowledgement">
+                <div class="acknowledgement-ribbon">🎖️ ${escapeHtml(c.title || 'কৃতজ্ঞতা')}</div>
+                ${c.contributor ? `<div class="acknowledgement-person">${escapeHtml(c.contributor)}</div>` : ''}
+                ${c.rank ? `<div class="acknowledgement-rank">${escapeHtml(c.rank)}</div>` : ''}
+                ${c.unit ? `<div class="acknowledgement-unit">${escapeHtml(c.unit)}</div>` : ''}
+                ${c.note ? `<div class="acknowledgement-note">"${escapeHtml(c.note)}"</div>` : ''}
+              </div>
+            `;
+          }
+
+          default:
+            return '';
+        }
+      }
+
+      function renderPagesContent(pages) {
+        const container = document.getElementById('eventPagesContainer');
+        const bottomNav = document.getElementById('pageBottomNav');
+
+        if (isContinuousView) {
+          // Render all pages in sequence
+          container.innerHTML = pages.map((page, idx) => `
+            <div class="event-page-sheet" id="page-sheet-${idx}">
+              <div class="event-page-header">
+                <span>NSTU BNCC — ${escapeHtml(currentEvent.title)}</span>
+                <span>পাতা ${idx + 1} / ${pages.length}</span>
+              </div>
+              <div class="event-page-blocks">
+                ${(page.blocks || []).map(renderBlock).join('')}
+              </div>
+              <div class="event-page-footer">
+                <span>নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুন</span>
+                <span>${idx + 1}</span>
+              </div>
+            </div>
+          `).join('');
+
+          bottomNav.style.display = 'none';
+        } else {
+          // Render active page only
+          const page = pages[activePageIndex] || pages[0];
+          if (!page) return;
+
+          container.innerHTML = `
+            <div class="event-page-sheet" id="page-sheet-${activePageIndex}">
+              <div class="event-page-header">
+                <span>NSTU BNCC — ${escapeHtml(currentEvent.title)}</span>
+                <span>পাতা ${activePageIndex + 1} / ${pages.length}</span>
+              </div>
+              <div class="event-page-blocks">
+                ${(page.blocks || []).map(renderBlock).join('')}
+              </div>
+              <div class="event-page-footer">
+                <span>নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুন</span>
+                <span>${activePageIndex + 1}</span>
+              </div>
+            </div>
+          `;
+
+          bottomNav.style.display = 'flex';
+          document.getElementById('pageNavIndicator').textContent = `পাতা ${activePageIndex + 1} / ${pages.length}`;
+          document.getElementById('prevPageBtn').disabled = activePageIndex === 0;
+          document.getElementById('nextPageBtn').disabled = activePageIndex === pages.length - 1;
+        }
+      }
+
+      // View Mode Toggle (Paged vs Continuous)
+      document.getElementById('viewModeToggleBtn').addEventListener('click', () => {
+        isContinuousView = !isContinuousView;
+        document.getElementById('viewModeToggleBtn').textContent = isContinuousView
+          ? '📄 পৃষ্ঠাভিত্তিক দেখুন (Single Page)'
+          : '📖 সকল পাতা একসাথে দেখুন (Continuous)';
+        updateTabStates();
+        renderPagesContent(currentEvent.pages);
+      });
+
+      // Bottom Nav Prev / Next
+      document.getElementById('prevPageBtn').addEventListener('click', () => {
+        if (activePageIndex > 0) {
+          activePageIndex--;
+          updateTabStates();
+          renderPagesContent(currentEvent.pages);
+          window.scrollTo({ top: document.getElementById('eventPageTabs').offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+
+      document.getElementById('nextPageBtn').addEventListener('click', () => {
+        if (currentEvent && currentEvent.pages && activePageIndex < currentEvent.pages.length - 1) {
+          activePageIndex++;
+          updateTabStates();
+          renderPagesContent(currentEvent.pages);
+          window.scrollTo({ top: document.getElementById('eventPageTabs').offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+
+      // Keyboard navigation (Arrow keys)
+      document.addEventListener('keydown', (e) => {
+        if (isContinuousView || !currentEvent || !currentEvent.pages) return;
+        if (e.key === 'ArrowRight' && activePageIndex < currentEvent.pages.length - 1) {
+          activePageIndex++;
+          updateTabStates();
+          renderPagesContent(currentEvent.pages);
+        } else if (e.key === 'ArrowLeft' && activePageIndex > 0) {
+          activePageIndex--;
+          updateTabStates();
+          renderPagesContent(currentEvent.pages);
+        }
+      });
+
+      // Initialize
+      fetchEventData();
+    })();
+  </script>
+</body>
+</html>

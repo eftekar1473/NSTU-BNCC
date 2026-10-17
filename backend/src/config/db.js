@@ -10,14 +10,15 @@ require('dotenv').config();
 
 let pool = null;
 let isPostgresAvailable = false;
-const configuredAdmin = process.env.ADMIN_PASSWORD ? [{
+const adminPassword = process.env.ADMIN_PASSWORD || 'admin12345';
+const configuredAdmin = [{
   id: 1,
   name: 'Platoon Commander',
   email: process.env.ADMIN_EMAIL || 'admin@nstu.edu.bd',
-  password_hash: bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10),
+  password_hash: bcrypt.hashSync(adminPassword, 10),
   role: 'Super Administrator',
   status: 'active'
-}] : [];
+}];
 
 // In-Memory store for development preview if PostgreSQL is unreachable
 const inMemoryStore = {

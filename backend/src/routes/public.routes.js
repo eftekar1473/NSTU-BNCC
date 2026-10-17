@@ -5,7 +5,10 @@
 
 const express = require('express');
 const router = express.Router();
+const jwt = require('jsonwebtoken');
 const db = require('../config/db');
+const eventService = require('../services/event.service');
+const { JWT_SECRET } = require('../config/security');
 
 // GET /api/v1/health
 router.get('/health', (req, res) => {
@@ -71,12 +74,61 @@ router.get('/notices/:slug', (req, res) => {
   res.json({ success: true, data: notice });
 });
 
-// GET /api/v1/events
+// GET /api/v1/events (Public dynamic event listings - FR-14)
 router.get('/events', (req, res) => {
   const store = db.getStore();
+  const dynamicEvents = eventService.getAllEvents({ publishedOnly: true });
+
+  // Map dynamic events to ensure backward compatibility for starts_at and description
+  const combined = dynamicEvents.map(ev => ({
+    ...ev,
+    starts_at: ev.event_date || ev.starts_at,
+    description: ev.short_description || ev.description
+  }));
+
+  // If dynamic events is empty, fallback to calendar events
+  const data = combined.length > 0 ? combined : store.events;
+
   res.json({
     success: true,
-    data: store.events
+    data,
+    calendar: store.events
+  });
+});
+
+// GET /api/v1/events/:slug (Public dynamic event details - FR-15)
+router.get('/events/:slug', (req, res) => {
+  const event = eventService.getEventBySlug(req.params.slug);
+
+  if (!event) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Requested event article was not found.' }
+    });
+  }
+
+  // If unpublished, check if requester is an authorized admin previewing
+  if (event.status !== 'published') {
+    let isAuthorized = false;
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      try {
+        jwt.verify(authHeader.split(' ')[1], JWT_SECRET);
+        isAuthorized = true;
+      } catch (e) {}
+    }
+
+    if (!isAuthorized) {
+      return res.status(404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: 'This event is currently in draft or unpublished status.' }
+      });
+    }
+  }
+
+  res.json({
+    success: true,
+    data: event
   });
 });
 

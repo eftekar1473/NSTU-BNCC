@@ -7,6 +7,7 @@
   <title>Events — NSTU BNCC</title>
   <link rel="icon" type="image/png" href="assets/icons/bncc.png">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/events.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -66,12 +67,36 @@
       </div>
     </section>
 
+    <!-- Published Dynamic Events & Chronicles (FR-14) -->
+    <section class="section" id="publicationsSection" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+          <span class="section-pretitle">Featured Chronicles</span>
+          <h2>Event Publications &amp; Reports</h2>
+          <p style="color: var(--text-muted); margin-top: 0.35rem;">Read comprehensive, multi-page regimental event publications, daily chronicles, and download PDF editions.</p>
+        </div>
+
+        <div id="dynamicEventsLoading" style="text-align: center; padding: 2rem; color: #cbd5e1;">
+          <div style="font-size: 1.8rem; margin-bottom: 0.5rem;">⏳</div>
+          <div>প্রকাশনা লোড হচ্ছে...</div>
+        </div>
+
+        <div class="events-dynamic-grid" id="dynamicEventsGrid" style="display: none;">
+          <!-- Dynamically populated by main.js -->
+        </div>
+
+        <div id="dynamicEventsEmpty" style="display: none; text-align: center; padding: 2.5rem; background: var(--bg-surface); border: 1px dashed var(--border-glass); border-radius: 8px;">
+          <p style="color: var(--text-muted); margin: 0;">বর্তমানে কোনো প্রকাশিত ইভেন্ট নেই।</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Upcoming Events -->
     <section class="section">
       <div class="container">
         <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
           <span class="section-pretitle">Upcoming</span>
-          <h2>Scheduled Events</h2>
+          <h2>Scheduled Events &amp; Muster</h2>
         </div>
 
         <div class="grid grid-2" id="upcomingEventsGrid">

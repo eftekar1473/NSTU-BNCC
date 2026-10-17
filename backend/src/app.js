@@ -24,9 +24,40 @@ const rootPath = path.resolve(__dirname, '../../');
 app.use(express.static(frontendPath));
 app.use(express.static(rootPath));
 
-// Serve uploaded assets
-const uploadsPath = path.resolve(__dirname, '../uploads');
-app.use('/uploads', express.static(uploadsPath));
+// Serve uploaded assets (both root uploads and backend uploads)
+const rootUploadsPath = path.resolve(__dirname, '../../uploads');
+const backendUploadsPath = path.resolve(__dirname, '../uploads');
+app.use('/uploads', express.static(rootUploadsPath));
+app.use('/uploads', express.static(backendUploadsPath));
+
+// Dedicated Clean Web Routes (SRS Section 8)
+app.get('/events', (req, res) => {
+  res.sendFile(path.join(rootPath, 'events.html'));
+});
+
+app.get('/events/:slug', (req, res) => {
+  res.sendFile(path.join(rootPath, 'event-detail.html'));
+});
+
+app.get('/events/:slug/print', (req, res) => {
+  res.sendFile(path.join(rootPath, 'event-print.html'));
+});
+
+app.get('/admin/events', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/events.html'));
+});
+
+app.get('/admin/events/new', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/event-builder.html'));
+});
+
+app.get('/admin/events/:id/edit', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/event-builder.html'));
+});
+
+app.get('/admin/events/:id/preview', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/event-builder.html'));
+});
 
 // API v1 Routing
 app.use('/api/v1', publicRoutes);

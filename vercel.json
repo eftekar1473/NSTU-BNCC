@@ -9,6 +9,26 @@
     {
       "source": "/uploads/(.*)",
       "destination": "https://nstu-bncc-backend.onrender.com/uploads/$1"
+    },
+    {
+      "source": "/events/(.*)/print",
+      "destination": "/event-print.html"
+    },
+    {
+      "source": "/events/(.*)",
+      "destination": "/event-detail.html"
+    },
+    {
+      "source": "/admin/events/new",
+      "destination": "/admin/event-builder.html"
+    },
+    {
+      "source": "/admin/events/(.*)/edit",
+      "destination": "/admin/event-builder.html"
+    },
+    {
+      "source": "/admin/events/(.*)/preview",
+      "destination": "/admin/event-builder.html"
     }
   ]
 }

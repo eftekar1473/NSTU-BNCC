@@ -8,6 +8,7 @@ const router = express.Router();
 const db = require('../config/db');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const upload = require('../middleware/upload');
+const eventService = require('../services/event.service');
 
 // Apply verifyToken to all admin routes
 router.use(verifyToken);
@@ -432,58 +433,199 @@ router.delete('/notices/:id', (req, res) => {
   });
 });
 
-// POST /api/v1/admin/events
-router.post('/events', (req, res) => {
-  const { title, venue, starts_at, ends_at, description, status } = req.body;
+// --- Dynamic Event Builder Admin Endpoints (FR-01, FR-02, FR-03, FR-05, FR-06, FR-13, FR-20, FR-23) ---
 
-  if (!title || !venue || !starts_at) {
+// GET /api/v1/admin/events/templates (Get starter templates)
+router.get('/events/templates', (req, res) => {
+  res.json({
+    success: true,
+    data: eventService.getTemplates()
+  });
+});
+
+// GET /api/v1/admin/events (List all events with search, category, status filters)
+router.get('/events', (req, res) => {
+  const { search, category, status } = req.query;
+  const events = eventService.getAllEvents({ search, category, status });
+  res.json({
+    success: true,
+    data: events
+  });
+});
+
+// GET /api/v1/admin/events/:id (Get complete event with pages and blocks)
+router.get('/events/:id', (req, res) => {
+  const event = eventService.getEventById(req.params.id);
+  if (!event) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Event ${req.params.id} not found.` }
+    });
+  }
+  res.json({
+    success: true,
+    data: event
+  });
+});
+
+// POST /api/v1/admin/events (Create event with starter template or blank canvas)
+router.post('/events', (req, res) => {
+  const { title, venue, starts_at, event_date } = req.body;
+
+  if (!title || !title.trim()) {
     return res.status(400).json({
       success: false,
-      error: { code: 'VALIDATION_ERROR', message: 'Event title, venue, and start date are required.' }
+      error: { code: 'VALIDATION_ERROR', message: 'Event title is required.' }
     });
   }
 
-  const store = db.getStore();
-  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  try {
+    const payload = {
+      ...req.body,
+      event_date: event_date || starts_at || req.body.eventDate || '',
+      venue: venue || req.body.location || 'NSTU'
+    };
 
-  const newEvent = {
-    id: store.events.length + 1,
-    title: title.trim(),
-    slug,
-    venue: venue.trim(),
-    starts_at: starts_at.trim(),
-    ends_at: (ends_at || starts_at).trim(),
-    description: (description || '').trim(),
-    status: status || 'scheduled'
-  };
+    const newEvent = eventService.createEvent(payload, req.user?.email || 'admin');
 
-  store.events.push(newEvent);
+    // Also mirror to store.events for backward compatibility
+    const store = db.getStore();
+    store.events.push({
+      id: newEvent.id,
+      title: newEvent.title,
+      slug: newEvent.slug,
+      venue: newEvent.venue,
+      starts_at: newEvent.event_date || 'Scheduled',
+      ends_at: newEvent.event_date || 'Scheduled',
+      description: newEvent.short_description,
+      status: newEvent.status
+    });
 
-  res.status(201).json({
-    success: true,
-    message: 'Event scheduled successfully.',
-    data: newEvent
-  });
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'CREATE_EVENT',
+      entity_type: 'event_article',
+      entity_id: String(newEvent.id),
+      details: `Created event article: ${newEvent.title} (Template: ${newEvent.template_key})`,
+      created_at: new Date().toISOString()
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Event created successfully.',
+      data: newEvent
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      error: { code: 'EVENT_CREATE_FAILED', message: err.message }
+    });
+  }
+});
+
+// PUT /api/v1/admin/events/:id (Save draft or update event with multi-page blocks)
+router.put('/events/:id', (req, res) => {
+  try {
+    const updated = eventService.updateEvent(req.params.id, req.body, req.user?.email || 'admin');
+
+    // Update mirror in store.events
+    const store = db.getStore();
+    const storeIdx = store.events.findIndex(e => e.id === updated.id);
+    if (storeIdx !== -1) {
+      store.events[storeIdx] = {
+        ...store.events[storeIdx],
+        title: updated.title,
+        slug: updated.slug,
+        venue: updated.venue,
+        description: updated.short_description,
+        status: updated.status
+      };
+    }
+
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'UPDATE_EVENT',
+      entity_type: 'event_article',
+      entity_id: String(updated.id),
+      details: `Updated event: ${updated.title} (${updated.pages?.length || 0} pages)`,
+      created_at: new Date().toISOString()
+    });
+
+    res.json({
+      success: true,
+      message: 'Event updated and saved successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      error: { code: 'EVENT_UPDATE_FAILED', message: err.message }
+    });
+  }
+});
+
+// PATCH /api/v1/admin/events/:id/publish (Toggle or set publish state)
+router.patch('/events/:id/publish', (req, res) => {
+  try {
+    const targetStatus = req.body.status || 'published';
+    const updated = eventService.setPublishStatus(req.params.id, targetStatus, req.user?.email || 'admin');
+
+    const store = db.getStore();
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: targetStatus === 'published' ? 'PUBLISH_EVENT' : 'UNPUBLISH_EVENT',
+      entity_type: 'event_article',
+      entity_id: String(updated.id),
+      details: `Event ${updated.title} marked as ${targetStatus}`,
+      created_at: new Date().toISOString()
+    });
+
+    res.json({
+      success: true,
+      message: `Event status updated to "${targetStatus}".`,
+      data: updated
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      error: { code: 'PUBLISH_FAILED', message: err.message }
+    });
+  }
 });
 
 // DELETE /api/v1/admin/events/:id
 router.delete('/events/:id', (req, res) => {
-  const store = db.getStore();
-  const id = parseInt(req.params.id, 10);
-  const idx = store.events.findIndex((e) => e.id === id);
+  try {
+    const removed = eventService.deleteEvent(req.params.id, req.user?.email || 'admin');
 
-  if (idx === -1) {
-    return res.status(404).json({
+    const store = db.getStore();
+    const idx = store.events.findIndex(e => e.id === parseInt(req.params.id, 10));
+    if (idx !== -1) store.events.splice(idx, 1);
+
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'DELETE_EVENT',
+      entity_type: 'event_article',
+      entity_id: String(req.params.id),
+      details: `Deleted event article: ${removed.title}`,
+      created_at: new Date().toISOString()
+    });
+
+    res.json({
+      success: true,
+      message: 'Event deleted successfully.',
+      data: removed
+    });
+  } catch (err) {
+    res.status(404).json({
       success: false,
-      error: { code: 'NOT_FOUND', message: 'Event not found.' }
+      error: { code: 'NOT_FOUND', message: err.message }
     });
   }
-
-  store.events.splice(idx, 1);
-  res.json({
-    success: true,
-    message: 'Event deleted successfully.'
-  });
 });
 
 // POST /api/v1/admin/media (Upload endpoint)

@@ -464,24 +464,84 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
-  // 5.3 Dynamic Upcoming Events Loader (events.html)
-  const eventsContainer = document.getElementById('upcomingEventsGrid');
-  if (eventsContainer) {
+  // 5.3 Dynamic Events & Publications Loader (events.html - FR-14)
+  const dynamicEventsGrid = document.getElementById('dynamicEventsGrid');
+  const dynamicEventsLoading = document.getElementById('dynamicEventsLoading');
+  const dynamicEventsEmpty = document.getElementById('dynamicEventsEmpty');
+  const upcomingEventsGrid = document.getElementById('upcomingEventsGrid');
+
+  if (dynamicEventsGrid || upcomingEventsGrid) {
     fetch('/api/v1/events')
       .then(res => res.ok ? res.json() : null)
       .then(data => {
-        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
-          eventsContainer.innerHTML = data.data.map(item => {
+        if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
+
+        if (!data || !data.success || !Array.isArray(data.data) || data.data.length === 0) {
+          if (dynamicEventsEmpty) dynamicEventsEmpty.style.display = 'block';
+          return;
+        }
+
+        // Render Dynamic Event Publications (FR-14)
+        if (dynamicEventsGrid) {
+          dynamicEventsGrid.style.display = 'grid';
+          dynamicEventsGrid.innerHTML = data.data.map(item => {
+            const title = escapeHtml(item.title);
+            const slug = encodeURIComponent(item.slug || `event-${item.id}`);
+            const dateStr = escapeHtml(item.event_date || item.starts_at || 'Scheduled');
+            const desc = escapeHtml(item.short_description || item.description || '');
+            const category = escapeHtml((item.category || 'Event').toUpperCase());
+            const coverUrl = item.cover_image_url ? escapeHtml(item.cover_image_url) : 'assets/media/nstu-bncc-hero-poster.webp';
+            const author = item.author ? `<div class="event-card-author"><span>✍️</span> <span>${escapeHtml(item.author)}</span></div>` : '';
+            const pageBadge = item.page_count ? `<span class="event-card-pages-pill">📖 ${item.page_count} পাতা</span>` : '';
+
+            return `
+              <div class="event-card-item">
+                <div class="event-card-cover">
+                  <span class="event-card-badge">${category}</span>
+                  ${pageBadge}
+                  <a href="event-detail.html?slug=${slug}" aria-label="${title}">
+                    <img src="${coverUrl}" alt="${title}" loading="lazy" onerror="this.src='assets/media/nstu-bncc-hero-poster.webp'">
+                  </a>
+                </div>
+                <div class="event-card-body">
+                  <div class="event-card-meta">
+                    <span>📅 ${dateStr}</span>
+                    ${item.venue ? `<span>• 📍 ${escapeHtml(item.venue)}</span>` : ''}
+                  </div>
+                  <h3 class="event-card-title">
+                    <a href="event-detail.html?slug=${slug}">${title}</a>
+                  </h3>
+                  <p class="event-card-desc">${desc}</p>
+                  <div class="event-card-footer">
+                    ${author}
+                    <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                      <a href="event-print.html?slug=${slug}" class="btn btn-outline btn-sm" target="_blank" title="Download Print PDF">PDF 📄</a>
+                      <a href="event-detail.html?slug=${slug}" class="btn btn-gold btn-sm">বিস্তারিত পড়ুন →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Render Calendar Schedules
+        if (upcomingEventsGrid) {
+          const calendarList = (data.calendar && Array.isArray(data.calendar) && data.calendar.length > 0)
+            ? data.calendar
+            : data.data;
+
+          upcomingEventsGrid.innerHTML = calendarList.map(item => {
             const title = escapeHtml(item.title);
             const venue = escapeHtml(item.venue || 'NSTU Campus');
-            const dateStr = escapeHtml(item.starts_at ? (item.ends_at && item.ends_at !== item.starts_at ? `${item.starts_at} – ${item.ends_at}` : item.starts_at) : 'Scheduled');
+            const dateStr = escapeHtml(item.starts_at ? (item.ends_at && item.ends_at !== item.starts_at ? `${item.starts_at} – ${item.ends_at}` : item.starts_at) : (item.event_date || 'Scheduled'));
             const desc = item.description ? `<p style="color: var(--text-body); font-size: 0.95rem; margin-bottom: 1rem;">${escapeHtml(item.description)}</p>` : '';
             const status = escapeHtml(item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Upcoming');
 
             return `
               <div class="card" style="padding: 1.75rem; border-left: 5px solid var(--gold-500);">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                  <span class="badge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">EVENT</span>
+                  <span class="badge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">${escapeHtml((item.category || 'EVENT').toUpperCase())}</span>
                   <span style="font-weight: 700; color: var(--gold-600);">${dateStr}</span>
                 </div>
                 <h3 style="margin-bottom: 0.5rem;">${title}</h3>
@@ -497,7 +557,13 @@ document.addEventListener('DOMContentLoaded', () => {
           }).join('');
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
+        if (dynamicEventsEmpty) {
+          dynamicEventsEmpty.style.display = 'block';
+          dynamicEventsEmpty.innerHTML = '<p style="color: #dc2626;">ইভেন্ট লোড করতে সমস্যা হয়েছে।</p>';
+        }
+      });
   }
 
   // 5.4 Homepage Ticker & Dispatches Synchronization (index.html)

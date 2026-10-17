@@ -21,6 +21,7 @@ backend/.env.production
 # Media Uploads / User Submissions
 backend/uploads/*
 !backend/uploads/.gitkeep
+!backend/uploads/camp2025/**
 
 # Logs & Debugging
 *.log

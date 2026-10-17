@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Export — NSTU BNCC Publication</title>
+  <link rel="icon" type="image/png" href="assets/icons/bncc.png">
+  <link rel="stylesheet" href="assets/css/events.css">
+  <style>
+    /* Print Toolbar */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .print-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-print-primary {
+      background: #d4af37;
+      color: #040913;
+      border: 1px solid #facc15;
+    }
+
+    .btn-print-primary:hover {
+      background: #facc15;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+    }
+
+    .btn-print-back {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-print-back:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Print Preview Outer Frame */
+    .print-outer-container {
+      background: #334155;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .print-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm 15mm 20mm 15mm;
+      margin: 0 auto 20mm auto;
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+      position: relative;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, sans-serif;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .print-sheet:last-child {
+      margin-bottom: 0;
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .print-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8pt;
+      margin-bottom: 12pt;
+      border-bottom: 1.5pt solid #d4af37;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .print-sheet-footer {
+      position: absolute;
+      bottom: 12mm;
+      left: 15mm;
+      right: 15mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6pt;
+      border-top: 1pt solid #e2e8f0;
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    /* When browser prints */
+    @media print {
+      .print-toolbar {
+        display: none !important;
+      }
+
+      .print-outer-container {
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .print-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      .print-sheet-footer {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin-top: 15pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Toolbar -->
+  <div class="print-toolbar no-print">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="#" id="backToDetailBtn" class="print-toolbar-btn btn-print-back">
+        ← ফিরে যান (Back to Article)
+      </a>
+      <span id="printTitleLabel" style="font-weight: 700; color: #facc15; font-family: 'Hind Siliguri', sans-serif;">
+        ইভেন্ট প্রকাশনা প্রিন্ট ও PDF
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span id="printPageCount" style="color: #94a3b8; font-size: 0.85rem;">৫ পাতা</span>
+      <button type="button" onclick="window.print()" class="print-toolbar-btn btn-print-primary">
+        🖨️ Print / Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="print-outer-container">
+    <div id="printSheetsContainer">
+      <div style="text-align: center; color: #ffffff; padding: 4rem;">
+        <h3>PDF লেআউট তৈরি হচ্ছে...</h3>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      function getSlugFromUrl() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('slug')) return urlParams.get('slug');
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2 && parts[0] === 'events') return parts[1];
+        return 'battalion-camp-2025';
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderPrintBlock(block) {
+        const type = block.type;
+        const c = block.content || {};
+
+        switch (type) {
+          case 'heading': {
+            const level = c.level || 1;
+            const align = c.align || 'left';
+            const subtitle = c.subtitle ? `<div class="block-heading-subtitle" style="font-size: 11pt; color: #92400e; margin-top: 2pt;">${escapeHtml(c.subtitle)}</div>` : '';
+            return `
+              <div class="block-heading" style="text-align: ${align}; margin: 8pt 0;">
+                <h${level} style="margin: 0; line-height: 1.25;">${escapeHtml(c.title || '')}</h${level}>
+                ${subtitle}
+              </div>
+            `;
+          }
+
+          case 'paragraph': {
+            const align = c.align || 'justify';
+            const leadStyle = c.lead ? 'font-size: 11pt; font-weight: 500;' : 'font-size: 10pt;';
+            return `
+              <div class="block-paragraph" style="text-align: ${align}; ${leadStyle} line-height: 1.6; margin-bottom: 8pt;">
+                ${escapeHtml(c.text || '')}
+              </div>
+            `;
+          }
+
+          case 'image': {
+            const size = c.size || 'full';
+            const align = c.align || 'center';
+            const caption = c.caption ? `<figcaption style="font-size: 8.5pt; color: #64748b; font-style: italic; margin-top: 4pt;">${escapeHtml(c.caption)}</figcaption>` : '';
+            return `
+              <div class="block-image size-${size}" style="text-align: ${align}; margin: 8pt 0;">
+                <figure style="margin: 0; display: inline-block; max-width: 100%;">
+                  <img src="${escapeHtml(c.url || '')}" alt="${escapeHtml(c.alt || '')}" style="border-radius: 4px; max-width: 100%; height: auto; max-height: 180mm;">
+                  ${caption}
+                </figure>
+              </div>
+            `;
+          }
+
+          case 'two_column': {
+            const ratio = c.ratio || '50-50';
+            const left = c.left || {};
+            const right = c.right || {};
+
+            const renderCol = (col) => {
+              if (col.type === 'image') {
+                const cap = col.caption ? `<div style="font-size: 8pt; color: #64748b; font-style: italic; margin-top: 3pt; text-align: center;">${escapeHtml(col.caption)}</div>` : '';
+                return `<div><img src="${escapeHtml(col.url || '')}" alt="${escapeHtml(col.alt || '')}" style="width: 100%; border-radius: 4px;">${cap}</div>`;
+              }
+              return `<p style="font-size: 9.5pt; line-height: 1.55; margin: 0; text-align: justify;">${escapeHtml(col.text || '')}</p>`;
+            };
+
+            return `
+              <div class="block-two-column ratio-${ratio}" style="margin: 8pt 0;">
+                <div class="col-content">${renderCol(left)}</div>
+                <div class="col-content">${renderCol(right)}</div>
+              </div>
+            `;
+          }
+
+          case 'gallery': {
+            const cols = c.columns || 3;
+            const images = Array.isArray(c.images) ? c.images : [];
+            return `
+              <div class="block-gallery" style="margin: 8pt 0;">
+                <div class="gallery-grid cols-${cols}" style="gap: 6pt;">
+                  ${images.map(img => `
+                    <div class="gallery-item" style="box-shadow: none; border: 1pt solid #e2e8f0;">
+                      <img src="${escapeHtml(img.url || '')}" alt="${escapeHtml(img.alt || '')}" style="height: 120px; object-fit: cover;">
+                      ${img.caption ? `<div class="gallery-caption" style="font-size: 7.5pt; padding: 3pt;">${escapeHtml(img.caption)}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          case 'quote': {
+            return `
+              <div class="block-quote" style="margin: 8pt 0; padding: 8pt 12pt; background: #fffbeb; border-left: 3pt solid #d97706;">
+                <div class="block-quote-text" style="font-size: 10pt; line-height: 1.5; color: #78350f;">“${escapeHtml(c.text || '')}”</div>
+                ${c.author ? `<div class="block-quote-author" style="font-size: 8.5pt; font-weight: 700; color: #92400e;">— ${escapeHtml(c.author)}</div>` : ''}
+              </div>
+            `;
+          }
+
+          case 'divider': {
+            const style = c.style || 'gold';
+            if (style === 'stars') return `<div class="block-divider" style="margin: 6pt 0;"><div class="divider-stars" style="font-size: 8pt;">★ ★ ★</div></div>`;
+            return `<div class="block-divider" style="margin: 6pt 0;"><div class="divider-gold" style="width: 50px; height: 2px;"></div></div>`;
+          }
+
+          case 'table': {
+            const headers = Array.isArray(c.headers) ? c.headers : [];
+            const rows = Array.isArray(c.rows) ? c.rows : [];
+            return `
+              <div class="block-table" style="margin: 8pt 0;">
+                <table style="font-size: 8.5pt;">
+                  ${headers.length > 0 ? `<thead><tr>${headers.map(h => `<th style="padding: 4pt 6pt;">${escapeHtml(h)}</th>`).join('')}</tr></thead>` : ''}
+                  <tbody>
+                    ${rows.map(row => `<tr>${(Array.isArray(row) ? row : []).map(cell => `<td style="padding: 4pt 6pt;">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          case 'acknowledgement': {
+            return `
+              <div class="block-acknowledgement" style="margin: 10pt 0 4pt 0; padding: 10pt; border: 1.5pt solid #d4af37; background: #fffbeb;">
+                <div class="acknowledgement-ribbon" style="font-size: 7.5pt; padding: 2pt 6pt;">🎖️ ${escapeHtml(c.title || 'কৃতজ্ঞতা')}</div>
+                ${c.contributor ? `<div class="acknowledgement-person" style="font-size: 10.5pt; font-weight: 700;">${escapeHtml(c.contributor)}</div>` : ''}
+                ${c.rank ? `<div class="acknowledgement-rank" style="font-size: 9pt; font-weight: 600; color: #b45309;">${escapeHtml(c.rank)}</div>` : ''}
+                ${c.unit ? `<div class="acknowledgement-unit" style="font-size: 8.5pt; color: #64748b;">${escapeHtml(c.unit)}</div>` : ''}
+                ${c.note ? `<div class="acknowledgement-note" style="font-size: 8.5pt; margin-top: 4pt; padding-top: 4pt;">"${escapeHtml(c.note)}"</div>` : ''}
+              </div>
+            `;
+          }
+
+          default:
+            return '';
+        }
+      }
+
+      async function loadPrintEvent() {
+        const slug = getSlugFromUrl();
+        const token = localStorage.getItem('nstu_bncc_token');
+        const headers = {};
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        try {
+          const res = await fetch(`/api/v1/events/${encodeURIComponent(slug)}`, { headers });
+          const json = await res.json();
+
+          if (res.ok && json.success && json.data) {
+            const event = json.data;
+            document.title = `${event.title} — NSTU BNCC PDF Publication`;
+            document.getElementById('printTitleLabel').textContent = event.title;
+            document.getElementById('backToDetailBtn').href = `event-detail.html?slug=${encodeURIComponent(event.slug)}`;
+
+            const pages = Array.isArray(event.pages) ? event.pages : [];
+            document.getElementById('printPageCount').textContent = `${pages.length} পাতা`;
+
+            const container = document.getElementById('printSheetsContainer');
+            container.innerHTML = pages.map((page, idx) => `
+              <div class="print-sheet" id="print-page-${idx + 1}">
+                <div class="print-sheet-header">
+                  <span>NSTU BNCC — ${escapeHtml(event.title)}</span>
+                  <span>পাতা ${idx + 1} / ${pages.length}</span>
+                </div>
+                <div class="print-sheet-body">
+                  ${(page.blocks || []).map(renderPrintBlock).join('')}
+                </div>
+                <div class="print-sheet-footer">
+                  <span>বাংলাদেশ ন্যাশনাল ক্যাডেট কোর • নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</span>
+                  <span>পৃষ্ঠা ${idx + 1}</span>
+                </div>
+              </div>
+            `).join('');
+
+            // Autoprint if requested
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('autoprint') === 'true') {
+              setTimeout(() => {
+                window.print();
+              }, 600);
+            }
+          } else {
+            document.getElementById('printSheetsContainer').innerHTML = `
+              <div style="text-align: center; color: #ffffff; padding: 4rem;">
+                <h3>ইভেন্টটি পাওয়া যায়নি।</h3>
+                <a href="events.html" style="color: #facc15;">সকল ইভেন্টে ফিরে যান</a>
+              </div>
+            `;
+          }
+        } catch (e) {
+          document.getElementById('printSheetsContainer').innerHTML = `
+            <div style="text-align: center; color: #ffffff; padding: 4rem;">
+              <h3>সংযোগ ত্রুটি ঘটেছে।</h3>
+            </div>
+          `;
+        }
+      }
+
+      loadPrintEvent();
+    })();
+  </script>
+</body>
+</html>

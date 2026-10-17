@@ -3,9 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Events Management — NSTU BNCC Admin</title>
+  <title>Dynamic Event Builder — NSTU BNCC Admin</title>
   <link rel="icon" type="image/png" href="../assets/icons/bncc.png">
   <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/builder.css">
+  <style>
+    .admin-filter-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 1.25rem;
+      background: var(--admin-surface, #0c1a2e);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-filter-input {
+      flex: 1;
+      min-width: 220px;
+      background: rgba(4, 9, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .admin-filter-select {
+      background: rgba(4, 9, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .event-thumb {
+      width: 56px;
+      height: 42px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
 </head>
 <body class="admin-body">
 
@@ -22,44 +62,75 @@
       <a href="platoons.html" class="admin-nav-item">🎖️ Platoons &amp; Batches</a>
       <a href="news.html" class="admin-nav-item">📰 News Management</a>
       <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
-      <a href="events.html" class="admin-nav-item active">📅 Events &amp; Camps</a>
+      <a href="events.html" class="admin-nav-item active">📅 Dynamic Event Builder</a>
       <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
       <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
       <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
       <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
     </nav>
     <div class="admin-sidebar__footer">
-      <a href="../index.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Site ↗</a>
+      <a href="../events.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Events ↗</a>
     </div>
   </aside>
 
   <div class="admin-main">
     <header class="admin-topbar">
-      <div class="admin-topbar__title">Events &amp; Regimental Camps</div>
+      <div class="admin-topbar__title">Dynamic Event Builder &amp; Publications</div>
       <div class="admin-topbar__actions">
-        <button type="button" class="btn-admin btn-admin-gold" onclick="AdminApp.openModal('eventModal')">➕ Schedule Event</button>
+        <button type="button" class="btn-admin btn-admin-gold" id="openTemplateModalBtn">
+          ➕ Create New Event
+        </button>
       </div>
     </header>
 
     <main class="admin-content">
+      <!-- Search, Filter & Controls (FR-20) -->
+      <div class="admin-filter-bar">
+        <input type="text" id="eventSearchInput" class="admin-filter-input" placeholder="🔍 Search events by title, description, or author...">
+        <select id="eventStatusFilter" class="admin-filter-select">
+          <option value="">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="unpublished">Unpublished</option>
+        </select>
+        <select id="eventCategoryFilter" class="admin-filter-select">
+          <option value="">All Categories</option>
+          <option value="Camp">Camp</option>
+          <option value="Ceremony">Ceremony</option>
+          <option value="Training">Training</option>
+          <option value="Drill">Drill</option>
+          <option value="Social">Social</option>
+        </select>
+        <button type="button" id="resetFiltersBtn" class="btn-admin" style="font-size: 0.85rem; padding: 0.5rem 0.8rem;">
+          Reset
+        </button>
+      </div>
+
+      <!-- Events List Panel (FR-02) -->
       <div class="admin-panel">
-        <div class="admin-panel__header">
-          <h3 class="admin-panel__title">Scheduled &amp; Past Events</h3>
+        <div class="admin-panel__header" style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="admin-panel__title">Managed Publications &amp; Multi-Page Events</h3>
+          <span id="eventsCountLabel" style="font-size: 0.85rem; color: #94a3b8;">Loading...</span>
         </div>
 
         <table class="admin-table">
           <thead>
             <tr>
+              <th style="width: 70px;">Cover</th>
               <th>Event Title</th>
-              <th>Date Range</th>
-              <th>Venue</th>
+              <th>Category</th>
+              <th>Pages</th>
               <th>Status</th>
-              <th>Actions</th>
+              <th>Date / Venue</th>
+              <th>Last Updated</th>
+              <th style="text-align: right;">Actions</th>
             </tr>
           </thead>
           <tbody id="eventsTableBody">
             <tr>
-              <td colspan="5" style="text-align: center; color: #64748b;">Loading scheduled events...</td>
+              <td colspan="8" style="text-align: center; color: #64748b; padding: 2rem;">
+                ⏳ Loading events from persistent storage...
+              </td>
             </tr>
           </tbody>
         </table>
@@ -67,45 +138,327 @@
     </main>
   </div>
 
-  <div id="eventModal" class="admin-modal">
-    <div class="admin-modal-card">
-      <div class="admin-modal-header">
-        <h4 style="margin: 0;">Schedule New Event</h4>
-        <button type="button" onclick="AdminApp.closeModal('eventModal')" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">✕</button>
+  <!-- Create Event & Choose Starter Template Modal (FR-05) -->
+  <div id="templateSelectModal" class="builder-modal-backdrop">
+    <div class="builder-modal-window" style="max-width: 800px;">
+      <div class="builder-modal-header">
+        <h4 style="margin: 0; color: #ffffff;">Create New Event — Select Starter Template</h4>
+        <button type="button" id="closeTemplateModalBtn" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">✕</button>
       </div>
-      <div class="admin-modal-body">
-        <form id="eventCreateForm">
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Event Title *</label>
-            <input type="text" id="eventTitleInput" class="form-control" placeholder="e.g. Winter Field Training" required>
+      <div class="builder-modal-body">
+        <form id="createEventQuickForm">
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+              Event Title (Bengali or English) *
+            </label>
+            <input type="text" id="newEventTitleInput" class="builder-input" placeholder="e.g. ব্যাটালিয়ন ক্যাম্প – ২০২৫ অথবা Victory Day Guard of Honour" required>
           </div>
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Venue *</label>
-            <input type="text" id="eventVenueInput" class="form-control" placeholder="e.g. Central Field, NSTU" required>
-          </div>
-          <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+
+          <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
             <div style="flex: 1;">
-              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Starts At *</label>
-              <input type="date" id="eventStartDateInput" class="form-control" required>
+              <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+                Category *
+              </label>
+              <select id="newEventCategoryInput" class="builder-select">
+                <option value="Camp">Camp (ক্যাম্প)</option>
+                <option value="Ceremony">Ceremony (আনুষ্ঠানিকতা)</option>
+                <option value="Training">Training (প্রশিক্ষণ)</option>
+                <option value="Drill">Drill (প্যারেড ও ড্রিল)</option>
+                <option value="Social">Social / Volunteer (সমাজসেবা)</option>
+              </select>
             </div>
             <div style="flex: 1;">
-              <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Ends At</label>
-              <input type="date" id="eventEndDateInput" class="form-control">
+              <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+                Event Date or Range
+              </label>
+              <input type="text" id="newEventDateInput" class="builder-input" placeholder="e.g. ১০ – ১৬ জানুয়ারি ২০২৫">
             </div>
           </div>
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Description</label>
-            <textarea id="eventDescInput" class="form-control" placeholder="Event details and briefing..."></textarea>
+
+          <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.75rem;">
+            Choose Starting Layout Template:
+          </label>
+          <div class="templates-grid" id="templatesGridContainer">
+            <!-- Populated via API -->
           </div>
-          <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-            <button type="button" class="btn-admin" onclick="AdminApp.closeModal('eventModal')">Cancel</button>
-            <button type="submit" class="btn-admin btn-admin-gold">Confirm Schedule</button>
-          </div>
+
+          <input type="hidden" id="selectedTemplateKey" value="camp_diary">
         </form>
+      </div>
+      <div class="builder-modal-footer">
+        <button type="button" class="btn-admin" id="cancelTemplateBtn">Cancel</button>
+        <button type="button" class="btn-admin btn-admin-gold" id="confirmCreateEventBtn">
+          🚀 Launch Visual Builder →
+        </button>
       </div>
     </div>
   </div>
 
   <script src="../assets/js/admin.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      let allEvents = [];
+      let templates = [];
+
+      function getToken() {
+        return localStorage.getItem('nstu_bncc_token') || '';
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Check auth
+      if (!getToken()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      async function fetchTemplates() {
+        try {
+          const res = await fetch('/api/v1/admin/events/templates', {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+          });
+          const json = await res.json();
+          if (res.ok && json.success && Array.isArray(json.data)) {
+            templates = json.data;
+            renderTemplatesModal(templates);
+          }
+        } catch (e) {}
+      }
+
+      function renderTemplatesModal(list) {
+        const container = document.getElementById('templatesGridContainer');
+        const selectedKey = document.getElementById('selectedTemplateKey').value;
+
+        container.innerHTML = list.map(t => `
+          <div class="template-card-choice ${t.key === selectedKey ? 'is-selected' : ''}" data-key="${t.key}">
+            <div class="template-badge">${escapeHtml(t.badge)}</div>
+            <div class="template-title">${escapeHtml(t.name)}</div>
+            <div class="template-desc">${escapeHtml(t.description)}</div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.template-card-choice').forEach(card => {
+          card.addEventListener('click', () => {
+            container.querySelectorAll('.template-card-choice').forEach(c => c.classList.remove('is-selected'));
+            card.classList.add('is-selected');
+            document.getElementById('selectedTemplateKey').value = card.dataset.key;
+          });
+        });
+      }
+
+      async function loadEvents() {
+        const tbody = document.getElementById('eventsTableBody');
+        const countLabel = document.getElementById('eventsCountLabel');
+        const search = document.getElementById('eventSearchInput').value.trim();
+        const status = document.getElementById('eventStatusFilter').value;
+        const category = document.getElementById('eventCategoryFilter').value;
+
+        const params = new URLSearchParams();
+        if (search) params.append('search', search);
+        if (status) params.append('status', status);
+        if (category) params.append('category', category);
+
+        try {
+          const res = await fetch(`/api/v1/admin/events?${params.toString()}`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+          });
+          const json = await res.json();
+
+          if (res.ok && json.success && Array.isArray(json.data)) {
+            allEvents = json.data;
+            countLabel.textContent = `Showing ${allEvents.length} events`;
+
+            if (allEvents.length === 0) {
+              tbody.innerHTML = `
+                <tr>
+                  <td colspan="8" style="text-align: center; color: #64748b; padding: 3rem;">
+                    No events match your criteria. Click <strong>"➕ Create New Event"</strong> to start.
+                  </td>
+                </tr>
+              `;
+              return;
+            }
+
+            tbody.innerHTML = allEvents.map(item => {
+              const cover = item.cover_image_url || '../assets/media/nstu-bncc-hero-poster.webp';
+              const statusClass = item.status === 'published' ? 'is-published' : (item.status === 'draft' ? 'is-draft' : 'is-unpublished');
+              const statusText = item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Draft';
+              const updatedStr = item.updated_at ? new Date(item.updated_at).toLocaleDateString() : 'N/A';
+              const dateVenue = `${item.event_date || 'Date N/A'}<br><small style="color: #94a3b8;">${escapeHtml(item.venue || 'NSTU')}</small>`;
+
+              return `
+                <tr>
+                  <td>
+                    <img src="../${escapeHtml(cover)}" alt="" class="event-thumb" onerror="this.src='../assets/media/nstu-bncc-hero-poster.webp'">
+                  </td>
+                  <td>
+                    <strong style="color: #ffffff; font-size: 0.95rem;">${escapeHtml(item.title)}</strong>
+                    <div style="font-size: 0.78rem; color: #94a3b8;">Slug: <code>${escapeHtml(item.slug)}</code></div>
+                  </td>
+                  <td>
+                    <span class="badge" style="background: rgba(255,255,255,0.08); padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+                      ${escapeHtml(item.category || 'Camp')}
+                    </span>
+                  </td>
+                  <td>
+                    <span style="font-weight: 700; color: #facc15;">📖 ${item.page_count || 1}</span>
+                  </td>
+                  <td>
+                    <span class="builder-status-pill ${statusClass}">${statusText}</span>
+                  </td>
+                  <td>${dateVenue}</td>
+                  <td><small style="color: #94a3b8;">${updatedStr}</small></td>
+                  <td style="text-align: right; white-space: nowrap;">
+                    <a href="event-builder.html?id=${item.id}" class="btn-admin btn-admin-gold" style="padding: 0.25rem 0.55rem; font-size: 0.78rem; text-decoration: none;">
+                      ✏️ Edit Layout
+                    </a>
+                    <a href="../event-detail.html?slug=${encodeURIComponent(item.slug)}" target="_blank" class="btn-admin" style="padding: 0.25rem 0.55rem; font-size: 0.78rem; text-decoration: none;">
+                      👁️ Preview
+                    </a>
+                    <button type="button" class="btn-admin" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;" onclick="togglePublish(${item.id}, '${item.status === 'published' ? 'unpublished' : 'published'}')">
+                      ${item.status === 'published' ? 'Unpublish' : 'Publish'}
+                    </button>
+                    <a href="../event-print.html?slug=${encodeURIComponent(item.slug)}" target="_blank" class="btn-admin" style="padding: 0.25rem 0.55rem; font-size: 0.78rem; text-decoration: none;">
+                      📄 PDF
+                    </a>
+                    <button type="button" class="btn-admin btn-admin-danger" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;" onclick="deleteEventArticle(${item.id}, '${escapeHtml(item.title)}')">
+                      🗑️
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        } catch (err) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" style="text-align: center; color: #dc2626; padding: 2rem;">
+                Failed to load events from backend.
+              </td>
+            </tr>
+          `;
+        }
+      }
+
+      window.togglePublish = async function(id, newStatus) {
+        try {
+          const res = await fetch(`/api/v1/admin/events/${id}/publish`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${getToken()}`
+            },
+            body: JSON.stringify({ status: newStatus })
+          });
+          const json = await res.json();
+          if (res.ok && json.success) {
+            loadEvents();
+          } else {
+            alert(json.error?.message || 'Failed to update publish status.');
+          }
+        } catch (e) {
+          alert('Network connection error.');
+        }
+      };
+
+      window.deleteEventArticle = async function(id, title) {
+        if (!confirm(`Are you sure you want to permanently delete event "${title}"?\nThis action cannot be undone.`)) {
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/v1/admin/events/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+          });
+          const json = await res.json();
+          if (res.ok && json.success) {
+            loadEvents();
+          } else {
+            alert(json.error?.message || 'Failed to delete event.');
+          }
+        } catch (e) {
+          alert('Network error.');
+        }
+      };
+
+      // Modal management
+      const modal = document.getElementById('templateSelectModal');
+      document.getElementById('openTemplateModalBtn').addEventListener('click', () => {
+        modal.classList.add('is-open');
+        document.getElementById('newEventTitleInput').focus();
+      });
+
+      const closeModal = () => modal.classList.remove('is-open');
+      document.getElementById('closeTemplateModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelTemplateBtn').addEventListener('click', closeModal);
+
+      // Confirm Create
+      document.getElementById('confirmCreateEventBtn').addEventListener('click', async () => {
+        const title = document.getElementById('newEventTitleInput').value.trim();
+        const category = document.getElementById('newEventCategoryInput').value;
+        const event_date = document.getElementById('newEventDateInput').value.trim();
+        const template_key = document.getElementById('selectedTemplateKey').value;
+
+        if (!title) {
+          alert('Please enter an event title.');
+          document.getElementById('newEventTitleInput').focus();
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/v1/admin/events', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${getToken()}`
+            },
+            body: JSON.stringify({
+              title,
+              category,
+              event_date,
+              template_key,
+              status: 'draft'
+            })
+          });
+
+          const json = await res.json();
+          if (res.ok && json.success && json.data) {
+            closeModal();
+            window.location.href = `event-builder.html?id=${json.data.id}`;
+          } else {
+            alert(json.error?.message || 'Failed to create event.');
+          }
+        } catch (e) {
+          alert('Network connection error.');
+        }
+      });
+
+      // Filter events
+      document.getElementById('eventSearchInput').addEventListener('input', loadEvents);
+      document.getElementById('eventStatusFilter').addEventListener('change', loadEvents);
+      document.getElementById('eventCategoryFilter').addEventListener('change', loadEvents);
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        document.getElementById('eventSearchInput').value = '';
+        document.getElementById('eventStatusFilter').value = '';
+        document.getElementById('eventCategoryFilter').value = '';
+        loadEvents();
+      });
+
+      // Initialize
+      fetchTemplates();
+      loadEvents();
+    })();
+  </script>
 </body>
 </html>

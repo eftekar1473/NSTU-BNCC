@@ -1,0 +1,585 @@
+/* ==========================================================================
+   NSTU BNCC — Admin Visual Multi-Page Event Builder Stylesheet
+   Supports Drag-and-Drop blocks, multi-page tabs, in-place editing, and live preview
+   ========================================================================== */
+
+:root {
+  --builder-bg: #07101e;
+  --builder-surface: #0c1a2e;
+  --builder-surface-light: #112440;
+  --builder-gold: #d4af37;
+  --builder-gold-bright: #facc15;
+  --builder-border: rgba(255, 255, 255, 0.1);
+  --builder-text: #f1f5f9;
+  --builder-text-muted: #94a3b8;
+}
+
+body.builder-body {
+  background: var(--builder-bg);
+  color: var(--builder-text);
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Builder Topbar */
+.builder-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 16, 30, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--builder-border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.builder-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.builder-back-link {
+  color: var(--builder-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.builder-back-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.builder-title-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.builder-status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.builder-status-pill.is-published {
+  background: rgba(21, 128, 61, 0.25);
+  color: #4ade80;
+  border: 1px solid #16a34a;
+}
+
+.builder-status-pill.is-draft {
+  background: rgba(202, 138, 4, 0.25);
+  color: #fde047;
+  border: 1px solid #ca8a04;
+}
+
+.builder-status-pill.is-unpublished {
+  background: rgba(100, 116, 139, 0.25);
+  color: #cbd5e1;
+  border: 1px solid #64748b;
+}
+
+.builder-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Tab Navigation (Metadata vs Layout Editor) */
+.builder-mode-tabs {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--builder-border);
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.builder-mode-tab {
+  padding: 0.85rem 0.5rem;
+  color: var(--builder-text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.builder-mode-tab:hover {
+  color: #ffffff;
+}
+
+.builder-mode-tab.is-active {
+  color: var(--builder-gold-bright);
+  border-bottom-color: var(--builder-gold);
+}
+
+/* Builder Main Workspace */
+.builder-workspace {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Event Metadata Panel */
+.builder-metadata-panel {
+  background: var(--builder-surface);
+  border: 1px solid var(--builder-border);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.builder-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.builder-form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--builder-text);
+}
+
+.builder-form-group .form-help {
+  font-size: 0.8rem;
+  color: var(--builder-text-muted);
+  margin-top: 0.35rem;
+}
+
+.builder-input,
+.builder-textarea,
+.builder-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(4, 9, 19, 0.6);
+  border: 1px solid var(--builder-border);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.builder-input:focus,
+.builder-textarea:focus,
+.builder-select:focus {
+  outline: none;
+  border-color: var(--builder-gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.builder-cover-preview-box {
+  border: 2px dashed var(--builder-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(4, 9, 19, 0.4);
+  margin-top: 0.5rem;
+  position: relative;
+}
+
+.builder-cover-preview-box img {
+  max-height: 220px;
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto 1rem auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Page Manager Tabs Toolbar */
+.builder-page-manager {
+  background: var(--builder-surface);
+  border: 1px solid var(--builder-border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.builder-page-tabs-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.builder-page-tab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--builder-border);
+  border-radius: 6px;
+  color: var(--builder-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.builder-page-tab-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--builder-gold);
+}
+
+.builder-page-tab-item.is-active {
+  background: var(--builder-gold);
+  color: #040913;
+  border-color: var(--builder-gold-bright);
+}
+
+.builder-page-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Page Canvas (The active page being edited) */
+.builder-canvas-container {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.builder-canvas-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 10px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  position: relative;
+  min-height: 500px;
+}
+
+.builder-canvas-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.builder-blocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 200px;
+}
+
+/* Draggable Block Card */
+.builder-block-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 1.25rem;
+  position: relative;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.builder-block-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.builder-block-card.is-active {
+  border-color: var(--builder-gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+}
+
+.builder-block-card.is-dragging {
+  opacity: 0.4;
+  border: 2px dashed #d4af37;
+}
+
+.builder-block-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.builder-block-drag-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.builder-block-drag-handle {
+  cursor: grab;
+  user-select: none;
+  font-size: 1.1rem;
+  color: #94a3b8;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.builder-block-drag-handle:active {
+  cursor: grabbing;
+}
+
+.builder-block-card-tools {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.btn-block-tool {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s ease;
+}
+
+.btn-block-tool:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-block-tool.btn-delete:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* Block Inputs inside Canvas */
+.builder-canvas-sheet input,
+.builder-canvas-sheet textarea,
+.builder-canvas-sheet select {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+.builder-block-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  margin-bottom: 0.5rem;
+}
+
+.builder-block-input:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.builder-block-textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  min-height: 90px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.builder-block-textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+/* Add Block Floating Palette */
+.builder-add-blocks-bar {
+  margin-top: 2rem;
+  background: var(--builder-surface);
+  border: 1px dashed var(--builder-gold);
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.builder-add-blocks-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--builder-gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.builder-add-blocks-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-add-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--builder-border);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-add-block:hover {
+  background: var(--builder-gold);
+  color: #040913;
+  border-color: var(--builder-gold-bright);
+}
+
+/* Modal Dialogs (Preview, Templates, Settings) */
+.builder-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 9, 19, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.builder-modal-backdrop.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.builder-modal-window {
+  background: var(--builder-surface);
+  border: 1px solid var(--builder-border);
+  border-radius: 12px;
+  max-width: 950px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.builder-modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--builder-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.builder-modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.builder-modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--builder-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Starter Templates Grid Modal */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.template-card-choice {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid var(--builder-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.template-card-choice:hover {
+  border-color: var(--builder-gold);
+  background: rgba(212, 175, 55, 0.08);
+  transform: translateY(-3px);
+}
+
+.template-card-choice.is-selected {
+  border-color: var(--builder-gold-bright);
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.template-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--builder-gold-bright);
+  margin-bottom: 0.5rem;
+}
+
+.template-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+}
+
+.template-desc {
+  font-size: 0.85rem;
+  color: var(--builder-text-muted);
+  line-height: 1.5;
+}
