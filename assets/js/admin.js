@@ -18,18 +18,36 @@ const AdminApp = (function () {
     return true;
   }
 
+  function getApiBase() {
+    if (typeof window === 'undefined') return '';
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return '';
+    }
+    return 'https://nstu-bncc-backend.onrender.com';
+  }
+
   // Handle Login
   async function handleLogin(email, password, statusEl) {
-    if (statusEl) statusEl.innerHTML = '<div style="color: #64748b;">Authenticating regimental credentials...</div>';
+    if (statusEl) statusEl.innerHTML = '<div style="color: #cbd5e1; font-size: 0.88rem;">Connecting to regimental server (server may take a few moments if waking up)...</div>';
 
     try {
-      const response = await fetch('/api/v1/auth/login', {
+      const url = `${getApiBase()}/api/v1/auth/login`;
+      const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      let data = null;
+      if (contentType.includes('application/json')) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        throw new Error('Backend server is waking up or temporarily unavailable. Please wait 10 seconds and try again.');
+      }
+
       if (response.ok && data.success) {
         localStorage.setItem('nstu_bncc_token', data.data.token);
         localStorage.setItem('nstu_bncc_user', JSON.stringify(data.data.user));
@@ -96,7 +114,7 @@ const AdminApp = (function () {
     const tbody = document.getElementById('newsTableBody');
     if (!tbody) return;
     try {
-      const res = await fetch('/api/v1/news');
+      const res = await fetch(`${getApiBase()}/api/v1/news`);
       const data = await res.json();
       if (res.ok && data.success && Array.isArray(data.data)) {
         if (data.data.length === 0) {
@@ -133,7 +151,7 @@ const AdminApp = (function () {
     }
 
     try {
-      const res = await fetch('/api/v1/admin/news', {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/news`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -158,7 +176,7 @@ const AdminApp = (function () {
   async function deleteNews(id) {
     if (!confirm('Are you sure you want to delete this article?')) return;
     try {
-      const res = await fetch(`/api/v1/admin/news/${id}`, {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/news/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${getToken()}`
@@ -180,7 +198,7 @@ const AdminApp = (function () {
     const tbody = document.getElementById('noticesTableBody');
     if (!tbody) return;
     try {
-      const res = await fetch('/api/v1/notices');
+      const res = await fetch(`${getApiBase()}/api/v1/notices`);
       const data = await res.json();
       if (res.ok && data.success && Array.isArray(data.data)) {
         if (data.data.length === 0) {
@@ -216,7 +234,7 @@ const AdminApp = (function () {
     }
 
     try {
-      const res = await fetch('/api/v1/admin/notices', {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/notices`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -241,7 +259,7 @@ const AdminApp = (function () {
   async function deleteNotice(id) {
     if (!confirm('Are you sure you want to delete this circular?')) return;
     try {
-      const res = await fetch(`/api/v1/admin/notices/${id}`, {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/notices/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${getToken()}`
@@ -263,7 +281,7 @@ const AdminApp = (function () {
     const tbody = document.getElementById('eventsTableBody');
     if (!tbody) return;
     try {
-      const res = await fetch('/api/v1/events');
+      const res = await fetch(`${getApiBase()}/api/v1/events`);
       const data = await res.json();
       if (res.ok && data.success && Array.isArray(data.data)) {
         if (data.data.length === 0) {
@@ -301,7 +319,7 @@ const AdminApp = (function () {
     }
 
     try {
-      const res = await fetch('/api/v1/admin/events', {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/events`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -326,7 +344,7 @@ const AdminApp = (function () {
   async function deleteEvent(id) {
     if (!confirm('Are you sure you want to cancel this event?')) return;
     try {
-      const res = await fetch(`/api/v1/admin/events/${id}`, {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/events/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${getToken()}`
@@ -344,6 +362,7 @@ const AdminApp = (function () {
   }
 
   return {
+    getApiBase,
     checkAuth,
     handleLogin,
     logout,

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" fill="#041208">
+  <!-- Ground slope -->
+  <path d="M0,350 L800,350 L800,280 Q650,260 520,290 T260,280 Q100,290 0,320 Z" opacity="0.8"/>
+  <path d="M0,350 L800,350 L800,310 Q600,290 400,320 L0,340 Z" opacity="0.95"/>
+
+  <!-- Soldier 1 (Leading Commander with flag/antenna) -->
+  <g transform="translate(680, 140) scale(0.75)">
+    <!-- Flagpole and flag -->
+    <line x1="12" y1="-50" x2="12" y2="200" stroke="#041208" stroke-width="4"/>
+    <path d="M14,-50 C35,-35 45,-60 70,-45 C50,-25 40,-35 14,-20 Z" fill="#041208"/>
+    <!-- Head with Helmet -->
+    <ellipse cx="25" cy="15" rx="14" ry="12"/>
+    <path d="M8,18 Q25,8 42,18 Z"/>
+    <!-- Body & Gear -->
+    <path d="M12,28 L38,28 L42,90 L8,90 Z"/>
+    <path d="M6,35 L-2,75 L8,80 L16,42 Z"/> <!-- Left Arm -->
+    <path d="M38,35 L48,70 L40,75 L32,45 Z"/> <!-- Right Arm -->
+    <!-- Backpack -->
+    <rect x="-4" y="32" width="16" height="38" rx="4"/>
+    <!-- Legs in March -->
+    <path d="M10,90 L5,160 L-5,162 L-2,100 Z"/>
+    <path d="M26,90 L38,155 L48,153 L32,95 Z"/>
+    <!-- Boots -->
+    <polygon points="-7,160 5,160 8,172 -10,172"/>
+    <polygon points="36,153 50,153 52,165 34,165"/>
+  </g>
+
+  <!-- Soldier 2 (Rifleman Advancing) -->
+  <g transform="translate(560, 155) scale(0.72)">
+    <!-- Helmet -->
+    <ellipse cx="25" cy="15" rx="14" ry="12"/>
+    <path d="M8,18 Q25,8 42,18 Z"/>
+    <!-- Body -->
+    <path d="M12,28 L38,28 L42,90 L8,90 Z"/>
+    <!-- Backpack -->
+    <rect x="-4" y="30" width="15" height="40" rx="3"/>
+    <!-- Rifle slung / carried -->
+    <rect x="5" y="-10" width="5" height="85" transform="rotate(25 15 30)"/>
+    <!-- Legs -->
+    <path d="M12,90 L2,155 L12,155 L20,95 Z"/>
+    <path d="M26,90 L40,150 L30,150 L20,95 Z"/>
+    <!-- Boots -->
+    <polygon points="0,155 14,155 16,166 -2,166"/>
+    <polygon points="28,150 42,150 44,161 26,161"/>
+  </g>
+
+  <!-- Soldier 3 (Mid-Column Patrol) -->
+  <g transform="translate(450, 168) scale(0.68)">
+    <ellipse cx="25" cy="15" rx="14" ry="12"/>
+    <path d="M8,18 Q25,8 42,18 Z"/>
+    <path d="M12,28 L38,28 L40,90 L10,90 Z"/>
+    <rect x="-3" y="32" width="14" height="36" rx="3"/>
+    <rect x="18" y="-15" width="4" height="80" transform="rotate(18 20 25)"/>
+    <path d="M12,90 L6,150 L16,150 L22,95 Z"/>
+    <path d="M26,90 L36,145 L28,145 L20,95 Z"/>
+    <polygon points="4,150 18,150 20,160 2,160"/>
+    <polygon points="26,145 38,145 40,155 24,155"/>
+  </g>
+
+  <!-- Soldier 4 (Tactical Scout) -->
+  <g transform="translate(360, 180) scale(0.64)">
+    <ellipse cx="25" cy="15" rx="14" ry="12"/>
+    <path d="M8,18 Q25,8 42,18 Z"/>
+    <path d="M12,28 L38,28 L40,90 L10,90 Z"/>
+    <rect x="-3" y="32" width="14" height="36" rx="3"/>
+    <rect x="30" y="-5" width="4" height="75" transform="rotate(30 30 30)"/>
+    <path d="M12,90 L8,148 L18,148 L22,95 Z"/>
+    <path d="M26,90 L34,142 L26,142 L20,95 Z"/>
+    <polygon points="6,148 20,148 22,158 4,158"/>
+    <polygon points="24,142 36,142 38,152 22,152"/>
+  </g>
+
+  <!-- Soldier 5 (Distant Column) -->
+  <g transform="translate(280, 192) scale(0.58)">
+    <ellipse cx="25" cy="15" rx="14" ry="12"/>
+    <path d="M8,18 Q25,8 42,18 Z"/>
+    <path d="M12,28 L38,28 L40,90 L10,90 Z"/>
+    <path d="M12,90 L8,144 L18,144 L22,95 Z"/>
+    <path d="M26,90 L32,138 L24,138 L20,95 Z"/>
+  </g>
+
+  <!-- Distant soldiers silhouette group -->
+  <g transform="translate(140, 205) scale(0.5)" opacity="0.7">
+    <ellipse cx="25" cy="15" rx="14" ry="12"/><path d="M12,28 L38,28 L40,90 L10,90 Z"/>
+    <path d="M12,90 L8,144 L18,144 Z"/><path d="M26,90 L32,138 L24,138 Z"/>
+    <ellipse cx="75" cy="18" rx="14" ry="12"/><path d="M62,31 L88,31 L90,90 L60,90 Z"/>
+    <path d="M62,90 L58,144 L68,144 Z"/><path d="M76,90 L82,138 L74,138 Z"/>
+  </g>
+</svg>

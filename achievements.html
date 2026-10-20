@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NSTU BNCC Achievements - Honors, battalion parade awards, firing marksman recognitions, and cadet distinctions.">
-  <title>Achievements — NSTU BNCC</title>
+  <meta name="description" content="NSTU BNCC Achievements - Official Honors, Military Coins, Camp Victories, Sports Distinctions, and Cadet Recognitions.">
+  <title>Achievements &amp; Honors — NSTU BNCC</title>
   <link rel="icon" type="image/png" href="assets/icons/bncc.png">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/achievements.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -21,7 +22,7 @@
         </div>
       </a>
 
-      <!-- Compact, Clean Navigation -->
+      <!-- Navigation -->
       <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -58,73 +59,110 @@
   </header>
 
   <main id="main-content">
-    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+    <!-- Hero Showcase Section -->
+    <section class="achieve-hero">
       <div class="container">
-        <span class="section-pretitle" style="color: var(--gold-400);">Honors &amp; Recognitions</span>
-        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Cadet Achievements</h1>
-        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Celebrating regimental distinctions, sports accolades, and competition victories earned by NSTU cadets.</p>
+        <div class="achieve-hero__badge">
+          <span>🎖️</span> Regimental Distinctions
+        </div>
+        <h1 class="achieve-hero__title">
+          Cadet <span>Achievements</span>
+        </h1>
+        <p class="achieve-hero__subtitle">
+          Documenting our victories, military coins, sports triumphs, and distinguished honors earned by NSTU BNCC Cadets across national and regimental camps.
+        </p>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Search, Filters & Controls Section -->
+    <section class="achieve-controls-section">
       <div class="container">
-        <div class="grid grid-3">
-          <!-- Achievement 1 -->
-          <article class="card" style="border-top: 4px solid var(--gold-500);">
-            <div class="card__body">
-              <span class="card__badge" style="position: static; margin-bottom: 0.75rem; align-self: flex-start;">Drill &amp; March-Past</span>
-              <h3 class="card__title">Best March-Past Trophy — Mainamati Battalion</h3>
-              <p class="card__excerpt">
-                NSTU BNCC Combined Drill Contingent secured 1st position in the Inter-Platoon March-Past Competition held at the Central Training Camp.
-              </p>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-                <strong>Recipient:</strong> NSTU Combined Contingent
-              </div>
-              <div style="font-size: 0.8rem; color: var(--gold-600); font-weight: 700;">
-                Verified Ref: HQ-CAMP-2025/DEC
-              </div>
+        <div class="achieve-filter-panel">
+          <div class="achieve-filter-row">
+            <!-- Search by text -->
+            <div class="achieve-search-box">
+              <span class="achieve-search-icon">🔍</span>
+              <input 
+                type="text" 
+                id="achieveSearchInput" 
+                class="achieve-search-input" 
+                placeholder="Search by award name, cadet name, camp, or keyword..."
+                aria-label="Search achievements"
+              >
             </div>
-          </article>
 
-          <!-- Achievement 2 -->
-          <article class="card" style="border-top: 4px solid var(--gold-500);">
-            <div class="card__body">
-              <span class="card__badge" style="position: static; margin-bottom: 0.75rem; align-self: flex-start;">Marksmanship</span>
-              <h3 class="card__title">Marksman Commendation Award</h3>
-              <p class="card__excerpt">
-                Cadets achieved outstanding precision grouping during the annual range firing evaluation, earning official marksman qualification badges.
-              </p>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-                <strong>Category:</strong> Small Arms Proficiency
-              </div>
-              <div style="font-size: 0.8rem; color: var(--gold-600); font-weight: 700;">
-                Verified Ref: ATC-FIRE-CERT/2025
-              </div>
-            </div>
-          </article>
+            <!-- Filter by Camp Name -->
+            <select id="campFilterSelect" class="achieve-select" aria-label="Filter by Camp Name">
+              <option value="">All Camps &amp; Events</option>
+            </select>
 
-          <!-- Achievement 3 -->
-          <article class="card" style="border-top: 4px solid var(--gold-500);">
-            <div class="card__body">
-              <span class="card__badge" style="position: static; margin-bottom: 0.75rem; align-self: flex-start;">Civic Service</span>
-              <h3 class="card__title">Distinguished Volunteerism Citation</h3>
-              <p class="card__excerpt">
-                Conferred by university administration and district commissioners for exemplary emergency flood relief mobilization in coastal sub-districts.
-              </p>
-              <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-                <strong>Recipient:</strong> NSTU BNCC Volunteer Corps
-              </div>
-              <div style="font-size: 0.8rem; color: var(--gold-600); font-weight: 700;">
-                Verified Ref: NSTU/RELIEF/COMM-24
-              </div>
+            <!-- Filter by Year / Date -->
+            <select id="yearFilterSelect" class="achieve-select" style="max-width: 160px;" aria-label="Filter by Year">
+              <option value="all">All Years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+
+            <!-- Exact Date Picker -->
+            <input 
+              type="date" 
+              id="exactDatePicker" 
+              class="achieve-select" 
+              style="max-width: 175px;" 
+              title="Filter by exact date"
+              aria-label="Filter by exact date"
+            >
+
+            <!-- Sort Toggle Button (Default Newest First / Decreasing order) -->
+            <button type="button" id="sortToggleBtn" class="achieve-sort-btn" title="Toggle date sort direction">
+              <span id="sortBtnText">📅 Newest First</span>
+            </button>
+          </div>
+
+          <!-- Discipline / For What They Got Award Pills -->
+          <div class="achieve-tags-row" id="categoryTagsContainer">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Results Counter & Reset Action -->
+        <div class="achieve-results-meta">
+          <div class="achieve-results-count">
+            Showing <span id="resultsCountNumber">0</span> achievement records (Recent dates on top)
+          </div>
+          <button type="button" id="resetFiltersBtn" class="achieve-reset-btn" style="display: none;">
+            ✕ Reset All Filters
+          </button>
+        </div>
+
+        <!-- Chronological Timeline Stream -->
+        <div class="achieve-timeline-container">
+          <!-- Continuous Vertical Glow Track -->
+          <div class="achieve-timeline-track" aria-hidden="true"></div>
+
+          <!-- Cards Output Container -->
+          <div id="achievementsListContainer">
+            <div style="text-align: center; padding: 3rem; color: #94a3b8;">
+              <span style="display: inline-block; animation: spin 1s linear infinite; margin-bottom: 0.5rem; font-size: 1.5rem;">⚙️</span>
+              <div>Loading honors and achievements...</div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-    <!-- Professional Institutional Footer with Developer Profile Card -->
+  <!-- High-Res Card Inspection Modal -->
+  <div id="achievementModal" class="achieve-modal" role="dialog" aria-modal="true" aria-label="Achievement Card Inspection">
+    <div class="achieve-modal__dialog">
+      <button type="button" id="achievementModalCloseBtn" class="achieve-modal__close-btn" aria-label="Close Modal">✕</button>
+      <div id="achievementModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Professional Institutional Footer with Developer Profile Card -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
@@ -193,5 +231,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/achievements.js"></script>
 </body>
 </html>

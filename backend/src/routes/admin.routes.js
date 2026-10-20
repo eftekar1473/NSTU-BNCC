@@ -9,6 +9,7 @@ const db = require('../config/db');
 const { verifyToken, requireRole } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const eventService = require('../services/event.service');
+const achievementService = require('../services/achievement.service');
 
 // Apply verifyToken to all admin routes
 router.use(verifyToken);
@@ -645,6 +646,176 @@ router.post('/media', upload.single('media_file'), (req, res) => {
       size: req.file.size,
       mimetype: req.file.mimetype,
       path: `uploads/${req.file.filename}`
+    }
+  });
+});
+
+// --- Achievements Management Endpoints ---
+
+// GET /api/v1/admin/achievements
+router.get('/achievements', (req, res) => {
+  const { search, camp, date, year, category, sort, status } = req.query;
+  const list = achievementService.getAll({
+    search,
+    camp,
+    date,
+    year,
+    category,
+    sort: sort || 'desc',
+    status: status || 'all'
+  });
+  res.json({
+    success: true,
+    count: list.length,
+    data: list,
+    meta: {
+      camps: achievementService.getCamps(),
+      categories: achievementService.getCategories()
+    }
+  });
+});
+
+// GET /api/v1/admin/achievements/:id
+router.get('/achievements/:id', (req, res) => {
+  const item = achievementService.getById(req.params.id);
+  if (!item) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Achievement record not found.' }
+    });
+  }
+  res.json({ success: true, data: item });
+});
+
+// POST /api/v1/admin/achievements
+router.post('/achievements', (req, res) => {
+  const {
+    award_name,
+    award_for,
+    recipient_name,
+    recipient_rank,
+    camp_name,
+    date,
+    category,
+    awarded_by,
+    description,
+    image_url,
+    card_image_url,
+    status
+  } = req.body;
+
+  if (!award_name || !camp_name) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Award Name and Camp Name are mandatory fields.' }
+    });
+  }
+
+  const created = achievementService.create({
+    award_name,
+    award_for,
+    recipient_name,
+    recipient_rank,
+    camp_name,
+    date,
+    category,
+    awarded_by,
+    description,
+    image_url,
+    card_image_url,
+    status
+  });
+
+  const store = db.getStore();
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user.email,
+    action: 'CREATE_ACHIEVEMENT',
+    entity_type: 'achievement',
+    entity_id: String(created.id),
+    details: `Added achievement: ${created.award_name} (${created.recipient_name})`,
+    created_at: new Date().toISOString()
+  });
+
+  res.status(201).json({
+    success: true,
+    message: 'Achievement published successfully.',
+    data: created
+  });
+});
+
+// PUT /api/v1/admin/achievements/:id
+router.put('/achievements/:id', (req, res) => {
+  const updated = achievementService.update(req.params.id, req.body);
+  if (!updated) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Achievement record not found.' }
+    });
+  }
+
+  const store = db.getStore();
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user.email,
+    action: 'UPDATE_ACHIEVEMENT',
+    entity_type: 'achievement',
+    entity_id: String(updated.id),
+    details: `Updated achievement: ${updated.award_name}`,
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    success: true,
+    message: 'Achievement updated successfully.',
+    data: updated
+  });
+});
+
+// DELETE /api/v1/admin/achievements/:id
+router.delete('/achievements/:id', (req, res) => {
+  const ok = achievementService.delete(req.params.id);
+  if (!ok) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Achievement record not found.' }
+    });
+  }
+
+  const store = db.getStore();
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user.email,
+    action: 'DELETE_ACHIEVEMENT',
+    entity_type: 'achievement',
+    entity_id: String(req.params.id),
+    details: `Deleted achievement #${req.params.id}`,
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    success: true,
+    message: 'Achievement record removed successfully.'
+  });
+});
+
+// POST /api/v1/admin/achievements/upload
+router.post('/achievements/upload', upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'FILE_MISSING', message: 'No image file provided.' }
+    });
+  }
+
+  const relativePath = `uploads/${req.file.filename}`;
+  res.status(201).json({
+    success: true,
+    message: 'Achievement image uploaded successfully.',
+    data: {
+      url: relativePath,
+      filename: req.file.filename,
+      size: req.file.size
     }
   });
 });

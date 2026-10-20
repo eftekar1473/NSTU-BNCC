@@ -1,0 +1,795 @@
+/* ==========================================================================
+   NSTU BNCC — Achievements & Honors Stylesheet
+   Regimental Military-Academic Theme
+   Inspired by: nstumechatronicsclub.web.app & Official BNCC Military Card
+   ========================================================================== */
+
+/* --- Hero Showcase --- */
+.achieve-hero {
+  position: relative;
+  padding: 3rem 0 2rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 20%, rgba(20, 83, 45, 0.35) 0%, rgba(4, 9, 19, 0.95) 75%),
+              linear-gradient(180deg, #040913 0%, #07101e 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  overflow: hidden;
+}
+
+.achieve-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.achieve-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold-400, #facc15);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.achieve-hero__title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.achieve-hero__title span {
+  color: var(--gold-400, #facc15);
+  text-shadow: 0 0 25px rgba(250, 204, 21, 0.4);
+}
+
+.achieve-hero__subtitle {
+  color: #94a3b8;
+  font-size: 1rem;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Interactive Filter & Search Controls --- */
+.achieve-controls-section {
+  padding: 2rem 0 1rem;
+}
+
+.achieve-filter-panel {
+  background: rgba(12, 26, 46, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  margin-bottom: 2rem;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.achieve-filter-row {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.achieve-search-box {
+  flex: 2;
+  min-width: 220px;
+  position: relative;
+}
+
+.achieve-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.achieve-search-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem 0.65rem 2.4rem;
+  background: rgba(4, 9, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.achieve-search-input:focus {
+  outline: none;
+  border-color: var(--gold-400, #facc15);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+  background: rgba(4, 9, 19, 0.95);
+}
+
+.achieve-select {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.65rem 0.85rem;
+  background: rgba(4, 9, 19, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.achieve-select:focus {
+  outline: none;
+  border-color: var(--gold-400, #facc15);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.3);
+}
+
+.achieve-select option {
+  background: #07101e;
+  color: #ffffff;
+}
+
+.achieve-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.1rem;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+  color: var(--gold-400, #facc15);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.achieve-sort-btn:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold-400, #facc15);
+  transform: translateY(-1px);
+}
+
+/* Category Quick Tags */
+.achieve-tags-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.achieve-tag-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-right: 0.2rem;
+}
+
+.achieve-pill-btn {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.achieve-pill-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.4);
+  color: #ffffff;
+}
+
+.achieve-pill-btn.active {
+  background: var(--gold-500, #d4af37);
+  border-color: var(--gold-400, #facc15);
+  color: #040913;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.achieve-results-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  padding: 0 0.5rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.achieve-results-count {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.achieve-results-count span {
+  color: var(--gold-400, #facc15);
+}
+
+.achieve-reset-btn {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.2s ease;
+}
+
+.achieve-reset-btn:hover {
+  color: #ef4444;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   OFFICIAL MILITARY ACHIEVEMENT CARD (Compact & Sized to Perfection)
+   ========================================================================== */
+
+.achieve-timeline-container {
+  position: relative;
+  max-width: 860px; /* Perfectly sized down */
+  margin: 0 auto;
+  padding: 0.5rem 0 3.5rem;
+}
+
+/* Vertical Timeline Track */
+.achieve-timeline-track {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: linear-gradient(180deg, 
+    rgba(212, 175, 55, 0.8) 0%, 
+    rgba(6, 182, 212, 0.6) 40%, 
+    rgba(21, 128, 61, 0.6) 80%,
+    rgba(212, 175, 55, 0.2) 100%
+  );
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+}
+
+@media (min-width: 900px) {
+  .achieve-timeline-track {
+    left: 18px;
+  }
+}
+
+.achieve-timeline-node-wrapper {
+  position: relative;
+  padding-left: 45px;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 900px) {
+  .achieve-timeline-node-wrapper {
+    padding-left: 52px;
+  }
+}
+
+/* Glowing Timeline Node */
+.achieve-timeline-node {
+  position: absolute;
+  left: 8px;
+  top: 26px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #040913;
+  border: 2.5px solid #06b6d4;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.9), inset 0 0 6px rgba(6, 182, 212, 0.5);
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 900px) {
+  .achieve-timeline-node {
+    left: 10px;
+  }
+}
+
+.achieve-timeline-node::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(6, 182, 212, 0.4);
+  animation: achievePing 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes achievePing {
+  75%, 100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* The Military Card Container */
+.bncc-card {
+  position: relative;
+  background: 
+    radial-gradient(circle at 85% 15%, rgba(20, 83, 45, 0.4) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(12, 40, 24, 0.5) 0%, transparent 50%),
+    linear-gradient(135deg, #071a10 0%, #0d281a 50%, #06150c 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(21, 128, 61, 0.2);
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  color: #ffffff;
+}
+
+.bncc-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.85);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.3);
+}
+
+/* Background Troop Silhouette Pattern */
+.bncc-card__bg-troops {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 440px;
+  max-width: 60%;
+  height: 190px;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url('../images/military-troops-silhouette.svg');
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: contain;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+
+/* Subtle Camouflage & Diagonal Line Elements */
+.bncc-card__tactical-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(255, 255, 255, 0.012) 20px,
+    rgba(255, 255, 255, 0.012) 40px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner Layout of Card */
+.bncc-card__inner {
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+@media (min-width: 820px) {
+  .bncc-card__inner {
+    grid-template-columns: 270px 1fr;
+    gap: 1.6rem;
+    align-items: start;
+    padding: 1.5rem 1.75rem;
+  }
+}
+
+/* Left Column: Photo & Cadet Identity */
+.bncc-card__left {
+  display: flex;
+  flex-direction: column;
+}
+
+.bncc-card__photo-frame {
+  position: relative;
+  border: 2.5px solid #d4af37;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  background: #020a05;
+  aspect-ratio: 4 / 4.6;
+  width: 100%;
+}
+
+.bncc-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bncc-card:hover .bncc-card__photo {
+  transform: scale(1.02);
+}
+
+/* Cadet Profile / Recipient Badge (Bottom Left) */
+.bncc-card__cadet-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.bncc-card__cadet-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1.2px solid #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #facc15;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.bncc-card__cadet-avatar svg {
+  width: 26px;
+  height: 26px;
+  fill: #facc15;
+}
+
+.bncc-card__cadet-info {
+  flex: 1;
+}
+
+.bncc-card__cadet-rank {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.bncc-card__cadet-name {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0.1rem;
+  line-height: 1.2;
+}
+
+/* Right Column: Honors Info */
+.bncc-card__right {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Top Row: Pill Badge and BNCC Crest */
+.bncc-card__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.bncc-card__pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1.2px solid #d4af37;
+  border-radius: 999px;
+  padding: 0.25rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #facc15;
+  text-transform: uppercase;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.bncc-card__crest {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* Award Title (e.g. MILITARY COIN) */
+.bncc-card__award-title {
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  font-weight: 950;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+  margin-bottom: 0.25rem;
+}
+
+/* For What They Got Award (e.g. FOR TOP QUIZ PERFORMER) */
+.bncc-card__award-for {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #facc15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+/* Gold Divider Line */
+.bncc-card__gold-divider {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.4) 70%, transparent 100%);
+  margin-bottom: 0.85rem;
+}
+
+/* Description Text */
+.bncc-card__description {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 1rem;
+}
+
+.bncc-card__description .highlight-gold {
+  color: #facc15;
+  font-weight: 700;
+}
+
+/* Date Box (Cyber-tactical cyan badge with calendar icon) */
+.bncc-card__date-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.2px solid #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+  border-radius: 7px;
+  padding: 0.35rem 0.9rem;
+  color: #22d3ee;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  width: fit-content;
+  margin-bottom: 1rem;
+}
+
+.bncc-card__date-icon {
+  font-size: 0.95rem;
+}
+
+/* Camp Badge & Category Badges */
+.bncc-card__meta-tags {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.bncc-card__meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.bncc-card__meta-badge--camp {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.3);
+  color: #fde047;
+}
+
+.bncc-card__meta-badge--category {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: #67e8f9;
+}
+
+/* Bottom Bar: Watermark & Card Actions */
+.bncc-card__bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bncc-card__watermark {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bncc-card__watermark::before {
+  content: '';
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bncc-card__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bncc-card__action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bncc-card__action-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-400, #facc15);
+  color: #ffffff;
+}
+
+/* Empty State */
+.achieve-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: rgba(12, 26, 46, 0.45);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  max-width: 580px;
+  margin: 1.5rem auto;
+}
+
+.achieve-empty-state__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.achieve-empty-state__title {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.achieve-empty-state__desc {
+  color: #94a3b8;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Modal View */
+.achieve-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  padding: 1.5rem;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.achieve-modal.is-open {
+  display: flex;
+}
+
+.achieve-modal__dialog {
+  max-width: 860px;
+  width: 100%;
+  position: relative;
+  animation: achieveModalIn 0.25s ease-out;
+}
+
+@keyframes achieveModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.achieve-modal__close-btn {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #040913;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.achieve-modal__close-btn:hover {
+  background: var(--military-red, #e11d48);
+  border-color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .bncc-card__inner {
+    padding: 1.15rem;
+  }
+  .bncc-card__award-title {
+    font-size: 1.45rem;
+  }
+  .bncc-card__award-for {
+    font-size: 0.88rem;
+  }
+  .bncc-card__crest {
+    width: 42px;
+    height: 42px;
+  }
+  .bncc-card__photo-frame {
+    aspect-ratio: 4 / 3.8;
+  }
+}

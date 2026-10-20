@@ -15,6 +15,7 @@
   <header class="builder-topbar">
     <div class="builder-topbar-left">
       <a href="events.html" class="builder-back-link">
+      <a href="achievements.html" class="admin-nav-item">🏆 Achievements</a>
         <span>←</span> <span>Exit to Events</span>
       </a>
       <div class="builder-title-badge-group">
@@ -361,6 +362,7 @@
           } else {
             alert(json.error?.message || 'Failed to load event data.');
             window.location.href = 'events.html';
+      <a href="achievements.html" class="admin-nav-item">🏆 Achievements</a>
           }
         } catch (err) {
           alert('Failed to connect to backend server.');

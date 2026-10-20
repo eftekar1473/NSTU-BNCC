@@ -3,19 +3,19 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://nstu-bncc-backend.onrender.com/api/$1"
+      "source": "/api/:match*",
+      "destination": "https://nstu-bncc-backend.onrender.com/api/:match*"
     },
     {
-      "source": "/uploads/(.*)",
-      "destination": "https://nstu-bncc-backend.onrender.com/uploads/$1"
+      "source": "/uploads/:match*",
+      "destination": "https://nstu-bncc-backend.onrender.com/uploads/:match*"
     },
     {
-      "source": "/events/(.*)/print",
+      "source": "/events/:slug/print",
       "destination": "/event-print.html"
     },
     {
-      "source": "/events/(.*)",
+      "source": "/events/:slug",
       "destination": "/event-detail.html"
     },
     {
@@ -23,12 +23,20 @@
       "destination": "/admin/event-builder.html"
     },
     {
-      "source": "/admin/events/(.*)/edit",
+      "source": "/admin/events/:id/edit",
       "destination": "/admin/event-builder.html"
     },
     {
-      "source": "/admin/events/(.*)/preview",
+      "source": "/admin/events/:id/preview",
       "destination": "/admin/event-builder.html"
+    },
+    {
+      "source": "/achievements",
+      "destination": "/achievements.html"
+    },
+    {
+      "source": "/admin/achievements",
+      "destination": "/admin/achievements.html"
     }
   ]
 }

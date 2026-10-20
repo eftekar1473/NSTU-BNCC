@@ -324,6 +324,69 @@ async function runTests() {
       headers: { Authorization: `Bearer ${token}` }
     });
     assert(checkDeletedRes.status === 404, 'Deleted event is no longer accessible via admin endpoints');
+
+    // --- Achievements API Tests ---
+    // Test 17: Public Achievements Listing & Date Ordering
+    const achieveRes = await makeRequest('/api/v1/achievements');
+    assert(achieveRes.status === 200 && achieveRes.data.success, 'GET /api/v1/achievements returns 200');
+    assert(Array.isArray(achieveRes.data.data) && achieveRes.data.data.length >= 5, 'Public achievements contains pre-seeded honors');
+    
+    // Check serial by date (descending order)
+    const list = achieveRes.data.data;
+    let isDescending = true;
+    for (let i = 0; i < list.length - 1; i++) {
+      if (new Date(list[i].date).getTime() < new Date(list[i + 1].date).getTime()) {
+        isDescending = false;
+        break;
+      }
+    }
+    assert(isDescending, 'Achievements list is ordered serially with recent dates on top (descending order)');
+
+    // Verify Sanjida Akter Military Coin card
+    const militaryCoin = list.find(a => a.award_name === 'MILITARY COIN');
+    assert(militaryCoin && militaryCoin.recipient_name === 'SANJIDA AKTER', 'Sanjida Akter Military Coin achievement is present');
+    assert(militaryCoin.camp_name.includes('Central Camping'), 'Military Coin camp name matches Central Camping (02) – 2025');
+
+    // Test 18: Filter by Camp Name & Category
+    const campFilterRes = await makeRequest('/api/v1/achievements?camp=Central');
+    assert(campFilterRes.status === 200 && campFilterRes.data.data.length >= 1, 'Filter by camp name returns matching records');
+
+    const catFilterRes = await makeRequest('/api/v1/achievements?category=Quiz');
+    assert(catFilterRes.status === 200 && catFilterRes.data.data.length >= 1, 'Filter by category (Quiz) returns matching records');
+
+    // Test 19: Admin Achievements CRUD
+    const newAchieveRes = await makeRequest('/api/v1/admin/achievements', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` }
+    }, {
+      award_name: 'TEST EXCELLENCE MEDAL',
+      award_for: 'FOR TOP TEST PERFORMER',
+      recipient_name: 'TEST CADET',
+      recipient_rank: 'Cadet Sergeant',
+      camp_name: 'Mainamati Test Camp 2026',
+      date: '2026-10-20',
+      category: 'Quiz',
+      description: 'Test description for unit testing honors system.',
+      status: 'published'
+    });
+    assert(newAchieveRes.status === 201 && newAchieveRes.data.success, 'POST /api/v1/admin/achievements creates new achievement');
+    const createdAchieveId = newAchieveRes.data.data.id;
+
+    // Update achievement
+    const updateAchieveRes = await makeRequest(`/api/v1/admin/achievements/${createdAchieveId}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` }
+    }, {
+      award_name: 'UPDATED EXCELLENCE MEDAL'
+    });
+    assert(updateAchieveRes.status === 200 && updateAchieveRes.data.data.award_name === 'UPDATED EXCELLENCE MEDAL', 'PUT /api/v1/admin/achievements/:id updates achievement');
+
+    // Delete test achievement
+    const delAchieveRes = await makeRequest(`/api/v1/admin/achievements/${createdAchieveId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    assert(delAchieveRes.status === 200 && delAchieveRes.data.success, 'DELETE /api/v1/admin/achievements/:id deletes achievement');
   } catch (err) {
     console.error('Test execution error:', err);
     failed++;

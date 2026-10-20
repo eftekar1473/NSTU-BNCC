@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements Management — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/png" href="../assets/icons/bncc.png">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <link rel="stylesheet" href="../assets/css/achievements.css">
+  <style>
+    .admin-filter-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 1.25rem;
+      background: var(--admin-surface, #0c1a2e);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-filter-input {
+      flex: 2;
+      min-width: 220px;
+      background: rgba(4, 9, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .admin-filter-select {
+      flex: 1;
+      min-width: 160px;
+      background: rgba(4, 9, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .achieve-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #020a05;
+      border: 1.5px solid #d4af37;
+      display: block;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 980px) {
+      .modal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+    .form-group .form-control {
+      width: 100%;
+      background: rgba(4, 9, 19, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+    .form-group .form-control:focus {
+      outline: none;
+      border-color: var(--admin-gold, #facc15);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .form-row > * {
+      flex: 1;
+    }
+    .upload-zone {
+      border: 2px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+      background: rgba(4, 9, 19, 0.5);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .upload-zone:hover {
+      border-color: var(--admin-gold, #facc15);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+    .preview-pane-header {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--admin-gold, #facc15);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/bncc.png" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="platoons.html" class="admin-nav-item">🎖️ Platoons &amp; Batches</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="achievements.html" class="admin-nav-item active">🏆 Achievements</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../achievements.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Honors ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Cadet &amp; Regimental Achievements</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" onclick="AdminAchievements.openCreateModal()">
+          ➕ Record New Achievement
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- Stat Cards -->
+      <div class="admin-stat-grid">
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Total Achievements</span>
+          <div class="admin-stat-value" id="adminTotalCount">0</div>
+          <span class="admin-stat-desc">Decorated honors</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Published Live</span>
+          <div class="admin-stat-value" id="adminPublishedCount">0</div>
+          <span class="admin-stat-desc">Visible on public site</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Camps Recorded</span>
+          <div class="admin-stat-value" id="adminCampsCount">0</div>
+          <span class="admin-stat-desc">Central &amp; Battalion meets</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Disciplines</span>
+          <div class="admin-stat-value" id="adminCategoriesCount">0</div>
+          <span class="admin-stat-desc">Quiz, Sports, Drill, Firing</span>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="admin-filter-bar">
+        <input 
+          type="text" 
+          id="adminSearchInput" 
+          class="admin-filter-input" 
+          placeholder="🔍 Search achievements by award, cadet, camp, or category..."
+        >
+        <select id="adminCampFilter" class="admin-filter-select">
+          <option value="">All Camps</option>
+        </select>
+        <select id="adminCategoryFilter" class="admin-filter-select">
+          <option value="">All Categories</option>
+          <option value="Quiz">Quiz</option>
+          <option value="Football">Football</option>
+          <option value="Badminton">Badminton</option>
+          <option value="Drill &amp; March-Past">Drill &amp; March-Past</option>
+          <option value="Firing / Marksmanship">Firing / Marksmanship</option>
+          <option value="Civic Service">Civic Service</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="adminStatusFilter" class="admin-filter-select" style="max-width: 140px;">
+          <option value="all">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+      </div>
+
+      <!-- Achievements Table Panel -->
+      <div class="admin-panel">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">Official Achievement Records (Sorted by Recent Date)</h3>
+          <span style="font-size: 0.85rem; color: #94a3b8;" id="adminTableMeta">Loading records...</span>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width: 70px;">Photo</th>
+              <th>Award Name &amp; Reason</th>
+              <th>Recipient &amp; Rank</th>
+              <th>Camp Name</th>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="achievementsTableBody">
+            <tr>
+              <td colspan="8" style="text-align: center; color: #64748b; padding: 2rem;">
+                Loading achievement records...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Achievement Modal (Form + Live Card Template Preview) -->
+  <div id="achievementFormModal" class="admin-modal" style="z-index: 1000;">
+    <div class="admin-modal-card" style="max-width: 1180px; width: 95%;">
+      <div class="admin-modal-header">
+        <h4 style="margin: 0; color: #ffffff;" id="modalTitle">Record New Cadet Achievement</h4>
+        <button type="button" onclick="AdminAchievements.closeModal()" style="background: none; border: none; font-size: 1.35rem; color: #94a3b8; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="admin-modal-body" style="max-height: 80vh; overflow-y: auto; padding: 1.5rem;">
+        <div class="modal-grid">
+          <!-- Left: Input Form -->
+          <form id="achievementForm" onsubmit="AdminAchievements.handleSubmit(event)">
+            <input type="hidden" id="editAchievementId" value="">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="awardNameInput">Award Name * (e.g. MILITARY COIN)</label>
+                <input type="text" id="awardNameInput" class="form-control" placeholder="e.g. MILITARY COIN" required>
+              </div>
+              <div class="form-group">
+                <label for="awardForInput">Award For / Subtitle * (e.g. FOR TOP QUIZ PERFORMER)</label>
+                <input type="text" id="awardForInput" class="form-control" placeholder="e.g. FOR TOP QUIZ PERFORMER" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="recipientNameInput">Recipient Name *</label>
+                <input type="text" id="recipientNameInput" class="form-control" placeholder="e.g. SANJIDA AKTER" required>
+              </div>
+              <div class="form-group">
+                <label for="recipientRankInput">Cadet Rank / Designation</label>
+                <input type="text" id="recipientRankInput" class="form-control" placeholder="e.g. Cadet Corporal" list="bnccRanksList">
+                <datalist id="bnccRanksList">
+                  <option value="Cadet Under Officer (CUO)"></option>
+                  <option value="Cadet Sergeant"></option>
+                  <option value="Cadet Corporal"></option>
+                  <option value="Cadet Lance Corporal"></option>
+                  <option value="Cadet"></option>
+                  <option value="Platoon Contingent"></option>
+                  <option value="Sports Squad"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="campNameInput">Camp Name *</label>
+                <input type="text" id="campNameInput" class="form-control" placeholder="e.g. Central Camping (02) – 2025" required>
+              </div>
+              <div class="form-group">
+                <label for="dateInput">Date of Achievement *</label>
+                <input type="date" id="dateInput" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="categoryInput">Category / Discipline *</label>
+                <select id="categoryInput" class="form-control" required>
+                  <option value="Quiz">Quiz</option>
+                  <option value="Football">Football</option>
+                  <option value="Badminton">Badminton</option>
+                  <option value="Drill &amp; March-Past">Drill &amp; March-Past</option>
+                  <option value="Firing / Marksmanship">Firing / Marksmanship</option>
+                  <option value="Civic Service">Civic Service</option>
+                  <option value="Athletics">Athletics</option>
+                  <option value="Leadership">Leadership</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="awardedByInput">Awarded By (Dignitary / Authority)</label>
+                <input type="text" id="awardedByInput" class="form-control" placeholder="e.g. Brigadier General Humayun Kabir, Sir">
+              </div>
+            </div>
+
+            <!-- Image Upload Zone -->
+            <div class="form-group">
+              <label>Ceremony / Award Photograph *</label>
+              <div class="upload-zone" onclick="document.getElementById('photoFileInput').click()">
+                <div style="font-size: 1.75rem; margin-bottom: 0.35rem;">📷</div>
+                <div style="font-weight: 600; color: #ffffff;" id="uploadZoneText">Click or Drag &amp; Drop ceremony photo</div>
+                <small style="color: #94a3b8;">PNG, JPG, WebP up to 25MB</small>
+                <input type="file" id="photoFileInput" accept="image/*" onchange="AdminAchievements.handleFileSelect(event)">
+              </div>
+              <input type="hidden" id="imageUrlInput" value="">
+              <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.8rem; color: #94a3b8;">Or Image URL:</span>
+                <input type="text" id="imageUrlDirect" class="form-control" style="font-size: 0.8rem; padding: 0.3rem 0.5rem;" placeholder="e.g. uploads/achievements/...jpg" oninput="AdminAchievements.handleDirectUrlInput(this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="descriptionInput">Description / Citation *</label>
+              <textarea 
+                id="descriptionInput" 
+                class="form-control" 
+                rows="4" 
+                placeholder="Received a Military Coin from Brigadier General Humayun Kabir, Sir for securing the top position in the Quiz Session..."
+                required
+              ></textarea>
+              <small style="color: #64748b; font-size: 0.75rem;">Key phrases like the award name, camp, and dignitary will be prominently highlighted automatically.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="statusInput">Publication Status</label>
+              <select id="statusInput" class="form-control">
+                <option value="published">Published (Visible on public site)</option>
+                <option value="draft">Draft (Saved internally only)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+              <button type="button" class="btn-admin" onclick="AdminAchievements.closeModal()">Cancel</button>
+              <button type="submit" class="btn-admin btn-admin-gold" id="saveAchievementBtn">Publish Achievement</button>
+            </div>
+          </form>
+
+          <!-- Right: Live Template Card Preview -->
+          <div style="display: flex; flex-direction: column;">
+            <div class="preview-pane-header">
+              <span>Live Card Template Preview</span>
+              <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 400;">Exact military card layout</span>
+            </div>
+
+            <div id="liveCardPreviewContainer" style="transform-origin: top left;">
+              <!-- Live Card Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin.js"></script>
+  <script src="../assets/js/admin-achievements.js"></script>
+</body>
+</html>

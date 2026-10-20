@@ -8,6 +8,7 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const eventService = require('../services/event.service');
+const achievementService = require('../services/achievement.service');
 const { JWT_SECRET } = require('../config/security');
 
 // GET /api/v1/health
@@ -208,16 +209,40 @@ router.get('/platoons/batches/:id', (req, res) => {
   res.json({ success: true, data: batch });
 });
 
-// GET /api/v1/achievements
+// GET /api/v1/achievements (Public honors listing, sorted desc by date, filterable)
 router.get('/achievements', (req, res) => {
+  const { search, camp, date, year, category, sort } = req.query;
+  const data = achievementService.getAll({
+    search,
+    camp,
+    date,
+    year,
+    category,
+    sort: sort || 'desc',
+    status: 'published'
+  });
+
   res.json({
     success: true,
-    data: [
-      { id: 1, title: 'Best March-Past Trophy — Mainamati Battalion', year: 2025, status: 'verified' },
-      { id: 2, title: 'Marksman Commendation Award', year: 2025, status: 'verified' },
-      { id: 3, title: 'Distinguished Volunteerism Citation', year: 2024, status: 'verified' }
-    ]
+    count: data.length,
+    data,
+    meta: {
+      camps: achievementService.getCamps(),
+      categories: achievementService.getCategories()
+    }
   });
+});
+
+// GET /api/v1/achievements/:id
+router.get('/achievements/:id', (req, res) => {
+  const item = achievementService.getById(req.params.id);
+  if (!item || item.status !== 'published') {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Achievement record not found.' }
+    });
+  }
+  res.json({ success: true, data: item });
 });
 
 // GET /api/v1/albums

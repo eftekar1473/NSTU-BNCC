@@ -43,6 +43,14 @@ app.get('/events/:slug/print', (req, res) => {
   res.sendFile(path.join(rootPath, 'event-print.html'));
 });
 
+app.get('/achievements', (req, res) => {
+  res.sendFile(path.join(rootPath, 'achievements.html'));
+});
+
+app.get('/admin/achievements', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/achievements.html'));
+});
+
 app.get('/admin/events', (req, res) => {
   res.sendFile(path.join(rootPath, 'admin/events.html'));
 });
