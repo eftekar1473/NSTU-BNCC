@@ -120,13 +120,24 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
               <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Active Video Asset Path</label>
-                <input type="text" id="settingVideoPath" class="form-control" value="assets/media/nstu-bncc-hero.mp4" readonly>
-                <div class="form-hint">Physical video asset currently in storage (848x480, 10.01 MB).</div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="text" id="settingVideoPath" class="form-control" value="assets/media/nstu-bncc-hero.mp4">
+                  <input type="file" id="settingVideoFile" accept="video/mp4,video/webm" style="display: none;">
+                  <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.6rem 0.85rem;" onclick="document.getElementById('settingVideoFile').click()">📤 Upload Video</button>
+                </div>
+                <div class="form-hint" id="videoUploadStatus">Physical video asset currently in storage (848x480, 10.01 MB).</div>
               </div>
               <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Active Poster Image Asset Path</label>
-                <input type="text" id="settingPosterPath" class="form-control" value="assets/media/nstu-bncc-hero-poster.webp" readonly>
-                <div class="form-hint">Optimized 87 KB WebP fallback frame.</div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="text" id="settingPosterPath" class="form-control" value="assets/media/nstu-bncc-hero-poster.webp">
+                  <input type="file" id="settingPosterFile" accept="image/*" style="display: none;">
+                  <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.6rem 0.85rem;" onclick="document.getElementById('settingPosterFile').click()">📤 Upload Poster</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
+                  <img id="posterPreviewThumb" src="../assets/media/nstu-bncc-hero-poster.webp" style="width: 70px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Poster Preview">
+                  <span class="form-hint" style="margin: 0;" id="posterUploadStatus">Optimized WebP fallback frame.</span>
+                </div>
               </div>
             </div>
 
@@ -165,10 +176,18 @@
 
             <!-- Center Cadets Group -->
             <h4 style="color: var(--admin-gold); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Center Cadets Group Showcase</h4>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
               <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Cadets Image Asset Path / URL</label>
-                <input type="text" id="settingCadetsImage" class="form-control" value="assets/platoons/cadets.jpeg" required>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="text" id="settingCadetsImage" class="form-control" value="assets/platoons/cadets.jpeg" required>
+                  <input type="file" id="settingCadetsFile" accept="image/*" style="display: none;">
+                  <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.6rem 0.85rem;" onclick="document.getElementById('settingCadetsFile').click()">📤 Upload Image</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
+                  <img id="cadetsPreviewThumb" src="../assets/platoons/cadets.jpeg" style="width: 70px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Cadets Preview">
+                  <span class="form-hint" style="margin: 0;" id="cadetsUploadStatus">Group photo showcase</span>
+                </div>
               </div>
               <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Cadets Group Caption</label>
@@ -191,7 +210,15 @@
                 </div>
                 <div style="margin-bottom: 1rem;">
                   <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Photo Asset Path / URL</label>
-                  <input type="text" id="settingP1Image" class="form-control" value="assets/platoons/platoon 1.png" required>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingP1Image" class="form-control" value="assets/platoons/platoon 1.png" required>
+                    <input type="file" id="settingP1File" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.6rem 0.85rem;" onclick="document.getElementById('settingP1File').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
+                    <img id="p1PreviewThumb" src="../assets/platoons/platoon 1.png" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="P1 Preview">
+                    <span class="form-hint" style="margin: 0;" id="p1UploadStatus">Platoon 1 Commander portrait</span>
+                  </div>
                 </div>
                 <div>
                   <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Platoon 1 Description</label>
@@ -212,7 +239,15 @@
                 </div>
                 <div style="margin-bottom: 1rem;">
                   <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Commander Photo Asset Path / URL</label>
-                  <input type="text" id="settingP2Image" class="form-control" value="assets/platoons/platoon 2.png" required>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingP2Image" class="form-control" value="assets/platoons/platoon 2.png" required>
+                    <input type="file" id="settingP2File" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.6rem 0.85rem;" onclick="document.getElementById('settingP2File').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem;">
+                    <img id="p2PreviewThumb" src="../assets/platoons/platoon 2.png" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="P2 Preview">
+                    <span class="form-hint" style="margin: 0;" id="p2UploadStatus">Platoon 2 Commander portrait</span>
+                  </div>
                 </div>
                 <div>
                   <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Platoon 2 Description</label>
@@ -223,6 +258,207 @@
 
             <div style="display: flex; gap: 1rem;">
               <button type="submit" class="btn-admin btn-admin-gold">💾 Save Platoon Live Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- About Page Leadership & Spirit Configuration (about.html) -->
+      <div class="admin-panel" style="margin-top: 2rem;">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">🏛️ About Page Leadership &amp; Spirit Configuration (about.html)</h3>
+          <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Manage High Command Leadership (DG, RC, RA) and Spirit of BNCC gallery photos</span>
+        </div>
+        <div style="padding: 1.5rem;">
+          <form id="aboutSettingsForm">
+            <!-- Executive High Command Leadership -->
+            <h4 style="color: var(--admin-gold); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Command &amp; Regimental Leadership (Section 1)</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+              <!-- DG -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h5 style="color: var(--admin-gold); margin-bottom: 0.75rem;">1. Director General (DG)</h5>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Full Name</label>
+                  <input type="text" id="settingDgName" class="form-control" value="Brigadier General Abu Sayed Al Masud" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Rank Title</label>
+                  <input type="text" id="settingDgRank" class="form-control" value="Director General" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Decorations &amp; HQ Info</label>
+                  <input type="text" id="settingDgDesc" class="form-control" value="BGBMS, PBGMS, ndc, psc • National HQ" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Photo Asset / URL</label>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingDgImage" class="form-control" value="assets/About/intro sect/dg.jpeg" required>
+                    <input type="file" id="settingDgFile" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingDgFile').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                    <img id="dgPreviewThumb" src="../assets/About/intro sect/dg.jpeg" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="DG Photo">
+                    <span class="form-hint" style="margin:0; font-size: 0.75rem;">Director General Portrait</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RC -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h5 style="color: var(--admin-gold); margin-bottom: 0.75rem;">2. Regiment Commander (RC)</h5>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Full Name</label>
+                  <input type="text" id="settingRcName" class="form-control" value="Lt. Col. Rasedul Hasan Prince" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Rank Title</label>
+                  <input type="text" id="settingRcRank" class="form-control" value="Regiment Commander" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Regiment Details</label>
+                  <input type="text" id="settingRcDesc" class="form-control" value="psc • Mainamati Regiment (Cumilla)" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Photo Asset / URL</label>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingRcImage" class="form-control" value="assets/About/intro sect/Regiment Commander.jpeg" required>
+                    <input type="file" id="settingRcFile" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingRcFile').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                    <img id="rcPreviewThumb" src="../assets/About/intro sect/Regiment Commander.jpeg" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="RC Photo">
+                    <span class="form-hint" style="margin:0; font-size: 0.75rem;">Regiment Commander Portrait</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RA -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h5 style="color: var(--admin-gold); margin-bottom: 0.75rem;">3. Regiment Adjutant (RA)</h5>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Full Name</label>
+                  <input type="text" id="settingRaName" class="form-control" value="Major Muntasir Arafat" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Rank Title</label>
+                  <input type="text" id="settingRaRank" class="form-control" value="Regiment Adjutant" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Role Info</label>
+                  <input type="text" id="settingRaDesc" class="form-control" value="Regiment Adjutant • Mainamati Regiment" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Photo Asset / URL</label>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingRaImage" class="form-control" value="assets/About/intro sect/Screenshot 2026-10-17 010747.png" required>
+                    <input type="file" id="settingRaFile" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingRaFile').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                    <img id="raPreviewThumb" src="../assets/About/intro sect/Screenshot 2026-10-17 010747.png" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="RA Photo">
+                    <span class="form-hint" style="margin:0; font-size: 0.75rem;">Regiment Adjutant Portrait</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spirit of BNCC Photos -->
+            <h4 style="color: var(--admin-gold); margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Spirit of BNCC Showcase Photos (Section 4)</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <!-- Photo 1: Relief -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h5 style="color: var(--admin-gold); margin-bottom: 0.75rem;">Photo 1: Civic / Humanitarian Operation</h5>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Badge Tag</label>
+                  <input type="text" id="settingReliefTag" class="form-control" value="Humanitarian Operation" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Caption Description</label>
+                  <input type="text" id="settingReliefCaption" class="form-control" value="Flood Relief &amp; Emergency Aid Deployment" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Photo Asset / URL</label>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingReliefImage" class="form-control" value="assets/About/Spirit sect/IMG_20240908_215033_009.jpg" required>
+                    <input type="file" id="settingReliefFile" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingReliefFile').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                    <img id="reliefPreviewThumb" src="../assets/About/Spirit sect/IMG_20240908_215033_009.jpg" style="width: 75px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Relief Photo">
+                    <span class="form-hint" style="margin:0; font-size: 0.75rem;">Relief Operation Photo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Photo 2: Parade -->
+              <div style="background: rgba(255,255,255,0.02); padding: 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                <h5 style="color: var(--admin-gold); margin-bottom: 0.75rem;">Photo 2: Parade &amp; Regimental Drill</h5>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Badge Tag</label>
+                  <input type="text" id="settingParadeTag" class="form-control" value="Regimental Discipline" required>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Caption Description</label>
+                  <input type="text" id="settingParadeCaption" class="form-control" value="Platoon Drill Assembly &amp; Cadet Formation" required>
+                </div>
+                <div>
+                  <label style="display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.25rem;">Photo Asset / URL</label>
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="text" id="settingParadeImage" class="form-control" value="assets/About/Spirit sect/Screenshot 2026-10-17 010845.png" required>
+                    <input type="file" id="settingParadeFile" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingParadeFile').click()">📤 Upload</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                    <img id="paradePreviewThumb" src="../assets/About/Spirit sect/Screenshot 2026-10-17 010845.png" style="width: 75px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Parade Photo">
+                    <span class="form-hint" style="margin:0; font-size: 0.75rem;">Parade Formation Photo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn-admin btn-admin-gold">💾 Save About Page Live Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Developer Profile Configuration -->
+      <div class="admin-panel" style="margin-top: 2rem;">
+        <div class="admin-panel__header">
+          <h3 class="admin-panel__title">👤 Footer Developer Profile Configuration</h3>
+          <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Manage Developer credit photo, name, and regimental rank across all pages</span>
+        </div>
+        <div style="padding: 1.5rem;">
+          <form id="developerSettingsForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Developer Name</label>
+                <input type="text" id="settingDevName" class="form-control" value="Eftekar Hossen" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Rank / Role</label>
+                <input type="text" id="settingDevRank" class="form-control" value="Cadet Sergeant" required>
+              </div>
+              <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Profile Photo Asset / URL</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="text" id="settingDevImage" class="form-control" value="assets/Developer/developer.png" required>
+                  <input type="file" id="settingDevFile" accept="image/*" style="display: none;">
+                  <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingDevFile').click()">📤 Upload</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
+                  <img id="devPreviewThumb" src="../assets/Developer/developer.png" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Developer Photo">
+                  <span class="form-hint" style="margin:0; font-size: 0.75rem;">Developer Profile Photo</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <button type="submit" class="btn-admin btn-admin-gold">💾 Save Developer Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
             </div>
           </form>
         </div>
@@ -332,12 +568,84 @@
     const previewVideo = document.getElementById('previewVideo');
     const videoEnabledSelect = document.getElementById('settingVideoEnabled');
 
+    function resolveThumbSrc(url) {
+      if (!url) return '';
+      if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
+      const clean = url.startsWith('/') ? url.slice(1) : url;
+      return `../${clean}`;
+    }
+
+    function setupMediaUploader(fileInputId, pathInputId, previewThumbId, statusElId, isVideo = false) {
+      const fileInput = document.getElementById(fileInputId);
+      const pathInput = document.getElementById(pathInputId);
+      const previewThumb = document.getElementById(previewThumbId);
+      const statusEl = document.getElementById(statusElId);
+      if (!fileInput) return;
+
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (statusEl) statusEl.textContent = `Uploading ${file.name}...`;
+
+        const formData = new FormData();
+        formData.append(isVideo ? 'media_file' : 'image', file);
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const endpoint = isVideo ? '/api/v1/admin/media' : '/api/v1/admin/upload-image';
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` },
+            body: formData
+          });
+
+          const json = await res.json();
+          if (res.ok && json.success) {
+            const relPath = json.data.path || json.data.url;
+            if (pathInput) pathInput.value = relPath;
+            if (previewThumb && !isVideo) {
+              previewThumb.src = resolveThumbSrc(relPath);
+            }
+            if (statusEl) statusEl.innerHTML = `<span style="color:#22c55e;">✓ Uploaded: ${file.name}</span>`;
+            if (isVideo && previewVideo) {
+              previewVideo.src = resolveThumbSrc(relPath);
+              previewVideo.load();
+              previewVideo.play().catch(() => {});
+            }
+          } else {
+            const errMsg = json.error?.message || 'Upload failed.';
+            if (statusEl) statusEl.innerHTML = `<span style="color:#ef4444;">Upload error: ${errMsg}</span>`;
+            alert('Upload error: ' + errMsg);
+          }
+        } catch (err) {
+          if (statusEl) statusEl.innerHTML = `<span style="color:#ef4444;">Network error during upload</span>`;
+          alert('Network error during upload: ' + err.message);
+        }
+      });
+    }
+
+    // Initialize all media uploaders
+    setupMediaUploader('settingVideoFile', 'settingVideoPath', null, 'videoUploadStatus', true);
+    setupMediaUploader('settingPosterFile', 'settingPosterPath', 'posterPreviewThumb', 'posterUploadStatus', false);
+    setupMediaUploader('settingCadetsFile', 'settingCadetsImage', 'cadetsPreviewThumb', 'cadetsUploadStatus', false);
+    setupMediaUploader('settingP1File', 'settingP1Image', 'p1PreviewThumb', 'p1UploadStatus', false);
+    setupMediaUploader('settingP2File', 'settingP2Image', 'p2PreviewThumb', 'p2UploadStatus', false);
+
+    setupMediaUploader('settingDgFile', 'settingDgImage', 'dgPreviewThumb', null, false);
+    setupMediaUploader('settingRcFile', 'settingRcImage', 'rcPreviewThumb', null, false);
+    setupMediaUploader('settingRaFile', 'settingRaImage', 'raPreviewThumb', null, false);
+    setupMediaUploader('settingReliefFile', 'settingReliefImage', 'reliefPreviewThumb', null, false);
+    setupMediaUploader('settingParadeFile', 'settingParadeImage', 'paradePreviewThumb', null, false);
+    setupMediaUploader('settingDevFile', 'settingDevImage', 'devPreviewThumb', null, false);
+
     document.getElementById('settingHeroHeading').addEventListener('input', (e) => {
       previewHeading.textContent = e.target.value;
     });
     document.getElementById('settingHeroTagline').addEventListener('input', (e) => {
       previewTagline.textContent = e.target.value;
     });
+
     async function loadSettings() {
       try {
         const res = await fetch('/api/v1/site-settings');
@@ -357,6 +665,12 @@
           if (s.primary_cta_url) document.getElementById('settingPrimaryUrl').value = s.primary_cta_url;
           if (s.secondary_cta_label) document.getElementById('settingSecondaryLabel').value = s.secondary_cta_label;
           if (s.secondary_cta_url) document.getElementById('settingSecondaryUrl').value = s.secondary_cta_url;
+          if (s.video_asset_path) document.getElementById('settingVideoPath').value = s.video_asset_path;
+          if (s.poster_asset_path) {
+            document.getElementById('settingPosterPath').value = s.poster_asset_path;
+            const thumb = document.getElementById('posterPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(s.poster_asset_path);
+          }
           if (s.video_enabled !== undefined) {
             videoEnabledSelect.value = String(s.video_enabled);
             if (s.video_enabled === false || s.video_enabled === 'false') {
@@ -382,20 +696,109 @@
           if (p.badge) document.getElementById('settingPlatoonBadge').value = p.badge;
           if (p.title) document.getElementById('settingPlatoonTitle').value = p.title;
           if (p.subtitle) document.getElementById('settingPlatoonSubtitle').value = p.subtitle;
-          if (p.cadets_image) document.getElementById('settingCadetsImage').value = p.cadets_image;
+          if (p.cadets_image) {
+            document.getElementById('settingCadetsImage').value = p.cadets_image;
+            const thumb = document.getElementById('cadetsPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(p.cadets_image);
+          }
           if (p.cadets_caption) document.getElementById('settingCadetsCaption').value = p.cadets_caption;
           if (p.platoon1_name) document.getElementById('settingP1Name').value = p.platoon1_name;
           if (p.platoon1_title) document.getElementById('settingP1Title').value = p.platoon1_title;
-          if (p.platoon1_image) document.getElementById('settingP1Image').value = p.platoon1_image;
+          if (p.platoon1_image) {
+            document.getElementById('settingP1Image').value = p.platoon1_image;
+            const thumb = document.getElementById('p1PreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(p.platoon1_image);
+          }
           if (p.platoon1_desc) document.getElementById('settingP1Desc').value = p.platoon1_desc;
           if (p.platoon2_name) document.getElementById('settingP2Name').value = p.platoon2_name;
           if (p.platoon2_title) document.getElementById('settingP2Title').value = p.platoon2_title;
-          if (p.platoon2_image) document.getElementById('settingP2Image').value = p.platoon2_image;
+          if (p.platoon2_image) {
+            document.getElementById('settingP2Image').value = p.platoon2_image;
+            const thumb = document.getElementById('p2PreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(p.platoon2_image);
+          }
           if (p.platoon2_desc) document.getElementById('settingP2Desc').value = p.platoon2_desc;
         }
       } catch (e) {}
     }
     loadPlatoonSettings();
+
+    // Load About Page settings
+    async function loadAboutSettings() {
+      try {
+        const res = await fetch('/api/v1/about-settings');
+        if (!res.ok) return;
+        const result = await res.json();
+        if (result && result.success && result.data) {
+          const l = result.data.leadership || {};
+          const s = result.data.spirit || {};
+
+          if (l.dg_name) document.getElementById('settingDgName').value = l.dg_name;
+          if (l.dg_rank) document.getElementById('settingDgRank').value = l.dg_rank;
+          if (l.dg_desc) document.getElementById('settingDgDesc').value = l.dg_desc;
+          if (l.dg_image) {
+            document.getElementById('settingDgImage').value = l.dg_image;
+            const thumb = document.getElementById('dgPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(l.dg_image);
+          }
+
+          if (l.rc_name) document.getElementById('settingRcName').value = l.rc_name;
+          if (l.rc_rank) document.getElementById('settingRcRank').value = l.rc_rank;
+          if (l.rc_desc) document.getElementById('settingRcDesc').value = l.rc_desc;
+          if (l.rc_image) {
+            document.getElementById('settingRcImage').value = l.rc_image;
+            const thumb = document.getElementById('rcPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(l.rc_image);
+          }
+
+          if (l.ra_name) document.getElementById('settingRaName').value = l.ra_name;
+          if (l.ra_rank) document.getElementById('settingRaRank').value = l.ra_rank;
+          if (l.ra_desc) document.getElementById('settingRaDesc').value = l.ra_desc;
+          if (l.ra_image) {
+            document.getElementById('settingRaImage').value = l.ra_image;
+            const thumb = document.getElementById('raPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(l.ra_image);
+          }
+
+          if (s.relief_tag) document.getElementById('settingReliefTag').value = s.relief_tag;
+          if (s.relief_caption) document.getElementById('settingReliefCaption').value = s.relief_caption;
+          if (s.relief_image) {
+            document.getElementById('settingReliefImage').value = s.relief_image;
+            const thumb = document.getElementById('reliefPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(s.relief_image);
+          }
+
+          if (s.parade_tag) document.getElementById('settingParadeTag').value = s.parade_tag;
+          if (s.parade_caption) document.getElementById('settingParadeCaption').value = s.parade_caption;
+          if (s.parade_image) {
+            document.getElementById('settingParadeImage').value = s.parade_image;
+            const thumb = document.getElementById('paradePreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(s.parade_image);
+          }
+        }
+      } catch (e) {}
+    }
+    loadAboutSettings();
+
+    // Load Developer profile
+    async function loadDeveloperSettings() {
+      try {
+        const res = await fetch('/api/v1/developer-settings');
+        if (!res.ok) return;
+        const result = await res.json();
+        if (result && result.success && result.data) {
+          const d = result.data;
+          if (d.developer_name) document.getElementById('settingDevName').value = d.developer_name;
+          if (d.developer_rank) document.getElementById('settingDevRank').value = d.developer_rank;
+          if (d.developer_image) {
+            document.getElementById('settingDevImage').value = d.developer_image;
+            const thumb = document.getElementById('devPreviewThumb');
+            if (thumb) thumb.src = resolveThumbSrc(d.developer_image);
+          }
+        }
+      } catch (e) {}
+    }
+    loadDeveloperSettings();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -406,7 +809,9 @@
         primary_cta_url: document.getElementById('settingPrimaryUrl').value,
         secondary_cta_label: document.getElementById('settingSecondaryLabel').value,
         secondary_cta_url: document.getElementById('settingSecondaryUrl').value,
-        video_enabled: document.getElementById('settingVideoEnabled').value === 'true'
+        video_enabled: document.getElementById('settingVideoEnabled').value === 'true',
+        video_asset_path: document.getElementById('settingVideoPath').value,
+        poster_asset_path: document.getElementById('settingPosterPath').value
       };
 
       try {
@@ -466,6 +871,87 @@
           }
         } catch (err) {
           alert('Network error while saving platoon settings.');
+        }
+      });
+    }
+
+    const aboutForm = document.getElementById('aboutSettingsForm');
+    if (aboutForm) {
+      aboutForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          leadership: {
+            dg_name: document.getElementById('settingDgName').value,
+            dg_rank: document.getElementById('settingDgRank').value,
+            dg_desc: document.getElementById('settingDgDesc').value,
+            dg_image: document.getElementById('settingDgImage').value,
+            rc_name: document.getElementById('settingRcName').value,
+            rc_rank: document.getElementById('settingRcRank').value,
+            rc_desc: document.getElementById('settingRcDesc').value,
+            rc_image: document.getElementById('settingRcImage').value,
+            ra_name: document.getElementById('settingRaName').value,
+            ra_rank: document.getElementById('settingRaRank').value,
+            ra_desc: document.getElementById('settingRaDesc').value,
+            ra_image: document.getElementById('settingRaImage').value
+          },
+          spirit: {
+            relief_tag: document.getElementById('settingReliefTag').value,
+            relief_caption: document.getElementById('settingReliefCaption').value,
+            relief_image: document.getElementById('settingReliefImage').value,
+            parade_tag: document.getElementById('settingParadeTag').value,
+            parade_caption: document.getElementById('settingParadeCaption').value,
+            parade_image: document.getElementById('settingParadeImage').value
+          }
+        };
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch('/api/v1/admin/about-settings', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            alert('About page Leadership & Spirit settings successfully saved!');
+          } else {
+            alert('Failed to update about settings on server.');
+          }
+        } catch (err) {
+          alert('Network error while saving about settings.');
+        }
+      });
+    }
+
+    const devForm = document.getElementById('developerSettingsForm');
+    if (devForm) {
+      devForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          developer_name: document.getElementById('settingDevName').value,
+          developer_rank: document.getElementById('settingDevRank').value,
+          developer_image: document.getElementById('settingDevImage').value
+        };
+
+        try {
+          const token = localStorage.getItem('nstu_bncc_token');
+          const res = await fetch('/api/v1/admin/developer-settings', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            alert('Developer Profile settings successfully saved!');
+          } else {
+            alert('Failed to update developer profile on server.');
+          }
+        } catch (err) {
+          alert('Network error while saving developer profile.');
         }
       });
     }

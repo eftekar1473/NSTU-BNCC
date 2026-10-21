@@ -368,6 +368,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   overflow: hidden;
   background-color: var(--bg-deep);
   background-image: url('../media/nstu-bncc-hero-poster.webp');
@@ -381,13 +382,14 @@ a:hover {
   width: 100%;
   height: 100%;
   z-index: 1;
+  pointer-events: none;
 }
 .hero__video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  filter: brightness(90%) contrast(108%);
+  filter: brightness(105%) contrast(115%) saturate(112%);
 }
 .hero__overlay {
   position: absolute;
@@ -396,19 +398,26 @@ a:hover {
   width: 100%;
   height: 100%;
   background: radial-gradient(
-    circle at 50% 45%,
-    rgba(7, 16, 30, 0.75) 0%,
-    rgba(4, 9, 19, 0.92) 80%,
-    rgba(4, 9, 19, 0.98) 100%
+    circle at 50% 50%,
+    rgba(4, 9, 19, 0.40) 0%,
+    rgba(4, 9, 19, 0.60) 60%,
+    rgba(4, 9, 19, 0.82) 100%
   );
   z-index: 2;
+  pointer-events: none;
 }
 .hero__content {
   position: relative;
   z-index: 3;
   text-align: center;
   max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
   padding: 4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .hero__badge {
   display: inline-flex;
@@ -451,7 +460,9 @@ a:hover {
   display: flex;
   gap: 1.25rem;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+  width: 100%;
 }
 .hero__video-toggle-btn {
   position: absolute;
@@ -1483,11 +1494,11 @@ textarea.form-control {
   align-items: center;
 }
 .about-two-col--stacked {
-  align-items: start;
+  align-items: stretch;
 }
 .about-two-col--spirit {
   grid-template-columns: 0.9fr 1.1fr;
-  align-items: start;
+  align-items: stretch;
 }
 .about-image-frame {
   position: relative;
@@ -1528,6 +1539,8 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  height: 100%;
+  justify-content: space-between;
 }
 .officers-roster-header {
   margin-bottom: 0.35rem;
@@ -1552,9 +1565,10 @@ textarea.form-control {
   border: 1px solid rgba(212, 175, 55, 0.25);
   border-left: 4px solid var(--gold-500);
   border-radius: var(--radius-md, 12px);
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.25rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  flex: 1;
 }
 .officer-card-pro:hover {
   transform: translateY(-2px);
@@ -1626,10 +1640,13 @@ textarea.form-control {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  height: 100%;
+  justify-content: space-between;
 }
 .spirit-photo-card {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 .spirit-photo-frame {
   position: relative;
@@ -1638,7 +1655,9 @@ textarea.form-control {
   border: 1px solid rgba(212, 175, 55, 0.3);
   background: var(--bg-surface);
   box-shadow: var(--shadow-dark), 0 4px 18px rgba(0, 0, 0, 0.45);
-  height: 220px;
+  flex: 1;
+  min-height: 250px;
+  height: 100%;
 }
 .spirit-photo-img {
   width: 100%;
@@ -2234,8 +2253,14 @@ textarea.form-control {
   }
 }
 
+/* Body locked when mobile drawer is open */
+body.menu-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
 /* Responsive Media Queries */
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
@@ -2258,48 +2283,58 @@ textarea.form-control {
     background: rgba(4, 9, 19, 0.98);
     backdrop-filter: blur(20px);
     flex-direction: column;
-    padding: 1rem 1.5rem;
+    padding: 1.5rem 1.25rem 3.5rem;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     border-top: 1px solid var(--border-gold-subtle);
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    visibility: hidden;
+    z-index: 1001;
   }
-  .main-nav.is-open { transform: translateX(0); }
+  .main-nav.is-open { 
+    transform: translateX(0); 
+    visibility: visible;
+  }
   .nav-list {
     flex-direction: column;
     width: 100%;
-    gap: clamp(0.2rem, 1vh, 0.45rem);
+    gap: clamp(0.35rem, 1.2vh, 0.65rem);
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem 0 2rem;
   }
   .nav-link {
-    width: auto;
-    font-size: clamp(0.92rem, 2vh, 1.05rem);
-    padding: clamp(0.28rem, 0.7vh, 0.45rem) 1.25rem;
+    width: 100%;
+    max-width: 320px;
+    font-size: clamp(0.95rem, 2vh, 1.05rem);
+    padding: clamp(0.35rem, 0.8vh, 0.5rem) 1.25rem;
     justify-content: center;
     text-align: center;
   }
   .nav-cta-btn {
-    width: auto;
+    width: 100%;
+    max-width: 320px;
     text-align: center;
     margin-left: 0;
     margin-top: clamp(0.35rem, 1vh, 0.65rem);
-    padding: clamp(0.35rem, 0.9vh, 0.55rem) 1.5rem;
+    padding: clamp(0.4rem, 1vh, 0.6rem) 1.5rem;
   }
 
   /* Mobile Dropdown Styling */
   .nav-item--dropdown {
-    width: auto;
+    width: 100%;
+    max-width: 320px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .dropdown-toggle {
     justify-content: center;
-    width: auto;
+    width: 100%;
     gap: 0.35rem;
   }
   .dropdown-menu {
@@ -2316,6 +2351,7 @@ textarea.form-control {
     pointer-events: auto;
     display: none;
     text-align: center;
+    width: 100%;
   }
   .nav-item--dropdown.is-open .dropdown-menu {
     display: block;
@@ -2443,12 +2479,59 @@ textarea.form-control {
 }
 
 @media (max-width: 640px) {
-  .hero { min-height: 80vh; }
-  .hero__title { font-size: 2.4rem; }
-  .cta-banner { padding: 3rem 1.5rem; }
+  .hero { min-height: 80vh; padding: 3rem 0; }
+  .hero__title { font-size: clamp(2rem, 7vw, 2.4rem); }
+  .cta-banner { padding: 2.25rem 1rem; }
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-5 {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 480px) {
+  :root {
+    --header-height: 68px;
+  }
+  .site-header {
+    height: var(--header-height);
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+  }
+  .brand-subtitle {
+    font-size: 0.7rem;
+  }
+  .mobile-menu-toggle {
+    padding: 0.35rem 0.6rem;
+    font-size: 1.2rem;
+  }
+  .home-platoons-header {
+    padding: 1.75rem 1rem;
+    border-radius: 18px;
+    margin-bottom: 2rem;
+  }
+  .home-platoons-title {
+    font-size: 1.8rem;
+  }
+  .home-cadets-card,
+  .home-commander-card--left,
+  .home-commander-card--right {
+    max-width: 100%;
+  }
+  .contact-card {
+    padding: 1.25rem 1rem !important;
+  }
   .footer-grid {
     gap: 1rem 0.5rem;
   }

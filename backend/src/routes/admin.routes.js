@@ -10,132 +10,106 @@ const { verifyToken, requireRole } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
+const siteService = require('../services/site.service');
 
 // Apply verifyToken to all admin routes
 router.use(verifyToken);
 
-// PATCH /api/v1/admin/site-settings (Hero media & site settings)
-router.patch('/site-settings', (req, res) => {
-  const store = db.getStore();
-  const updates = req.body;
-
-  // Merge allowed settings
-  const allowedKeys = [
-    'hero_heading',
-    'hero_description',
-    'primary_cta_label',
-    'primary_cta_url',
-    'secondary_cta_label',
-    'secondary_cta_url',
-    'video_enabled',
-    'video_asset_path',
-    'poster_asset_path',
-    'overlay_preset'
-  ];
-
-  allowedKeys.forEach((key) => {
-    if (updates[key] !== undefined) {
-      store.site_settings[key] = updates[key];
-    }
-  });
-
-  // Log in audit log
-  store.audit_logs.push({
-    id: store.audit_logs.length + 1,
-    actor: req.user.email,
-    action: 'UPDATE_HERO_SETTINGS',
-    entity_type: 'site_settings',
-    details: 'Homepage hero parameters updated',
-    created_at: new Date().toISOString()
-  });
-
+// GET /api/v1/admin/site-settings
+router.get('/site-settings', (req, res) => {
   res.json({
     success: true,
-    message: 'Site & Hero settings updated successfully.',
-    data: store.site_settings
+    data: siteService.getHeroSettings()
   });
 });
 
-// GET /api/v1/admin/platoons
-router.get('/platoons', async (req, res) => {
+// PATCH /api/v1/admin/site-settings (Hero media & site settings)
+router.patch('/site-settings', async (req, res) => {
+  const updated = await siteService.updateHeroSettings(req.body);
   const store = db.getStore();
-  let platoonSettings = store.platoon_settings;
 
-  if (db.isPostgres()) {
-    try {
-      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_settings'");
-      if (result.rows && result.rows.length > 0) {
-        platoonSettings = JSON.parse(result.rows[0].setting_value);
-      }
-    } catch (err) {
-      console.warn('[Admin Platoons Query Fallback]:', err.message);
-    }
+  if (store && store.audit_logs) {
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'UPDATE_HERO_SETTINGS',
+      entity_type: 'site_settings',
+      details: 'Homepage hero parameters updated',
+      created_at: new Date().toISOString()
+    });
   }
 
   res.json({
     success: true,
-    data: platoonSettings
+    message: 'Site & Hero settings updated successfully.',
+    data: updated
+  });
+});
+
+// GET /api/v1/admin/platoons
+router.get('/platoons', (req, res) => {
+  res.json({
+    success: true,
+    data: siteService.getPlatoonSettings()
   });
 });
 
 // PATCH /api/v1/admin/platoons
 router.patch('/platoons', async (req, res) => {
+  const updated = await siteService.updatePlatoonSettings(req.body);
   const store = db.getStore();
-  const updates = req.body;
 
-  if (!store.platoon_settings) {
-    store.platoon_settings = {};
+  if (store && store.audit_logs) {
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'UPDATE_PLATOONS_SETTINGS',
+      entity_type: 'platoon_settings',
+      details: 'Homepage platoon section parameters updated',
+      created_at: new Date().toISOString()
+    });
   }
-
-  const allowedKeys = [
-    'badge',
-    'title',
-    'subtitle',
-    'cadets_image',
-    'cadets_caption',
-    'platoon1_name',
-    'platoon1_title',
-    'platoon1_image',
-    'platoon1_desc',
-    'platoon2_name',
-    'platoon2_title',
-    'platoon2_image',
-    'platoon2_desc'
-  ];
-
-  allowedKeys.forEach((key) => {
-    if (updates[key] !== undefined) {
-      store.platoon_settings[key] = String(updates[key]).trim();
-    }
-  });
-
-  if (db.isPostgres()) {
-    try {
-      await db.query(
-        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
-         VALUES ('platoon_settings', $1, CURRENT_TIMESTAMP)
-         ON CONFLICT (setting_key)
-         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
-        [JSON.stringify(store.platoon_settings)]
-      );
-    } catch (err) {
-      console.warn('[Postgres Platoon Update Warning]:', err.message);
-    }
-  }
-
-  store.audit_logs.push({
-    id: store.audit_logs.length + 1,
-    actor: req.user?.email || 'admin',
-    action: 'UPDATE_PLATOONS_SETTINGS',
-    entity_type: 'platoon_settings',
-    details: 'Homepage platoon section parameters updated',
-    created_at: new Date().toISOString()
-  });
 
   res.json({
     success: true,
     message: 'Platoon section settings updated successfully.',
-    data: store.platoon_settings
+    data: updated
+  });
+});
+
+// GET /api/v1/admin/about-settings
+router.get('/about-settings', (req, res) => {
+  res.json({
+    success: true,
+    data: siteService.getAboutSettings()
+  });
+});
+
+// PATCH /api/v1/admin/about-settings
+router.patch('/about-settings', async (req, res) => {
+  const updated = await siteService.updateAboutSettings(req.body);
+  res.json({
+    success: true,
+    message: 'About page leadership & spirit settings updated successfully.',
+    data: updated
+  });
+});
+
+// GET /api/v1/admin/developer-settings
+router.get('/developer-settings', (req, res) => {
+  res.json({
+    success: true,
+    data: siteService.getDeveloperSettings()
+  });
+});
+
+// PATCH /api/v1/admin/developer-settings
+router.patch('/developer-settings', async (req, res) => {
+  const updated = await siteService.updateDeveloperSettings(req.body);
+  res.json({
+    success: true,
+    message: 'Developer profile settings updated successfully.',
+    data: updated
   });
 });
 
@@ -638,6 +612,8 @@ router.post('/media', upload.single('media_file'), (req, res) => {
     });
   }
 
+  upload.syncUploadedFile(req.file.filename);
+
   res.status(201).json({
     success: true,
     message: 'Media asset uploaded and validated successfully.',
@@ -646,6 +622,30 @@ router.post('/media', upload.single('media_file'), (req, res) => {
       size: req.file.size,
       mimetype: req.file.mimetype,
       path: `uploads/${req.file.filename}`
+    }
+  });
+});
+
+// POST /api/v1/admin/upload-image (Universal image uploader for all site editable images)
+router.post('/upload-image', upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'FILE_MISSING', message: 'No image file uploaded.' }
+    });
+  }
+
+  upload.syncUploadedFile(req.file.filename);
+  const relativePath = `uploads/${req.file.filename}`;
+
+  res.status(201).json({
+    success: true,
+    message: 'Image uploaded and synchronized across all environments successfully.',
+    data: {
+      url: relativePath,
+      path: relativePath,
+      filename: req.file.filename,
+      size: req.file.size
     }
   });
 });
@@ -808,6 +808,7 @@ router.post('/achievements/upload', upload.single('image'), (req, res) => {
     });
   }
 
+  upload.syncUploadedFile(req.file.filename);
   const relativePath = `uploads/${req.file.filename}`;
   res.status(201).json({
     success: true,

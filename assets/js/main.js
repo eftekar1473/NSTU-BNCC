@@ -11,19 +11,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainNav = document.querySelector('.main-nav');
 
   if (menuToggle && mainNav) {
+    const closeMobileMenu = () => {
+      mainNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.innerHTML = '☰';
+      document.body.classList.remove('menu-open');
+    };
+
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', isOpen);
       menuToggle.innerHTML = isOpen ? '✕' : '☰';
+      document.body.classList.toggle('menu-open', isOpen);
     });
 
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
       if (!mainNav.contains(e.target) && !menuToggle.contains(e.target) && mainNav.classList.contains('is-open')) {
-        mainNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.innerHTML = '☰';
+        closeMobileMenu();
       }
+    });
+
+    // Close menu when clicking any nav link (e.g. anchor link or page link)
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        // Only close if not clicking a dropdown toggle that is opening
+        if (!link.classList.contains('dropdown-toggle')) {
+          closeMobileMenu();
+        }
+      });
     });
   }
 
@@ -672,6 +688,82 @@ document.addEventListener('DOMContentLoaded', () => {
           if (p2TitleEl && p.platoon2_title) p2TitleEl.textContent = p.platoon2_title;
           if (p1DescEl && p.platoon1_desc) p1DescEl.textContent = p.platoon1_desc;
           if (p2DescEl && p.platoon2_desc) p2DescEl.textContent = p.platoon2_desc;
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 5.6 About Page Leadership & Spirit Section Synchronization (about.html)
+  if (document.getElementById('officerDgImg') || document.getElementById('spiritReliefImg')) {
+    fetch('/api/v1/about-settings')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && data.data) {
+          const l = data.data.leadership;
+          const s = data.data.spirit;
+
+          if (l) {
+            const dgImg = document.getElementById('officerDgImg');
+            const dgName = document.getElementById('officerDgName');
+            const dgRank = document.getElementById('officerDgRank');
+            const dgDesc = document.getElementById('officerDgDesc');
+            if (dgImg && l.dg_image) dgImg.src = l.dg_image;
+            if (dgName && l.dg_name) dgName.textContent = l.dg_name;
+            if (dgRank && l.dg_rank) dgRank.textContent = l.dg_rank;
+            if (dgDesc && l.dg_desc) dgDesc.textContent = l.dg_desc;
+
+            const rcImg = document.getElementById('officerRcImg');
+            const rcName = document.getElementById('officerRcName');
+            const rcRank = document.getElementById('officerRcRank');
+            const rcDesc = document.getElementById('officerRcDesc');
+            if (rcImg && l.rc_image) rcImg.src = l.rc_image;
+            if (rcName && l.rc_name) rcName.textContent = l.rc_name;
+            if (rcRank && l.rc_rank) rcRank.textContent = l.rc_rank;
+            if (rcDesc && l.rc_desc) rcDesc.textContent = l.rc_desc;
+
+            const raImg = document.getElementById('officerRaImg');
+            const raName = document.getElementById('officerRaName');
+            const raRank = document.getElementById('officerRaRank');
+            const raDesc = document.getElementById('officerRaDesc');
+            if (raImg && l.ra_image) raImg.src = l.ra_image;
+            if (raName && l.ra_name) raName.textContent = l.ra_name;
+            if (raRank && l.ra_rank) raRank.textContent = l.ra_rank;
+            if (raDesc && l.ra_desc) raDesc.textContent = l.ra_desc;
+          }
+
+          if (s) {
+            const reliefImg = document.getElementById('spiritReliefImg');
+            const reliefTag = document.getElementById('spiritReliefTag');
+            const reliefCaption = document.getElementById('spiritReliefCaption');
+            if (reliefImg && s.relief_image) reliefImg.src = s.relief_image;
+            if (reliefTag && s.relief_tag) reliefTag.textContent = s.relief_tag;
+            if (reliefCaption && s.relief_caption) reliefCaption.textContent = s.relief_caption;
+
+            const paradeImg = document.getElementById('spiritParadeImg');
+            const paradeTag = document.getElementById('spiritParadeTag');
+            const paradeCaption = document.getElementById('spiritParadeCaption');
+            if (paradeImg && s.parade_image) paradeImg.src = s.parade_image;
+            if (paradeTag && s.parade_tag) paradeTag.textContent = s.parade_tag;
+            if (paradeCaption && s.parade_caption) paradeCaption.textContent = s.parade_caption;
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
+  // 5.7 Footer Developer Profile Synchronization
+  if (document.getElementById('footerDevImg')) {
+    fetch('/api/v1/developer-settings')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && data.success && data.data) {
+          const d = data.data;
+          const devImg = document.getElementById('footerDevImg');
+          const devName = document.getElementById('footerDevName');
+          const devRank = document.getElementById('footerDevRank');
+          if (devImg && d.developer_image) devImg.src = d.developer_image;
+          if (devName && d.developer_name) devName.textContent = d.developer_name;
+          if (devRank && d.developer_rank) devRank.textContent = d.developer_rank;
         }
       })
       .catch(() => {});

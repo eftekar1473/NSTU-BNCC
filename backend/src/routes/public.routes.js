@@ -9,6 +9,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
+const siteService = require('../services/site.service');
 const { JWT_SECRET } = require('../config/security');
 
 // GET /api/v1/health
@@ -22,11 +23,26 @@ router.get('/health', (req, res) => {
 
 // GET /api/v1/site-settings
 router.get('/site-settings', (req, res) => {
-  const store = db.getStore();
   res.json({
     success: true,
     message: 'Site settings retrieved successfully',
-    data: store.site_settings
+    data: siteService.getHeroSettings()
+  });
+});
+
+// GET /api/v1/about-settings
+router.get('/about-settings', (req, res) => {
+  res.json({
+    success: true,
+    data: siteService.getAboutSettings()
+  });
+});
+
+// GET /api/v1/developer-settings
+router.get('/developer-settings', (req, res) => {
+  res.json({
+    success: true,
+    data: siteService.getDeveloperSettings()
   });
 });
 
@@ -147,24 +163,10 @@ router.get('/activities', (req, res) => {
 });
 
 // GET /api/v1/platoons
-router.get('/platoons', async (req, res) => {
-  const store = db.getStore();
-  let platoonSettings = store.platoon_settings;
-
-  if (db.isPostgres()) {
-    try {
-      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_settings'");
-      if (result.rows && result.rows.length > 0) {
-        platoonSettings = JSON.parse(result.rows[0].setting_value);
-      }
-    } catch (err) {
-      console.warn('[Platoons Query Fallback]:', err.message);
-    }
-  }
-
+router.get('/platoons', (req, res) => {
   res.json({
     success: true,
-    data: platoonSettings,
+    data: siteService.getPlatoonSettings(),
     platoons: [
       { id: 1, name: 'Platoon 1', type: 'Male Cadets', status: 'active' },
       { id: 2, name: 'Platoon 2', type: 'Female Cadets', status: 'active' }

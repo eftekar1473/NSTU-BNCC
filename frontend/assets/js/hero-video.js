@@ -104,16 +104,40 @@
       if (data && data.success && data.data) {
         const settings = data.data;
 
-        // Dynamic Hero Title
+        // Dynamic Hero Title (preserves golden gradient span)
         const titleEl = document.querySelector('.hero__title');
         if (titleEl && settings.hero_heading) {
-          titleEl.textContent = settings.hero_heading;
+          const safeHeading = settings.hero_heading
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          titleEl.innerHTML = `<span>${safeHeading}</span>`;
         }
 
         // Dynamic Hero Tagline
         const taglineEl = document.querySelector('.hero__tagline');
         if (taglineEl && settings.hero_description) {
-          taglineEl.textContent = settings.hero_description;
+          const safeDesc = settings.hero_description
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/\n/g, '<br>');
+          taglineEl.innerHTML = safeDesc;
+        }
+
+        // Dynamic Poster & Video Assets
+        if (settings.poster_asset_path) {
+          heroVideo.setAttribute('poster', settings.poster_asset_path);
+          heroSection.style.backgroundImage = `url('${settings.poster_asset_path}')`;
+        }
+
+        if (settings.video_asset_path) {
+          const sourceEl = heroVideo.querySelector('source');
+          if (sourceEl && sourceEl.getAttribute('src') !== settings.video_asset_path) {
+            sourceEl.setAttribute('src', settings.video_asset_path);
+            heroVideo.load();
+            attemptPlay();
+          }
         }
 
         // Dynamic Video Toggle

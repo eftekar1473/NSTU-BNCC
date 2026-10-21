@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "hero_heading": "NSTU BNCC",
+    "hero_description": "Grooming future leaders. Be a cadet for three years , Become gentle for lifetime.",
+    "primary_cta_label": "Explore Activities",
+    "primary_cta_url": "activities.html",
+    "secondary_cta_label": "Join NSTU BNCC",
+    "secondary_cta_url": "recruitment.html",
+    "video_enabled": true,
+    "video_asset_path": "assets/media/nstu-bncc-hero.mp4",
+    "poster_asset_path": "assets/media/nstu-bncc-hero-poster.webp",
+    "overlay_preset": "navy-clear"
+  },
+  "platoons": {
+    "badge": "PLATOONS",
+    "title": "Platoon 1 & Platoon 2",
+    "subtitle": "Two specialized contingents representing NSTU with dignity, power, and camaraderie.",
+    "cadets_image": "assets/platoons/cadets.jpeg",
+    "cadets_caption": "Proud cadet and Puo's of NSTU BNCC",
+    "platoon1_name": "PUO Md Mahbubul Alam",
+    "platoon1_title": "Platoon – 01 Commander",
+    "platoon1_image": "assets/platoons/platoon 1.png",
+    "platoon1_desc": "Platoon-1 represents the male cadet wing of NSTU BNCC. Operating with military precision, cadets undergo structured physical training, tactical drills, ceremonial marching, and survival skills.",
+    "platoon2_name": "PUO Smarnima Gosh jui",
+    "platoon2_title": "Platoon – 02 Commander",
+    "platoon2_image": "assets/platoons/platoon 2.png",
+    "platoon2_desc": "Platoon-2 is the premier female cadet contingent at NSTU, demonstrating high standards of leadership, stamina, and civic service. The platoon plays an indispensable role in university ceremonies and national camps."
+  },
+  "about_leadership": {
+    "dg_name": "Brigadier General Abu Sayed Al Masud",
+    "dg_rank": "Director General",
+    "dg_desc": "BGBMS, PBGMS, ndc, psc • National HQ",
+    "dg_image": "assets/About/intro sect/dg.jpeg",
+    "rc_name": "Lt. Col. Rasedul Hasan Prince",
+    "rc_rank": "Regiment Commander",
+    "rc_desc": "psc • Mainamati Regiment (Cumilla)",
+    "rc_image": "assets/About/intro sect/Regiment Commander.jpeg",
+    "ra_name": "Major Muntasir Arafat",
+    "ra_rank": "Regiment Adjutant",
+    "ra_desc": "Regiment Adjutant • Mainamati Regiment",
+    "ra_image": "assets/About/intro sect/Screenshot 2026-10-17 010747.png"
+  },
+  "about_spirit": {
+    "relief_tag": "Humanitarian Operation",
+    "relief_caption": "Flood Relief & Emergency Aid Deployment",
+    "relief_image": "assets/About/Spirit sect/IMG_20240908_215033_009.jpg",
+    "parade_tag": "Regimental Discipline",
+    "parade_caption": "Platoon Drill Assembly & Cadet Formation",
+    "parade_image": "assets/About/Spirit sect/Screenshot 2026-10-17 010845.png"
+  },
+  "developer": {
+    "developer_name": "Eftekar Hossen",
+    "developer_rank": "Cadet Sergeant",
+    "developer_image": "assets/Developer/developer.png"
+  }
+}

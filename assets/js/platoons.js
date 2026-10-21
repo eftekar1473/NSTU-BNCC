@@ -244,17 +244,30 @@
       .replace(/'/g, '&#039;');
   }
 
+  function getApiBase() {
+    if (typeof window === 'undefined') return '';
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || !host) {
+      return '';
+    }
+    return 'https://nstu-bncc-backend.onrender.com';
+  }
+
   /**
-   * Resolves photo URL to absolute Render backend origin if relative path provided
+   * Resolves photo URL to appropriate origin (local or remote)
    */
   function resolvePhotoUrl(photo) {
     if (!photo || !photo.trim()) return '';
     const trimmed = photo.trim();
-    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
       return trimmed;
     }
     const clean = trimmed.startsWith('/') ? trimmed.slice(1) : trimmed;
-    return `https://nstu-bncc-backend.onrender.com/${clean}`;
+    if (clean.startsWith('assets/')) {
+      return clean;
+    }
+    const base = getApiBase();
+    return base ? `${base}/${clean}` : clean;
   }
 
   /**

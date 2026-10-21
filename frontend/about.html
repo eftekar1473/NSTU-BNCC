@@ -11,16 +11,6 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Announcement Ticker -->
-  <aside class="top-notice-ticker" aria-label="Official Announcements">
-    <div class="container ticker-content">
-      <span class="ticker-badge">Notice</span>
-      <p class="ticker-text">
-        <a href="notices.html"><strong>Annual Training Camp (ATC) 2026:</strong> Documentation and medical clearance submission guidelines are now active.</a>
-      </p>
-    </div>
-  </aside>
-
   <!-- Site Header & Main Navigation with About Dropdown -->
   <header class="site-header" role="banner">
     <div class="container header-wrapper">
@@ -55,10 +45,10 @@
           <li><a href="platoons.html" class="nav-link">Platoons</a></li>
           <li><a href="activities.html" class="nav-link">Activities</a></li>
           <li><a href="events.html" class="nav-link">Events</a></li>
-          <li><a href="news.html" class="nav-link">News</a></li>
-          <li><a href="notices.html" class="nav-link">Notices</a></li>
+          <!-- <li><a href="news.html" class="nav-link">News</a></li> -->
+          <!-- <li><a href="notices.html" class="nav-link">Notices</a></li> -->
           <li><a href="achievements.html" class="nav-link">Achievements</a></li>
-          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <!-- <li><a href="gallery.html" class="nav-link">Gallery</a></li> -->
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
         </ul>
@@ -192,36 +182,36 @@
               <!-- Officer 1: Director General -->
               <div class="officer-card-pro">
                 <div class="officer-card-pro__avatar">
-                  <img src="assets/About/intro sect/dg.jpeg" alt="Brigadier General Abu Sayed Al Masud - Director General, BNCC" class="officer-card-pro__img officer-card-pro__img--dg" width="432" height="480" loading="lazy">
+                  <img id="officerDgImg" src="assets/About/intro sect/dg.jpeg" alt="Brigadier General Abu Sayed Al Masud - Director General, BNCC" class="officer-card-pro__img officer-card-pro__img--dg" width="432" height="480" loading="lazy">
                 </div>
                 <div class="officer-card-pro__body">
-                  <span class="officer-card-pro__rank">Director General</span>
-                  <h4 class="officer-card-pro__name">Brigadier General Abu Sayed Al Masud</h4>
-                  <div class="officer-card-pro__desc">BGBMS, PBGMS, ndc, psc &bull; National HQ</div>
+                  <span id="officerDgRank" class="officer-card-pro__rank">Director General</span>
+                  <h4 id="officerDgName" class="officer-card-pro__name">Brigadier General Abu Sayed Al Masud</h4>
+                  <div id="officerDgDesc" class="officer-card-pro__desc">BGBMS, PBGMS, ndc, psc &bull; National HQ</div>
                 </div>
               </div>
 
               <!-- Officer 2: Regiment Commander -->
               <div class="officer-card-pro">
                 <div class="officer-card-pro__avatar">
-                  <img src="assets/About/intro sect/Regiment Commander.jpeg" alt="Lt. Col. Rasedul Hasan Prince - Regiment Commander, Mainamati Regiment" class="officer-card-pro__img officer-card-pro__img--rc" width="443" height="664" loading="lazy">
+                  <img id="officerRcImg" src="assets/About/intro sect/Regiment Commander.jpeg" alt="Lt. Col. Rasedul Hasan Prince - Regiment Commander, Mainamati Regiment" class="officer-card-pro__img officer-card-pro__img--rc" width="443" height="664" loading="lazy">
                 </div>
                 <div class="officer-card-pro__body">
-                  <span class="officer-card-pro__rank">Regiment Commander</span>
-                  <h4 class="officer-card-pro__name">Lt. Col. Rasedul Hasan Prince</h4>
-                  <div class="officer-card-pro__desc">psc &bull; Mainamati Regiment (Cumilla)</div>
+                  <span id="officerRcRank" class="officer-card-pro__rank">Regiment Commander</span>
+                  <h4 id="officerRcName" class="officer-card-pro__name">Lt. Col. Rasedul Hasan Prince</h4>
+                  <div id="officerRcDesc" class="officer-card-pro__desc">psc &bull; Mainamati Regiment (Cumilla)</div>
                 </div>
               </div>
 
               <!-- Officer 3: Regiment Adjutant -->
               <div class="officer-card-pro">
                 <div class="officer-card-pro__avatar">
-                  <img src="assets/About/intro sect/Screenshot 2026-10-17 010747.png" alt="Major Muntasir Arafat - Regiment Adjutant, Mainamati Regiment" class="officer-card-pro__img officer-card-pro__img--ra" width="180" height="225" loading="lazy">
+                  <img id="officerRaImg" src="assets/About/intro sect/Screenshot 2026-10-17 010747.png" alt="Major Muntasir Arafat - Regiment Adjutant, Mainamati Regiment" class="officer-card-pro__img officer-card-pro__img--ra" width="180" height="225" loading="lazy">
                 </div>
                 <div class="officer-card-pro__body">
-                  <span class="officer-card-pro__rank">Regiment Adjutant</span>
-                  <h4 class="officer-card-pro__name">Major Muntasir Arafat</h4>
-                  <div class="officer-card-pro__desc">Regiment Adjutant &bull; Mainamati Regiment</div>
+                  <span id="officerRaRank" class="officer-card-pro__rank">Regiment Adjutant</span>
+                  <h4 id="officerRaName" class="officer-card-pro__name">Major Muntasir Arafat</h4>
+                  <div id="officerRaDesc" class="officer-card-pro__desc">Regiment Adjutant &bull; Mainamati Regiment</div>
                 </div>
               </div>
             </div>
@@ -419,10 +409,10 @@
               <!-- Spirit Photo 1: Disaster Relief -->
               <div class="spirit-photo-card">
                 <div class="spirit-photo-frame">
-                  <img src="assets/About/Spirit sect/IMG_20240908_215033_009.jpg" alt="NSTU BNCC Cadets conducting humanitarian flood relief operations" loading="lazy" class="spirit-photo-img spirit-photo-img--relief" width="960" height="1280">
+                  <img id="spiritReliefImg" src="assets/About/Spirit sect/IMG_20240908_215033_009.jpg" alt="NSTU BNCC Cadets conducting humanitarian flood relief operations" loading="lazy" class="spirit-photo-img spirit-photo-img--relief" width="960" height="1280">
                   <div class="spirit-photo-caption">
-                    <span class="spirit-photo-tag">&#128737; Humanitarian Operation</span>
-                    <span class="spirit-photo-label">Flood Relief &amp; Emergency Aid Deployment</span>
+                    <span id="spiritReliefTag" class="spirit-photo-tag">&#128737; Humanitarian Operation</span>
+                    <span id="spiritReliefCaption" class="spirit-photo-label">Flood Relief &amp; Emergency Aid Deployment</span>
                   </div>
                 </div>
               </div>
@@ -430,10 +420,10 @@
               <!-- Spirit Photo 2: Regimental Formation -->
               <div class="spirit-photo-card">
                 <div class="spirit-photo-frame">
-                  <img src="assets/About/Spirit sect/Screenshot 2026-10-17 010845.png" alt="BNCC Cadets in regimental parade formation" loading="lazy" class="spirit-photo-img spirit-photo-img--parade" width="320" height="180">
+                  <img id="spiritParadeImg" src="assets/About/Spirit sect/Screenshot 2026-10-17 010845.png" alt="BNCC Cadets in regimental parade formation" loading="lazy" class="spirit-photo-img spirit-photo-img--parade" width="320" height="180">
                   <div class="spirit-photo-caption">
-                    <span class="spirit-photo-tag">&#9876; Regimental Discipline</span>
-                    <span class="spirit-photo-label">Platoon Drill Assembly &amp; Cadet Formation</span>
+                    <span id="spiritParadeTag" class="spirit-photo-tag">&#9876; Regimental Discipline</span>
+                    <span id="spiritParadeCaption" class="spirit-photo-label">Platoon Drill Assembly &amp; Cadet Formation</span>
                   </div>
                 </div>
               </div>
@@ -619,53 +609,6 @@
               <div class="rank-card__level">Enrolled Corps Trainee</div>
             </div>
           </div>
-
-          <!-- Officer Ranks & Designations (From PDF Page 6) -->
-          <h4 style="color: var(--gold-400); margin: 2rem 0 0.75rem 0; font-size: 1.15rem;">Officer Ranks &amp; Faculty Appointments</h4>
-          <div class="table-responsive">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Grade</th>
-                  <th>Army Wing (Regular/Military)</th>
-                  <th>University / College Faculty Designation</th>
-                  <th>Role &amp; Jurisdiction</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>CCO-5</td>
-                  <td>Lieutenant Colonel</td>
-                  <td>—</td>
-                  <td>Regiment Commander (e.g. Mainamati Regiment)</td>
-                </tr>
-                <tr>
-                  <td>CCO-4</td>
-                  <td>Major</td>
-                  <td>—</td>
-                  <td>Battalion Commander / Senior Staff</td>
-                </tr>
-                <tr>
-                  <td>CCO-3 / 2 / 1</td>
-                  <td>Captain / Lieutenant / 2nd Lt</td>
-                  <td>—</td>
-                  <td>Adjutant / Military Instructional Staff</td>
-                </tr>
-                <tr style="background: rgba(212, 175, 55, 0.08);">
-                  <td>UO-02</td>
-                  <td>—</td>
-                  <td><strong>Professor Under Officer (PUO)</strong></td>
-                  <td>Appointed University Faculty commanding Platoon</td>
-                </tr>
-                <tr style="background: rgba(212, 175, 55, 0.08);">
-                  <td>UO-01</td>
-                  <td>—</td>
-                  <td><strong>Teacher Under Officer (TUO)</strong></td>
-                  <td>Appointed College/School Faculty Instructor</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </section>
@@ -841,12 +784,12 @@
         <!-- Developed by Developer Profile Card -->
         <div class="footer-developer">
           <div class="footer-developer__photo-frame">
-            <img src="assets/Developer/developer.png" alt="Eftekar Hossen - Developer" class="footer-developer__img" width="125" height="155" loading="lazy">
+            <img id="footerDevImg" src="assets/Developer/developer.png" alt="Eftekar Hossen - Developer" class="footer-developer__img" width="125" height="155" loading="lazy">
           </div>
           <div class="footer-developer__info">
             <span class="footer-developer__label">Developed by :</span>
-            <h4 class="footer-developer__name">Eftekar Hossen</h4>
-            <div class="footer-developer__rank">Cadet Sergeant</div>
+            <h4 id="footerDevName" class="footer-developer__name">Eftekar Hossen</h4>
+            <div id="footerDevRank" class="footer-developer__rank">Cadet Sergeant</div>
             <div class="footer-developer__meta">Platoon – 01</div>
             <div class="footer-developer__meta">NSTU BNCC</div>
             <div class="footer-developer__meta">6 Battalion , D Company</div>
