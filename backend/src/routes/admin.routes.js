@@ -541,6 +541,23 @@ router.put('/events/:id', (req, res) => {
   }
 });
 
+// POST /api/v1/admin/events/:id/auto-format (Rebuild dynamic PDF layout from description and images)
+router.post('/events/:id/auto-format', (req, res) => {
+  try {
+    const updated = eventService.autoFormatEvent(req.params.id, req.user?.email || 'admin');
+    res.json({
+      success: true,
+      message: 'Dynamic PDF layout generated successfully.',
+      data: updated
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      error: { code: 'AUTO_FORMAT_FAILED', message: err.message }
+    });
+  }
+});
+
 // PATCH /api/v1/admin/events/:id/publish (Toggle or set publish state)
 router.patch('/events/:id/publish', (req, res) => {
   try {

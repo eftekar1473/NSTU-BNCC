@@ -657,8 +657,234 @@ const STARTER_TEMPLATES = {
   }
 };
 
+function composeDynamicPdfPages({
+  title = 'ইভেন্ট শিরোনাম',
+  subtitle = '',
+  cover_image_url = '',
+  description = '',
+  images = [],
+  author = '',
+  venue = '',
+  event_date = '',
+  category = 'Training'
+} = {}) {
+  // Normalize images array: strings or objects { url, caption, alt }
+  const normalizedImages = (Array.isArray(images) ? images : []).map((img, i) => {
+    if (typeof img === 'string') {
+      return { url: img, caption: '', alt: `${title} ছবি ${i + 1}` };
+    }
+    return {
+      url: img.url || '',
+      caption: img.caption || '',
+      alt: img.alt || `${title} ছবি ${i + 1}`
+    };
+  }).filter(img => img.url);
+
+  // Fallback to cover_image_url if images list is empty
+  if (normalizedImages.length === 0 && cover_image_url) {
+    normalizedImages.push({ url: cover_image_url, caption: title, alt: title });
+  }
+
+  // Parse paragraphs from description
+  const rawParagraphs = typeof description === 'string'
+    ? description.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+    : (Array.isArray(description) ? description : []);
+
+  const pages = [];
+
+  // ==================== PAGE 1 ====================
+  const page1Blocks = [];
+
+  // Heading Block
+  page1Blocks.push({
+    id: generateBlockId(),
+    type: 'heading',
+    content: {
+      title: title || 'ইভেন্ট শিরোনাম',
+      subtitle: subtitle || 'শৃঙ্খলা, প্রশিক্ষণ ও অর্জনের সচিত্র দিনলিপি',
+      level: 1,
+      align: 'center'
+    }
+  });
+
+  page1Blocks.push({
+    id: generateBlockId(),
+    type: 'divider',
+    content: { style: 'gold', spacing: 'medium' }
+  });
+
+  // Hero Image Block
+  const heroImg = normalizedImages[0] || (cover_image_url ? { url: cover_image_url, caption: title } : null);
+  if (heroImg) {
+    page1Blocks.push({
+      id: generateBlockId(),
+      type: 'image',
+      content: {
+        url: heroImg.url,
+        alt: heroImg.alt || title,
+        caption: heroImg.caption || 'প্রশিক্ষণ প্রাঙ্গণ ও অংশগ্রহণকারী ক্যাডেট সমাবেশ',
+        size: 'full',
+        align: 'center'
+      }
+    });
+  }
+
+  // Paragraphs for Page 1 (up to 4 paragraphs)
+  const page1ParaCount = Math.min(rawParagraphs.length, 4);
+  for (let i = 0; i < page1ParaCount; i++) {
+    page1Blocks.push({
+      id: generateBlockId(),
+      type: 'paragraph',
+      content: {
+        text: rawParagraphs[i],
+        lead: i === 0,
+        align: 'justify'
+      }
+    });
+  }
+
+  pages.push({
+    id: generatePageId(),
+    title: '১ম পাতা: সূচনা ও প্রেক্ষাপট',
+    settings: {
+      backgroundColor: '#ffffff',
+      padding: 'standard',
+      showHeader: true,
+      showFooter: true,
+      showPageNumber: true
+    },
+    blocks: page1Blocks
+  });
+
+  // ==================== PAGE 2 ====================
+  const remainingParagraphs = rawParagraphs.slice(page1ParaCount);
+  if (remainingParagraphs.length > 0 || normalizedImages.length > 1) {
+    const page2Blocks = [];
+
+    page2Blocks.push({
+      id: generateBlockId(),
+      type: 'heading',
+      content: {
+        title: 'বাস্তব প্রশিক্ষণ, দক্ষতা অর্জন ও মূল্যায়ন',
+        subtitle: 'সামরিক ড্রিল, সংকট মোকাবিলা ও সনদপত্র অর্জন',
+        level: 2,
+        align: 'left'
+      }
+    });
+
+    // 2nd Image: Two-column layout with next paragraph
+    const img2 = normalizedImages[1];
+    const paraForImg2 = remainingParagraphs[0] || '';
+    if (img2) {
+      page2Blocks.push({
+        id: generateBlockId(),
+        type: 'two_column',
+        content: {
+          ratio: '50-50',
+          left: {
+            type: 'image',
+            url: img2.url,
+            caption: img2.caption || 'বাস্তব প্রশিক্ষণ ও কর্মশালা',
+            alt: img2.alt || title
+          },
+          right: {
+            type: 'text',
+            text: paraForImg2
+          }
+        }
+      });
+    } else if (paraForImg2) {
+      page2Blocks.push({
+        id: generateBlockId(),
+        type: 'paragraph',
+        content: { text: paraForImg2, lead: false, align: 'justify' }
+      });
+    }
+
+    // Callout Quote: Take an inspirational sentence or next paragraph
+    const quotePara = remainingParagraphs[1] || 'সংকটের সময় ধৈর্য ধরে কাজ করা সবচেয়ে গুরুত্বপূর্ণ। একা সবকিছু করা সম্ভব নয়; সবাই মিলে দায়িত্ব ভাগ করে নিলে কঠিন কাজও অনেক সহজ হয়ে যায়।';
+    page2Blocks.push({
+      id: generateBlockId(),
+      type: 'quote',
+      content: {
+        text: quotePara.length > 200 ? quotePara.substring(0, 180) + '...' : quotePara,
+        author: 'ক্যাডেট দিনলিপি',
+        role: `${title} এর মূল উপলব্ধি`
+      }
+    });
+
+    // 3rd Image: Two-column layout with next paragraph
+    const img3 = normalizedImages[2];
+    const paraForImg3 = remainingParagraphs[2] || remainingParagraphs[3] || '';
+    if (img3) {
+      page2Blocks.push({
+        id: generateBlockId(),
+        type: 'two_column',
+        content: {
+          ratio: '50-50',
+          left: {
+            type: 'text',
+            text: paraForImg3
+          },
+          right: {
+            type: 'image',
+            url: img3.url,
+            caption: img3.caption || 'সনদ ও সম্মাননা অর্জন',
+            alt: img3.alt || title
+          }
+        }
+      });
+    } else if (paraForImg3) {
+      page2Blocks.push({
+        id: generateBlockId(),
+        type: 'paragraph',
+        content: { text: paraForImg3, lead: false, align: 'justify' }
+      });
+    }
+
+    // Concluding paragraphs
+    const concludingParas = remainingParagraphs.slice(3);
+    concludingParas.forEach(p => {
+      page2Blocks.push({
+        id: generateBlockId(),
+        type: 'paragraph',
+        content: { text: p, lead: false, align: 'justify' }
+      });
+    });
+
+    // Acknowledgement Block
+    page2Blocks.push({
+      id: generateBlockId(),
+      type: 'acknowledgement',
+      content: {
+        title: 'কৃতজ্ঞতা ও স্বীকৃতি',
+        contributor: author || 'অংশগ্রহণকারী ক্যাডেটবৃন্দ',
+        rank: 'ক্যাডেট দিনলিপি',
+        unit: 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (NSTU) বিএনসিসি প্লাটুন',
+        note: `${venue ? venue + ' এ অনুষ্ঠিত ' : ''}${title} সফলভাবে সম্পন্ন করার মাধ্যমে ক্যাডেটরা শারীরিক সক্ষমতা, মানসিক দৃঢ়তা এবং দলগত শৃঙ্খলার বাস্তব শিক্ষা অর্জন করে।`
+      }
+    });
+
+    pages.push({
+      id: generatePageId(),
+      title: '২য় পাতা: প্রশিক্ষণ ও মূল্যায়ন',
+      settings: {
+        backgroundColor: '#ffffff',
+        padding: 'standard',
+        showHeader: true,
+        showFooter: true,
+        showPageNumber: true
+      },
+      blocks: page2Blocks
+    });
+  }
+
+  return pages;
+}
+
 module.exports = {
   STARTER_TEMPLATES,
   generateBlockId,
-  generatePageId
+  generatePageId,
+  composeDynamicPdfPages
 };

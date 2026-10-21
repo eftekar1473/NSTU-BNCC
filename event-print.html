@@ -334,6 +334,76 @@
             document.getElementById('printTitleLabel').textContent = event.title;
             document.getElementById('backToDetailBtn').href = `event-detail.html?slug=${encodeURIComponent(event.slug)}`;
 
+            // Dynamic PDF Composer Fallback if compiled pages are missing
+            if (!Array.isArray(event.pages) || event.pages.length === 0) {
+              const title = event.title || 'ইভেন্ট দিনলিপি';
+              const subtitle = event.subtitle || event.short_description || 'বাস্তব অভিজ্ঞতা ও দিনলিপি';
+              const desc = event.description || event.short_description || '';
+              const images = (Array.isArray(event.images) ? event.images : []).map(img => {
+                if (typeof img === 'string') return { url: img, caption: '', alt: title };
+                return { url: img.url || '', caption: img.caption || '', alt: img.alt || title };
+              }).filter(img => img.url);
+
+              if (images.length === 0 && event.cover_image_url) {
+                images.push({ url: event.cover_image_url, caption: title, alt: title });
+              }
+
+              const paragraphs = desc.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+              const p1Blocks = [
+                { type: 'heading', content: { title, subtitle, level: 1, align: 'center' } },
+                { type: 'divider', content: { style: 'gold' } }
+              ];
+              if (images[0]) {
+                p1Blocks.push({ type: 'image', content: { url: images[0].url, caption: images[0].caption || 'প্রশিক্ষণ প্রাঙ্গণ ও ক্যাডেট সমাবেশ', alt: title, size: 'full', align: 'center' } });
+              }
+              const p1Count = Math.min(paragraphs.length, 4);
+              for (let i = 0; i < p1Count; i++) {
+                p1Blocks.push({ type: 'paragraph', content: { text: paragraphs[i], lead: i === 0, align: 'justify' } });
+              }
+              event.pages = [{ id: 'p1', title: '১ম পাতা', blocks: p1Blocks }];
+
+              const remaining = paragraphs.slice(p1Count);
+              if (remaining.length > 0 || images.length > 1) {
+                const p2Blocks = [
+                  { type: 'heading', content: { title: 'বাস্তব প্রশিক্ষণ ও মূল্যায়ন', subtitle: 'দক্ষতা অর্জন ও সনদপত্র প্রদান', level: 2, align: 'left' } }
+                ];
+                if (images[1]) {
+                  p2Blocks.push({
+                    type: 'two_column',
+                    content: {
+                      ratio: '50-50',
+                      left: { type: 'image', url: images[1].url, caption: images[1].caption || 'বাস্তব প্রশিক্ষণ পর্ব' },
+                      right: { type: 'text', text: remaining[0] || '' }
+                    }
+                  });
+                }
+                const quoteText = remaining[1] || 'সংকটের সময় ধৈর্য ধরে কাজ করা সবচেয়ে গুরুত্বপূর্ণ। একা সবকিছু করা সম্ভব নয়; সবাই মিলে দায়িত্ব ভাগ করে নিলে কঠিন কাজও অনেক সহজ হয়ে যায়।';
+                p2Blocks.push({ type: 'quote', content: { text: quoteText, author: 'ক্যাডেট দিনলিপি' } });
+                if (images[2]) {
+                  p2Blocks.push({
+                    type: 'two_column',
+                    content: {
+                      ratio: '50-50',
+                      left: { type: 'text', text: remaining[2] || remaining[3] || '' },
+                      right: { type: 'image', url: images[2].url, caption: images[2].caption || 'সম্মাননা ও সনদ অর্জন' }
+                    }
+                  });
+                }
+                const concluding = remaining.slice(3);
+                concluding.forEach(p => p2Blocks.push({ type: 'paragraph', content: { text: p, lead: false, align: 'justify' } }));
+                p2Blocks.push({
+                  type: 'acknowledgement',
+                  content: {
+                    title: 'কৃতজ্ঞতা',
+                    contributor: event.author || 'অংশগ্রহণকারী ক্যাডেটবৃন্দ',
+                    unit: 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (NSTU) বিএনসিসি প্লাটুন',
+                    note: `${event.venue ? event.venue + ' এ অনুষ্ঠিত ' : ''}${title} সফল সমাপ্তি।`
+                  }
+                });
+                event.pages.push({ id: 'p2', title: '২য় পাতা', blocks: p2Blocks });
+              }
+            }
+
             const pages = Array.isArray(event.pages) ? event.pages : [];
             document.getElementById('printPageCount').textContent = `${pages.length} পাতা`;
 

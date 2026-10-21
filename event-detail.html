@@ -236,7 +236,7 @@
 
       let currentEvent = null;
       let activePageIndex = 0;
-      let isContinuousView = false;
+      let isContinuousView = true; // Default to smooth continuous magazine / PDF view
 
       // Extract slug from URL search param (?slug=...) or path (/events/:slug)
       function getSlugFromUrl() {
@@ -247,7 +247,7 @@
         if (parts.length >= 2 && parts[0] === 'events' && !parts[1].endsWith('.html')) {
           return parts[1];
         }
-        return 'battalion-camp-2025'; // Default fallback to Battalion Camp
+        return 'disaster-management-training-2025'; // Default fallback
       }
 
       function escapeHtml(str) {
@@ -258,6 +258,157 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      // Dynamic PDF Composer Fallback (guarantees dynamic design even if backend only has description & images)
+      function clientComposePdfPages(event) {
+        const title = event.title || 'ইভেন্ট দিনলিপি';
+        const subtitle = event.subtitle || event.short_description || 'বাস্তব অভিজ্ঞতা, সচেতনতা ও জীবন রক্ষার কৌশল';
+        const desc = event.description || event.short_description || '';
+        const images = (Array.isArray(event.images) ? event.images : []).map(img => {
+          if (typeof img === 'string') return { url: img, caption: '', alt: title };
+          return { url: img.url || '', caption: img.caption || '', alt: img.alt || title };
+        }).filter(img => img.url);
+
+        if (images.length === 0 && event.cover_image_url) {
+          images.push({ url: event.cover_image_url, caption: title, alt: title });
+        }
+
+        const paragraphs = desc.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+        const pages = [];
+
+        // Page 1
+        const p1Blocks = [
+          {
+            id: 'b_c_h1',
+            type: 'heading',
+            content: { title, subtitle, level: 1, align: 'center' }
+          },
+          {
+            id: 'b_c_div1',
+            type: 'divider',
+            content: { style: 'gold', spacing: 'medium' }
+          }
+        ];
+
+        if (images[0]) {
+          p1Blocks.push({
+            id: 'b_c_img1',
+            type: 'image',
+            content: {
+              url: images[0].url,
+              caption: images[0].caption || 'প্রশিক্ষণ প্রাঙ্গণ ও অংশগ্রহণকারী ক্যাডেট সমাবেশ',
+              alt: images[0].alt || title,
+              size: 'full',
+              align: 'center'
+            }
+          });
+        }
+
+        const p1Count = Math.min(paragraphs.length, 4);
+        for (let i = 0; i < p1Count; i++) {
+          p1Blocks.push({
+            id: `b_c_p${i}`,
+            type: 'paragraph',
+            content: { text: paragraphs[i], lead: i === 0, align: 'justify' }
+          });
+        }
+
+        pages.push({
+          id: 'p_c_1',
+          title: '১ম পাতা: সূচনা ও প্রেক্ষাপট',
+          settings: { backgroundColor: '#ffffff', showHeader: true, showFooter: true, showPageNumber: true },
+          blocks: p1Blocks
+        });
+
+        // Page 2
+        const remaining = paragraphs.slice(p1Count);
+        if (remaining.length > 0 || images.length > 1) {
+          const p2Blocks = [
+            {
+              id: 'b_c_h2',
+              type: 'heading',
+              content: { title: 'বাস্তব প্রশিক্ষণ, দক্ষতা অর্জন ও মূল্যায়ন', subtitle: 'সামরিক ড্রিল, সংকট মোকাবিলা ও সনদপত্র অর্জন', level: 2, align: 'left' }
+            }
+          ];
+
+          if (images[1]) {
+            p2Blocks.push({
+              id: 'b_c_col1',
+              type: 'two_column',
+              content: {
+                ratio: '50-50',
+                left: { type: 'image', url: images[1].url, caption: images[1].caption || 'বাস্তব প্রশিক্ষণ ও কর্মশালা' },
+                right: { type: 'text', text: remaining[0] || '' }
+              }
+            });
+          } else if (remaining[0]) {
+            p2Blocks.push({
+              id: 'b_c_rem0',
+              type: 'paragraph',
+              content: { text: remaining[0], lead: false, align: 'justify' }
+            });
+          }
+
+          const quoteText = remaining[1] || 'সংকটের সময় ধৈর্য ধরে কাজ করা সবচেয়ে গুরুত্বপূর্ণ। একা সবকিছু করা সম্ভব নয়; সবাই মিলে দায়িত্ব ভাগ করে নিলে কঠিন কাজও অনেক সহজ হয়ে যায়।';
+          p2Blocks.push({
+            id: 'b_c_quote',
+            type: 'quote',
+            content: {
+              text: quoteText.length > 200 ? quoteText.substring(0, 180) + '...' : quoteText,
+              author: 'ক্যাডেট দিনলিপি',
+              role: `${title} এর মূল উপলব্ধি`
+            }
+          });
+
+          if (images[2]) {
+            p2Blocks.push({
+              id: 'b_c_col2',
+              type: 'two_column',
+              content: {
+                ratio: '50-50',
+                left: { type: 'text', text: remaining[2] || remaining[3] || '' },
+                right: { type: 'image', url: images[2].url, caption: images[2].caption || 'সনদ ও সম্মাননা অর্জন' }
+              }
+            });
+          } else if (remaining[2]) {
+            p2Blocks.push({
+              id: 'b_c_rem2',
+              type: 'paragraph',
+              content: { text: remaining[2], lead: false, align: 'justify' }
+            });
+          }
+
+          const concluding = remaining.slice(3);
+          concluding.forEach((p, idx) => {
+            p2Blocks.push({
+              id: `b_c_conc_${idx}`,
+              type: 'paragraph',
+              content: { text: p, lead: false, align: 'justify' }
+            });
+          });
+
+          p2Blocks.push({
+            id: 'b_c_ack',
+            type: 'acknowledgement',
+            content: {
+              title: 'কৃতজ্ঞতা ও স্বীকৃতি',
+              contributor: event.author || 'অংশগ্রহণকারী ক্যাডেটবৃন্দ',
+              rank: 'ক্যাডেট দিনলিপি',
+              unit: 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (NSTU) বিএনসিসি প্লাটুন',
+              note: `${event.venue ? event.venue + ' এ অনুষ্ঠিত ' : ''}${title} সফলভাবে সম্পন্ন করার মাধ্যমে ক্যাডেটরা শারীরিক সক্ষমতা, মানসিক দৃঢ়তা এবং দলগত শৃঙ্খলার বাস্তব শিক্ষা অর্জন করে।`
+            }
+          });
+
+          pages.push({
+            id: 'p_c_2',
+            title: '২য় পাতা: প্রশিক্ষণ ও মূল্যায়ন',
+            settings: { backgroundColor: '#ffffff', showHeader: true, showFooter: true, showPageNumber: true },
+            blocks: p2Blocks
+          });
+        }
+
+        return pages;
       }
 
       async function fetchEventData() {
@@ -301,6 +452,15 @@
         document.getElementById('eventDate').textContent = event.event_date || 'তারিখ নির্ধারিত হয়নি';
         document.getElementById('eventVenue').textContent = event.venue || 'NSTU Campus';
 
+        if (event.cover_image_url) {
+          const heroEl = document.querySelector('.event-detail-hero');
+          if (heroEl) {
+            heroEl.style.backgroundImage = `linear-gradient(rgba(7, 16, 30, 0.88), rgba(12, 26, 46, 0.96)), url('${event.cover_image_url}')`;
+            heroEl.style.backgroundSize = 'cover';
+            heroEl.style.backgroundPosition = 'center';
+          }
+        }
+
         if (event.author) {
           document.getElementById('eventAuthor').textContent = event.author;
           document.getElementById('eventAuthorWrapper').style.display = 'inline-flex';
@@ -308,7 +468,12 @@
           document.getElementById('eventAuthorWrapper').style.display = 'none';
         }
 
-        const pages = Array.isArray(event.pages) ? event.pages : [];
+        // Auto compose fallback if event has no compiled pages
+        if (!Array.isArray(event.pages) || event.pages.length === 0) {
+          event.pages = clientComposePdfPages(event);
+        }
+
+        const pages = event.pages;
         document.getElementById('eventPageCount').textContent = `${pages.length} পাতা`;
 
         // Check Admin preview & edit shortcut
@@ -341,6 +506,11 @@
           }
         });
 
+        // Set initial toggle button label based on default view mode
+        document.getElementById('viewModeToggleBtn').textContent = isContinuousView
+          ? '📄 পৃষ্ঠাভিত্তিক দেখুন (Single Page)'
+          : '📖 সকল পাতা একসাথে দেখুন (Continuous)';
+
         // Render Page Tabs
         renderPageTabs(pages);
         // Render Active Page Sheets
@@ -351,16 +521,25 @@
         const tabsContainer = document.getElementById('eventPageTabs');
         tabsContainer.innerHTML = pages.map((page, idx) => `
           <button type="button" class="event-page-tab-btn ${idx === activePageIndex ? 'is-active' : ''}" data-index="${idx}">
-            ${escapeHtml(page.title || `পাতা ${idx + 1}`)}
+            📄 ${escapeHtml(page.title || `পাতা ${idx + 1}`)}
           </button>
         `).join('');
 
         tabsContainer.querySelectorAll('.event-page-tab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            activePageIndex = parseInt(btn.dataset.index, 10);
-            isContinuousView = false;
-            updateTabStates();
-            renderPagesContent(currentEvent.pages);
+            const idx = parseInt(btn.dataset.index, 10);
+            activePageIndex = idx;
+
+            if (isContinuousView) {
+              const targetSheet = document.getElementById(`page-sheet-${idx}`);
+              if (targetSheet) {
+                targetSheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+              updateTabStates();
+            } else {
+              updateTabStates();
+              renderPagesContent(currentEvent.pages);
+            }
           });
         });
       }

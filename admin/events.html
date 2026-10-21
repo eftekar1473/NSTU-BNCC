@@ -141,46 +141,67 @@
 
   <!-- Create Event & Choose Starter Template Modal (FR-05) -->
   <div id="templateSelectModal" class="builder-modal-backdrop">
-    <div class="builder-modal-window" style="max-width: 800px;">
+    <div class="builder-modal-window" style="max-width: 720px;">
       <div class="builder-modal-header">
-        <h4 style="margin: 0; color: #ffffff;">Create New Event — Select Starter Template</h4>
+        <h4 style="margin: 0; color: #ffffff;">Create New Event (নতুন ইভেন্ট তৈরি করুন)</h4>
         <button type="button" id="closeTemplateModalBtn" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">✕</button>
       </div>
       <div class="builder-modal-body">
         <form id="createEventQuickForm">
           <div style="margin-bottom: 1.25rem;">
             <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
-              Event Title (Bengali or English) *
+              ইভেন্টের নাম / শিরোনাম (Event Title) *
             </label>
-            <input type="text" id="newEventTitleInput" class="builder-input" placeholder="e.g. ব্যাটালিয়ন ক্যাম্প – ২০২৫ অথবা Victory Day Guard of Honour" required>
+            <input type="text" id="newEventTitleInput" class="builder-input" placeholder="যেমন: পাঁচ দিনব্যাপী দুর্যোগ ব্যবস্থাপনা প্রশিক্ষণ – ২০২৫" required>
           </div>
 
-          <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
-            <div style="flex: 1;">
+          <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
               <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
-                Category *
+                ক্যাটাগরি (Category) *
               </label>
               <select id="newEventCategoryInput" class="builder-select">
+                <option value="Training">Training (প্রশিক্ষণ)</option>
                 <option value="Camp">Camp (ক্যাম্প)</option>
                 <option value="Ceremony">Ceremony (আনুষ্ঠানিকতা)</option>
-                <option value="Training">Training (প্রশিক্ষণ)</option>
                 <option value="Drill">Drill (প্যারেড ও ড্রিল)</option>
                 <option value="Social">Social / Volunteer (সমাজসেবা)</option>
               </select>
             </div>
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 200px;">
               <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
-                Event Date or Range
+                তারিখ বা সময়কাল (Event Date)
               </label>
-              <input type="text" id="newEventDateInput" class="builder-input" placeholder="e.g. ১০ – ১৬ জানুয়ারি ২০২৫">
+              <input type="text" id="newEventDateInput" class="builder-input" placeholder="যেমন: ১২ – ১৬ ফেব্রুয়ারি ২০২৫">
             </div>
           </div>
 
-          <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.75rem;">
-            Choose Starting Layout Template:
-          </label>
-          <div class="templates-grid" id="templatesGridContainer">
-            <!-- Populated via API -->
+          <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px;">
+              <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+                ভেন্যু / স্থান (Venue)
+              </label>
+              <input type="text" id="newEventVenueInput" class="builder-input" placeholder="যেমন: নোয়াখালী জেলা স্কুল, নোয়াখালী">
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+              <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+                ইভেন্ট ওয়ালপেপার / কভার ছবি (Wallpaper)
+              </label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="newEventCoverInput" class="builder-input" placeholder="e.g. uploads/disaster/disaster_cadets_group.jpg">
+                <input type="file" id="modalWallpaperFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <button type="button" class="btn-admin btn-admin-gold" style="white-space: nowrap; font-size: 0.8rem;" onclick="document.getElementById('modalWallpaperFileInput').click()">
+                  📷 Upload
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="display: block; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem;">
+              প্রাথমিক বিবরণ বা দিনলিপি (Description / Story)
+            </label>
+            <textarea id="newEventDescInput" class="builder-textarea" rows="4" placeholder="ইভেন্টের বিবরণ বা প্রতিবেদনের লেখা এখানে দিতে পারেন (পরে এডিটরেও পরিবর্তন করা যাবে)..."></textarea>
           </div>
 
           <input type="hidden" id="selectedTemplateKey" value="camp_diary">
@@ -189,7 +210,7 @@
       <div class="builder-modal-footer">
         <button type="button" class="btn-admin" id="cancelTemplateBtn">Cancel</button>
         <button type="button" class="btn-admin btn-admin-gold" id="confirmCreateEventBtn">
-          🚀 Launch Visual Builder →
+          🚀 Create &amp; Open Smart Editor →
         </button>
       </div>
     </div>
@@ -291,7 +312,8 @@
             }
 
             tbody.innerHTML = allEvents.map(item => {
-              const cover = item.cover_image_url || '../assets/media/nstu-bncc-hero-poster.webp';
+              const coverRaw = item.cover_image_url || 'assets/media/nstu-bncc-hero-poster.webp';
+              const cover = coverRaw.startsWith('http') ? coverRaw : (coverRaw.startsWith('/') ? coverRaw : `../${coverRaw}`);
               const statusClass = item.status === 'published' ? 'is-published' : (item.status === 'draft' ? 'is-draft' : 'is-unpublished');
               const statusText = item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Draft';
               const updatedStr = item.updated_at ? new Date(item.updated_at).toLocaleDateString() : 'N/A';
@@ -300,7 +322,7 @@
               return `
                 <tr>
                   <td>
-                    <img src="../${escapeHtml(cover)}" alt="" class="event-thumb" onerror="this.src='../assets/media/nstu-bncc-hero-poster.webp'">
+                    <img src="${escapeHtml(cover)}" alt="" class="event-thumb" onerror="this.src='../assets/media/nstu-bncc-hero-poster.webp'">
                   </td>
                   <td>
                     <strong style="color: #ffffff; font-size: 0.95rem;">${escapeHtml(item.title)}</strong>
@@ -312,7 +334,7 @@
                     </span>
                   </td>
                   <td>
-                    <span style="font-weight: 700; color: #facc15;">📖 ${item.page_count || 1}</span>
+                    <span style="font-weight: 700; color: #facc15;">📖 ${item.page_count || 1} পাতা</span>
                   </td>
                   <td>
                     <span class="builder-status-pill ${statusClass}">${statusText}</span>
@@ -321,10 +343,10 @@
                   <td><small style="color: #94a3b8;">${updatedStr}</small></td>
                   <td style="text-align: right; white-space: nowrap;">
                     <a href="event-builder.html?id=${item.id}" class="btn-admin btn-admin-gold" style="padding: 0.25rem 0.55rem; font-size: 0.78rem; text-decoration: none;">
-                      ✏️ Edit Layout
+                      ✏️ Edit Event
                     </a>
                     <a href="../event-detail.html?slug=${encodeURIComponent(item.slug)}" target="_blank" class="btn-admin" style="padding: 0.25rem 0.55rem; font-size: 0.78rem; text-decoration: none;">
-                      👁️ Preview
+                      🌐 Public View
                     </a>
                     <button type="button" class="btn-admin" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;" onclick="togglePublish(${item.id}, '${item.status === 'published' ? 'unpublished' : 'published'}')">
                       ${item.status === 'published' ? 'Unpublish' : 'Publish'}
@@ -404,12 +426,40 @@
       document.getElementById('closeTemplateModalBtn').addEventListener('click', closeModal);
       document.getElementById('cancelTemplateBtn').addEventListener('click', closeModal);
 
+      // Wallpaper file upload for modal
+      const modalFileInput = document.getElementById('modalWallpaperFileInput');
+      if (modalFileInput) {
+        modalFileInput.addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const formData = new FormData();
+          formData.append('image', file);
+          try {
+            const res = await fetch('/api/v1/admin/upload-image', {
+              method: 'POST',
+              headers: { 'Authorization': `Bearer ${getToken()}` },
+              body: formData
+            });
+            const json = await res.json();
+            if (res.ok && json.success && json.data) {
+              document.getElementById('newEventCoverInput').value = json.data.url;
+              alert('✔ Wallpaper uploaded successfully!');
+            }
+          } catch (err) {
+            alert('Upload failed: ' + err.message);
+          }
+        });
+      }
+
       // Confirm Create
       document.getElementById('confirmCreateEventBtn').addEventListener('click', async () => {
         const title = document.getElementById('newEventTitleInput').value.trim();
         const category = document.getElementById('newEventCategoryInput').value;
         const event_date = document.getElementById('newEventDateInput').value.trim();
-        const template_key = document.getElementById('selectedTemplateKey').value;
+        const venue = document.getElementById('newEventVenueInput').value.trim();
+        const cover_image_url = document.getElementById('newEventCoverInput').value.trim();
+        const description = document.getElementById('newEventDescInput').value.trim();
+        const template_key = document.getElementById('selectedTemplateKey').value || 'camp_diary';
 
         if (!title) {
           alert('Please enter an event title.');
@@ -428,6 +478,9 @@
               title,
               category,
               event_date,
+              venue,
+              cover_image_url,
+              description,
               template_key,
               status: 'draft'
             })

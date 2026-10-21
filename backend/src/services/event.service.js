@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const db = require('../config/db');
-const { STARTER_TEMPLATES, generateBlockId, generatePageId } = require('./templates.data');
+const { STARTER_TEMPLATES, generateBlockId, generatePageId, composeDynamicPdfPages } = require('./templates.data');
 
 const DATA_DIR = path.resolve(__dirname, '../../data');
 const STORE_FILE = path.join(DATA_DIR, 'events_store.json');
@@ -238,9 +238,24 @@ class EventService {
     }
 
     const template = STARTER_TEMPLATES[template_key] || STARTER_TEMPLATES.blank;
-    const initialPages = payload.pages && Array.isArray(payload.pages) && payload.pages.length > 0
-      ? payload.pages
-      : template.createPages(title.trim(), cover_image_url);
+    let initialPages = [];
+    if (payload.pages && Array.isArray(payload.pages) && payload.pages.length > 0) {
+      initialPages = payload.pages;
+    } else if (payload.description || (payload.images && payload.images.length > 0)) {
+      initialPages = composeDynamicPdfPages({
+        title: title.trim(),
+        subtitle: payload.subtitle || '',
+        cover_image_url: cover_image_url || (payload.images?.[0]?.url || payload.images?.[0] || ''),
+        description: payload.description || short_description || '',
+        images: payload.images || [],
+        author: payload.author || '',
+        venue: payload.venue || '',
+        event_date: payload.event_date || '',
+        category: payload.category || 'Training'
+      });
+    } else {
+      initialPages = template.createPages(title.trim(), cover_image_url);
+    }
 
     const maxId = this.events.reduce((max, e) => Math.max(max, e.id || 0), 0);
     const now = new Date().toISOString();
@@ -248,10 +263,13 @@ class EventService {
     const newEvent = {
       id: maxId + 1,
       title: title.trim(),
+      subtitle: (payload.subtitle || '').trim(),
       slug: finalSlug,
       event_date: (event_date || '').trim(),
       category: (category || 'Camp').trim(),
       short_description: (short_description || '').trim(),
+      description: payload.description || '',
+      images: Array.isArray(payload.images) ? payload.images : [],
       venue: (venue || '').trim(),
       cover_image_url: (cover_image_url || '').trim(),
       status: status === 'published' ? 'published' : 'draft',
@@ -295,6 +313,9 @@ class EventService {
     if (payload.event_date !== undefined) event.event_date = String(payload.event_date).trim();
     if (payload.category !== undefined) event.category = String(payload.category).trim();
     if (payload.short_description !== undefined) event.short_description = String(payload.short_description).trim();
+    if (payload.description !== undefined) event.description = String(payload.description);
+    if (payload.subtitle !== undefined) event.subtitle = String(payload.subtitle).trim();
+    if (Array.isArray(payload.images)) event.images = payload.images;
     if (payload.venue !== undefined) event.venue = String(payload.venue).trim();
     if (payload.cover_image_url !== undefined) event.cover_image_url = String(payload.cover_image_url).trim();
     if (payload.template_key !== undefined) event.template_key = String(payload.template_key).trim();
@@ -310,7 +331,20 @@ class EventService {
       }
     }
 
-    if (Array.isArray(payload.pages)) {
+    if (payload.auto_format === true || (!payload.pages && (payload.description !== undefined || payload.images !== undefined))) {
+      // Re-compose dynamic PDF layout
+      event.pages = composeDynamicPdfPages({
+        title: event.title,
+        subtitle: event.subtitle || '',
+        cover_image_url: event.cover_image_url,
+        description: event.description || event.short_description || '',
+        images: event.images || [],
+        author: event.author || '',
+        venue: event.venue || '',
+        event_date: event.event_date || '',
+        category: event.category || 'Training'
+      });
+    } else if (Array.isArray(payload.pages)) {
       // Validate pages structure
       event.pages = payload.pages.map((p, idx) => ({
         id: p.id || generatePageId(),
@@ -330,6 +364,31 @@ class EventService {
         })) : []
       }));
     }
+
+    event.updated_at = new Date().toISOString();
+    this.saveStore();
+    this.syncToPostgres(event);
+
+    return event;
+  }
+
+  autoFormatEvent(id, userEmail = 'admin') {
+    const event = this.getEventById(id);
+    if (!event) {
+      throw new Error(`Event with ID ${id} not found.`);
+    }
+
+    event.pages = composeDynamicPdfPages({
+      title: event.title,
+      subtitle: event.subtitle || '',
+      cover_image_url: event.cover_image_url,
+      description: event.description || event.short_description || '',
+      images: event.images || [],
+      author: event.author || '',
+      venue: event.venue || '',
+      event_date: event.event_date || '',
+      category: event.category || 'Training'
+    });
 
     event.updated_at = new Date().toISOString();
     this.saveStore();
