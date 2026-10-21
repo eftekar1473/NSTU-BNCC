@@ -164,6 +164,42 @@ class AchievementService {
     }
   }
 
+  async hydrateFromDatabase() {
+    if (!db.isPostgres()) return;
+    try {
+      const res = await db.query('SELECT * FROM achievements ORDER BY date DESC, id DESC');
+      if (res && res.rows && res.rows.length > 0) {
+        this.achievements = res.rows.map(r => ({
+          id: r.id,
+          award_name: r.award_name,
+          award_for: r.award_for,
+          recipient_name: r.recipient_name,
+          recipient_rank: r.recipient_rank,
+          camp_name: r.camp_name,
+          date: r.date ? (typeof r.date === 'string' ? r.date.split('T')[0] : new Date(r.date).toISOString().split('T')[0]) : '',
+          date_display: r.date_display || formatDateDisplay(r.date),
+          category: r.category || 'General',
+          awarded_by: r.awarded_by,
+          description: r.description,
+          image_url: r.image_url,
+          card_image_url: r.card_image_url,
+          status: r.status || 'published',
+          created_at: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+          updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString()
+        }));
+        this.saveStore();
+        console.log(`[AchievementService] Successfully hydrated ${this.achievements.length} achievements from PostgreSQL.`);
+      } else {
+        console.log('[AchievementService] PostgreSQL achievements table is empty. Seeding initial honors...');
+        for (const item of this.achievements) {
+          await this.syncToPostgres(item);
+        }
+      }
+    } catch (e) {
+      console.warn('[AchievementService Database Hydration Warning]:', e.message);
+    }
+  }
+
   async syncToPostgres(item) {
     if (!db.isPostgres()) return;
     try {

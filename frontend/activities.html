@@ -7,6 +7,199 @@
   <title>Activities — NSTU BNCC</title>
   <link rel="icon" type="image/png" href="assets/icons/bncc.png">
   <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    /* Activities Page Dedicated Styles */
+    .activities-hero {
+      padding: 4rem 0 2.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at top, rgba(16, 37, 66, 0.6) 0%, rgba(4, 9, 19, 0.95) 70%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      position: relative;
+    }
+    .activities-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: center;
+      margin: 2rem auto 0;
+      max-width: 820px;
+    }
+    .activity-search-box {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+    .activity-search-input {
+      width: 100%;
+      background: rgba(10, 20, 36, 0.85);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+      padding: 0.75rem 1.25rem 0.75rem 2.85rem;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .activity-search-input:focus {
+      border-color: var(--gold-400);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+      background: rgba(10, 20, 36, 0.98);
+    }
+    .activity-search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-400);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    /* Category Filter Pills */
+    .activity-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+    }
+    .activity-filter-pill {
+      background: rgba(10, 25, 47, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      padding: 0.45rem 1.1rem;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: capitalize;
+    }
+    .activity-filter-pill:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: rgba(212, 175, 55, 0.5);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .activity-filter-pill.is-active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.15) 100%);
+      border-color: var(--gold-400);
+      color: var(--gold-300);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Activity Card Styles */
+    .activity-card {
+      background: linear-gradient(165deg, rgba(13, 27, 49, 0.85) 0%, rgba(6, 14, 26, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      position: relative;
+    }
+    .activity-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+    .activity-card__media {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: #020a05;
+    }
+    .activity-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .activity-card:hover .activity-card__media img {
+      transform: scale(1.06);
+    }
+    .activity-card__badge-wrapper {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+    }
+    .activity-card__overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(6, 14, 26, 0.95) 0%, transparent 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .activity-card__body {
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .activity-card__title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .activity-card__excerpt {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+    .activity-card__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 0.85rem;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .activity-card__frequency {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .activity-card__branch {
+      color: var(--gold-400);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Category Badges */
+    .activity-cat-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      backdrop-filter: blur(4px);
+    }
+    .badge-ceremonial { background: rgba(212, 175, 55, 0.85); color: #040913; border: 1px solid #facc15; font-weight: 800; }
+    .badge-military   { background: rgba(34, 197, 94, 0.85); color: #040913; border: 1px solid #4ade80; font-weight: 800; }
+    .badge-camp       { background: rgba(239, 68, 68, 0.85); color: #ffffff; border: 1px solid #f87171; }
+    .badge-volunteer  { background: rgba(59, 130, 246, 0.85); color: #ffffff; border: 1px solid #93c5fd; }
+    .badge-health     { background: rgba(20, 184, 166, 0.85); color: #040913; border: 1px solid #2dd4bf; font-weight: 800; }
+    .badge-skill      { background: rgba(245, 158, 11, 0.85); color: #040913; border: 1px solid #fbbf24; font-weight: 800; }
+    .badge-general    { background: rgba(148, 163, 184, 0.85); color: #040913; border: 1px solid #e2e8f0; font-weight: 800; }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -41,10 +234,7 @@
           <li><a href="platoons.html" class="nav-link">Platoons</a></li>
           <li><a href="activities.html" class="nav-link active">Activities</a></li>
           <li><a href="events.html" class="nav-link">Events</a></li>
-          <!-- <li><a href="news.html" class="nav-link">News</a></li> -->
-          <!-- <li><a href="notices.html" class="nav-link">Notices</a></li> -->
           <li><a href="achievements.html" class="nav-link">Achievements</a></li>
-          <!-- <li><a href="gallery.html" class="nav-link">Gallery</a></li> -->
           <li><a href="contact.html" class="nav-link">Contact</a></li>
           <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
         </ul>
@@ -58,103 +248,146 @@
   </header>
 
   <main id="main-content">
-    <section class="section section--dark" style="padding: 3.5rem 0; text-align: center;">
+    <section class="activities-hero">
       <div class="container">
-        <span class="section-pretitle" style="color: var(--gold-400);">Cadet Training &amp; Service</span>
-        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Activities &amp; Programs</h1>
-        <p style="color: #cbd5e1; max-width: 600px; margin: 0 auto;">Military discipline, civic volunteerism, and leadership development across multiple domains.</p>
+        <span class="section-pretitle" style="color: var(--gold-400);">Cadet Training &amp; Regimental Service</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem; font-size: 2.25rem;">Activities &amp; Programs</h1>
+        <p style="color: #cbd5e1; max-width: 650px; margin: 0 auto; font-size: 1.05rem;">
+          Military precision, regimental discipline, civic volunteerism, and youth leadership across university life.
+        </p>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="activities-toolbar">
+          <div class="activity-search-box">
+            <span class="activity-search-icon">🔍</span>
+            <input type="text" id="activitySearchInput" class="activity-search-input" placeholder="Search activities by keyword or program...">
+          </div>
+          <div class="activity-pills-row" id="activitiesCategoryTabs">
+            <button type="button" class="activity-filter-pill is-active" data-category="all">All Activities</button>
+            <button type="button" class="activity-filter-pill" data-category="Ceremonial">Ceremonial</button>
+            <button type="button" class="activity-filter-pill" data-category="Military Training">Military Training</button>
+            <button type="button" class="activity-filter-pill" data-category="Regimental Camp">Regimental Camp</button>
+            <button type="button" class="activity-filter-pill" data-category="Volunteerism">Volunteerism</button>
+            <button type="button" class="activity-filter-pill" data-category="Health & Welfare">Health & Welfare</button>
+            <button type="button" class="activity-filter-pill" data-category="Skill Workshop">Skill Workshop</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" style="padding: 3rem 0 5rem;">
       <div class="container">
-        <div class="grid grid-3">
-          <!-- Activity 1 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/nstu-bncc-hero-poster.webp" alt="Weekly parade drill">
-              <span class="card__badge">Military Training</span>
+        <div class="grid grid-3" id="activitiesGrid">
+          <!-- Activity 1: Guard of Honor (Pre-seeded with user's example & uploaded image) -->
+          <article class="activity-card" data-category="Ceremonial">
+            <div class="activity-card__media">
+              <img src="uploads/activities/guard-of-honor.jpg" alt="Guard of honor" loading="lazy" onerror="this.src='assets/media/candidate_frame_1s.jpg'">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-ceremonial">Ceremonial</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Drill &amp; March-Past</h3>
-              <p class="card__excerpt">Regular squad and platoon drills instilling prompt obedience, synchronized coordination, uniform bearing, and smart regimental movement.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Frequency: Weekly</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">Guard of honor</h3>
+              <p class="activity-card__excerpt">Prestigious ceremonial presentation offered to the Chancellor, Vice Chancellor, Army dignitaries, and state visitors during university events.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: Special Occasions</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
 
-          <!-- Activity 2 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/candidate_frame_1s.jpg" alt="Guard of Honour">
-              <span class="card__badge">Ceremonial</span>
+          <!-- Activity 2: Drill & March-Past -->
+          <article class="activity-card" data-category="Military Training">
+            <div class="activity-card__media">
+              <img src="assets/media/nstu-bncc-hero-poster.webp" alt="Weekly parade drill" loading="lazy">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-military">Military Training</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Guard of Honour</h3>
-              <p class="card__excerpt">Prestigious ceremonial presentation offered to the Chancellor, Vice Chancellor, Army dignitaries, and state visitors during university events.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Status: Official Contingent</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">Drill &amp; March-Past</h3>
+              <p class="activity-card__excerpt">Regular squad and platoon drills instilling prompt obedience, synchronized coordination, uniform bearing, and smart regimental movement.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: Weekly</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
 
-          <!-- Activity 3 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/candidate_frame_5s.jpg" alt="Regimental Camp">
-              <span class="card__badge">Regimental Camp</span>
+          <!-- Activity 3: Annual Training Camps -->
+          <article class="activity-card" data-category="Regimental Camp">
+            <div class="activity-card__media">
+              <img src="assets/media/candidate_frame_5s.jpg" alt="Annual Training Camps" loading="lazy">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-camp">Regimental Camp</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Annual Training Camps (ATC)</h3>
-              <p class="card__excerpt">Residential 10-14 day camps where cadets undergo obstacle courses, night navigation, weapon training, tactical exercises, and cultural meets.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Frequency: Annual</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">Annual Training Camps (ATC)</h3>
+              <p class="activity-card__excerpt">Residential 10-14 day camps where cadets undergo obstacle courses, night navigation, weapon training, tactical exercises, and cultural meets.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: Annual</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
 
-          <!-- Activity 4 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/candidate_frame_10s.jpg" alt="Disaster relief">
-              <span class="card__badge">Volunteerism</span>
+          <!-- Activity 4: Disaster Response -->
+          <article class="activity-card" data-category="Volunteerism">
+            <div class="activity-card__media">
+              <img src="assets/media/candidate_frame_10s.jpg" alt="Disaster relief" loading="lazy">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-volunteer">Volunteerism</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Disaster Response &amp; Flood Relief</h3>
-              <p class="card__excerpt">Mobilizing emergency food, pure drinking water, and logistics relief to affected coastal communities across Noakhali and surrounding districts.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Role: First Responders</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">Disaster Response &amp; Flood Relief</h3>
+              <p class="activity-card__excerpt">Mobilizing emergency food, pure drinking water, and logistics relief to affected coastal communities across Noakhali and surrounding districts.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: As needed</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
 
-          <!-- Activity 5 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/candidate_frame_3s.jpg" alt="Blood donation drive">
-              <span class="card__badge">Health &amp; Welfare</span>
+          <!-- Activity 5: Blood Donation -->
+          <article class="activity-card" data-category="Health & Welfare">
+            <div class="activity-card__media">
+              <img src="assets/media/candidate_frame_3s.jpg" alt="Blood donation drive" loading="lazy">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-health">Health &amp; Welfare</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Voluntary Blood Donation</h3>
-              <p class="card__excerpt">Annual campus blood donation camps organized in partnership with national health societies, saving lives across hospital networks.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Frequency: Bi-annual</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">Voluntary Blood Donation</h3>
+              <p class="activity-card__excerpt">Annual campus blood donation camps organized in partnership with national health societies, saving lives across hospital networks.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: Bi-annual</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
 
-          <!-- Activity 6 -->
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/media/nstu-bncc-hero-poster.webp" alt="First aid training">
-              <span class="card__badge">Skill Workshop</span>
+          <!-- Activity 6: First Aid & Firefighting -->
+          <article class="activity-card" data-category="Skill Workshop">
+            <div class="activity-card__media">
+              <img src="assets/media/candidate_frame_1s.jpg" alt="First aid training" loading="lazy">
+              <div class="activity-card__badge-wrapper">
+                <span class="activity-cat-badge badge-skill">Skill Workshop</span>
+              </div>
+              <div class="activity-card__overlay"></div>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">First Aid &amp; Firefighting Training</h3>
-              <p class="card__excerpt">Practical training sessions in CPR, emergency casualty evacuation, triage, and fire suppression in collaboration with Bangladesh Fire Service.</p>
-              <div class="card__footer">
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Certified Modules</span>
+            <div class="activity-card__body">
+              <h3 class="activity-card__title">First Aid &amp; Firefighting Training</h3>
+              <p class="activity-card__excerpt">Practical training sessions in CPR, emergency casualty evacuation, triage, and fire suppression in collaboration with Bangladesh Fire Service.</p>
+              <div class="activity-card__footer">
+                <span class="activity-card__frequency">⏱️ Frequency: Quarterly</span>
+                <span class="activity-card__branch">NSTU BNCC</span>
               </div>
             </div>
           </article>
@@ -163,7 +396,7 @@
     </section>
   </main>
 
-    <!-- Professional Institutional Footer with Developer Profile Card -->
+  <!-- Professional Institutional Footer with Developer Profile Card -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
@@ -231,6 +464,7 @@
     </div>
   </footer>
 
+  <script src="assets/js/activities.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

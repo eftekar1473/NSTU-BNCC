@@ -98,7 +98,7 @@
   // 5. Connect to Dynamic Backend Site-Settings (FR-CMS-08 & 5.8)
   async function loadAdminHeroSettings() {
     try {
-      const response = await fetch('/api/v1/site-settings');
+      const response = await fetch('/api/v1/site-settings', { cache: 'no-store' });
       if (!response.ok) return;
       const data = await response.json();
       if (data && data.success && data.data) {

@@ -10,7 +10,16 @@ const db = require('../config/db');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
 const siteService = require('../services/site.service');
+const activityService = require('../services/activity.service');
 const { JWT_SECRET } = require('../config/security');
+
+// Ensure all public API responses are never cached by browsers/proxies so admin updates reflect instantly
+router.use((req, res, next) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  next();
+});
 
 // GET /api/v1/health
 router.get('/health', (req, res) => {
@@ -149,17 +158,47 @@ router.get('/events/:slug', (req, res) => {
   });
 });
 
-// GET /api/v1/activities
+// GET /api/v1/activities (Public regimental activity cards)
 router.get('/activities', (req, res) => {
+  const { category, search } = req.query;
+  const data = activityService.getAll({
+    category,
+    search,
+    status: 'published'
+  });
+
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.json({
     success: true,
-    data: [
-      { id: 1, title: 'Drill & March-Past', category: 'drill', frequency: 'Weekly' },
-      { id: 2, title: 'Guard of Honour', category: 'ceremony', frequency: 'Special Occasions' },
-      { id: 3, title: 'Annual Training Camps (ATC)', category: 'camp', frequency: 'Annual' },
-      { id: 4, title: 'Disaster Relief & Flood Outreach', category: 'volunteer', frequency: 'As needed' }
-    ]
+    count: data.length,
+    data,
+    meta: {
+      categories: activityService.getCategories()
+    }
   });
+});
+
+// GET /api/v1/activities/categories
+router.get('/activities/categories', (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.json({
+    success: true,
+    data: activityService.getCategories()
+  });
+});
+
+// GET /api/v1/activities/:id
+router.get('/activities/:id', (req, res) => {
+  const item = activityService.getById(req.params.id) || activityService.getBySlug(req.params.id);
+  if (!item || item.status !== 'published') {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Activity record not found.' }
+    });
+  }
+
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.json({ success: true, data: item });
 });
 
 // GET /api/v1/platoons

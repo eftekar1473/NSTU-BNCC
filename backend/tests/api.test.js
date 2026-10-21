@@ -387,6 +387,54 @@ async function runTests() {
       headers: { Authorization: `Bearer ${token}` }
     });
     assert(delAchieveRes.status === 200 && delAchieveRes.data.success, 'DELETE /api/v1/admin/achievements/:id deletes achievement');
+
+    // Test 20: Public Activities API
+    const activitiesRes = await makeRequest('/api/v1/activities');
+    assert(activitiesRes.status === 200 && Array.isArray(activitiesRes.data.data), 'GET /api/v1/activities returns list of activities');
+    const guardOfHonor = activitiesRes.data.data.find(a => a.title.toLowerCase().includes('guard of honor'));
+    assert(!!guardOfHonor && guardOfHonor.category === 'Ceremonial', 'Public activities contains "Guard of honor" in "Ceremonial" category');
+
+    // Test 21: Category Filtering
+    const ceremonialRes = await makeRequest('/api/v1/activities?category=Ceremonial');
+    assert(ceremonialRes.status === 200 && ceremonialRes.data.data.every(a => a.category.toLowerCase() === 'ceremonial'), 'GET /api/v1/activities?category=Ceremonial filters accurately');
+
+    // Test 22: Admin Activities CRUD
+    const newActRes = await makeRequest('/api/v1/admin/activities', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` }
+    }, {
+      title: 'Test Tactical Firing Exercise',
+      category: 'Military Training',
+      short_description: 'Annual firing simulation and marksmanship drill conducted under military supervision.',
+      wallpaper_url: 'uploads/activities/guard-of-honor.jpg',
+      frequency: 'Annual',
+      status: 'published'
+    });
+    assert(newActRes.status === 201 && newActRes.data.success, 'POST /api/v1/admin/activities creates new activity card');
+    const testActId = newActRes.data.data.id;
+
+    // Update activity
+    const updateActRes = await makeRequest(`/api/v1/admin/activities/${testActId}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` }
+    }, {
+      title: 'Updated Tactical Marksmanship Exercise'
+    });
+    assert(updateActRes.status === 200 && updateActRes.data.data.title === 'Updated Tactical Marksmanship Exercise', 'PUT /api/v1/admin/activities/:id updates activity');
+
+    // Toggle status
+    const toggleActRes = await makeRequest(`/api/v1/admin/activities/${testActId}/toggle`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    assert(toggleActRes.status === 200 && toggleActRes.data.data.status === 'draft', 'PATCH /api/v1/admin/activities/:id/toggle toggles status to draft');
+
+    // Delete test activity
+    const delActRes = await makeRequest(`/api/v1/admin/activities/${testActId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    assert(delActRes.status === 200 && delActRes.data.success, 'DELETE /api/v1/admin/activities/:id deletes activity');
   } catch (err) {
     console.error('Test execution error:', err);
     failed++;

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Cadet Rank Conferment Ceremony 2026",
+    "slug": "cadet-rank-conferment-2026",
+    "summary": "Senior cadets of Platoon-1 and Platoon-2 decorated with Section Commander badges.",
+    "body": "In a dignified regimental ceremony held at the university parade ground, senior cadets of Platoon-1 and Platoon-2 were decorated with Cadet Sergeant and Cadet Corporal badges in recognition of exceptional drill performance.",
+    "category": "promotion",
+    "status": "published",
+    "published_at": "2026-10-10"
+  },
+  {
+    "id": 2,
+    "title": "Small Arms Firing & Safety Workshop",
+    "slug": "firing-safety-workshop-2026",
+    "summary": "Cadets received specialized simulator and range firing instruction covering firearm safety protocols.",
+    "body": "Cadets received specialized simulator and range firing instruction covering firearm safety protocols, weapon disassembly, breathing control, and target precision under qualified military instructors.",
+    "category": "training",
+    "status": "published",
+    "published_at": "2026-09-28"
+  },
+  {
+    "id": 3,
+    "title": "Campus-Wide Anti-Drug Awareness Rally",
+    "slug": "anti-drug-rally-2026",
+    "summary": "Cadets lead university-wide youth awareness campaign advocating clean campus environments.",
+    "body": "Under the banner of Knowledge, Discipline & Volunteerism, NSTU BNCC mobilized over two hundred university students for an awareness seminar emphasizing youth health and positive community leadership.",
+    "category": "social",
+    "status": "published",
+    "published_at": "2026-09-05"
+  }
+]

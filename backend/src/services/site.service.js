@@ -141,6 +141,34 @@ class SiteService {
     return s.hero;
   }
 
+  async hydrateFromDatabase() {
+    if (!db.isPostgres()) return;
+    try {
+      const res = await db.query('SELECT setting_key, setting_value FROM site_settings');
+      if (res && res.rows && res.rows.length > 0) {
+        const s = getSettings();
+        for (const row of res.rows) {
+          try {
+            const parsed = typeof row.setting_value === 'string' ? JSON.parse(row.setting_value) : row.setting_value;
+            if (s[row.setting_key]) {
+              s[row.setting_key] = { ...s[row.setting_key], ...parsed };
+            }
+          } catch (e) {}
+        }
+        cachedSettings = s;
+        saveSettingsToDisk(s);
+        console.log('[SiteService] Successfully hydrated site settings from PostgreSQL.');
+      } else {
+        const s = getSettings();
+        for (const [k, v] of Object.entries(s)) {
+          await syncToPostgres(k, v);
+        }
+      }
+    } catch (e) {
+      console.warn('[SiteService Database Hydration Warning]:', e.message);
+    }
+  }
+
   async updateHeroSettings(updates) {
     const s = getSettings();
     const allowed = [

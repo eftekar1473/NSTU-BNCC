@@ -6,7 +6,14 @@
 
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
+const fs = require('fs');
+const path = require('path');
 require('dotenv').config();
+
+const DATA_DIR = path.resolve(__dirname, '../../data');
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
 
 let pool = null;
 let isPostgresAvailable = false;
@@ -263,6 +270,60 @@ const inMemoryStore = {
   ]
 };
 
+// Helper to safely load JSON store from disk
+function loadDiskStore(filename, fallback) {
+  try {
+    const filePath = path.join(DATA_DIR, filename);
+    if (fs.existsSync(filePath)) {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      return JSON.parse(content);
+    }
+  } catch (err) {
+    console.warn(`[DB Store] Warning reading ${filename}:`, err.message);
+  }
+  return fallback;
+}
+
+// Helper to safely save JSON store to disk
+function saveDiskStore(filename, data) {
+  try {
+    const filePath = path.join(DATA_DIR, filename);
+    const tmpPath = `${filePath}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    console.error(`[DB Store] Failed writing ${filename}:`, err.message);
+  }
+}
+
+// Hydrate from disk stores if available
+const savedBatches = loadDiskStore('platoons_store.json', null);
+if (savedBatches && Array.isArray(savedBatches)) {
+  inMemoryStore.platoon_batches = savedBatches;
+}
+
+const savedNews = loadDiskStore('news_store.json', null);
+if (savedNews && Array.isArray(savedNews)) {
+  inMemoryStore.news = savedNews;
+}
+
+const savedNotices = loadDiskStore('notices_store.json', null);
+if (savedNotices && Array.isArray(savedNotices)) {
+  inMemoryStore.notices = savedNotices;
+}
+
+const savedContact = loadDiskStore('contact_messages.json', null);
+if (savedContact && Array.isArray(savedContact)) {
+  inMemoryStore.contact_messages = savedContact;
+}
+
+function persistStore() {
+  saveDiskStore('platoons_store.json', inMemoryStore.platoon_batches);
+  saveDiskStore('news_store.json', inMemoryStore.news);
+  saveDiskStore('notices_store.json', inMemoryStore.notices);
+  saveDiskStore('contact_messages.json', inMemoryStore.contact_messages);
+}
+
 try {
   pool = new Pool({
     connectionString: process.env.DATABASE_URL,
@@ -291,5 +352,6 @@ module.exports = {
     return { rows: [], rowCount: 0 };
   },
   getStore: () => inMemoryStore,
+  persistStore,
   isPostgres: () => isPostgresAvailable
 };

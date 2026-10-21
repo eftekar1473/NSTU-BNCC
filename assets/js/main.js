@@ -398,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5.1 Dynamic News Loader (news.html)
   const newsGrid = document.getElementById('newsGrid');
   if (newsGrid) {
-    fetch('/api/v1/news')
+    fetch('/api/v1/news', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5.2 Dynamic Notices Loader (notices.html)
   const noticesContainer = document.getElementById('noticesListContainer') || document.querySelector('.notice-list');
   if (noticesContainer && (window.location.pathname.includes('notices.html') || document.getElementById('noticesListContainer'))) {
-    fetch('/api/v1/notices')
+    fetch('/api/v1/notices', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
@@ -487,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const upcomingEventsGrid = document.getElementById('upcomingEventsGrid');
 
   if (dynamicEventsGrid || upcomingEventsGrid) {
-    fetch('/api/v1/events')
+    fetch('/api/v1/events', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
@@ -599,9 +599,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeDispatchesGrid = document.getElementById('homeDispatchesGrid');
   if (homeDispatchesGrid) {
     Promise.all([
-      fetch('/api/v1/notices').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/api/v1/news').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/api/v1/events').then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch('/api/v1/notices', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/v1/news', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/v1/events', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]).then(([noticesData, newsData, eventsData]) => {
       const cards = [];
 
@@ -656,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5.5 Dynamic Platoon Section Synchronization (index.html)
   const homePlatoonsSection = document.getElementById('homePlatoonsSection');
   if (homePlatoonsSection) {
-    fetch('/api/v1/platoons')
+    fetch('/api/v1/platoons', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.success && data.data) {
@@ -695,7 +695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5.6 About Page Leadership & Spirit Section Synchronization (about.html)
   if (document.getElementById('officerDgImg') || document.getElementById('spiritReliefImg')) {
-    fetch('/api/v1/about-settings')
+    fetch('/api/v1/about-settings', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.success && data.data) {
@@ -753,7 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5.7 Footer Developer Profile Synchronization
   if (document.getElementById('footerDevImg')) {
-    fetch('/api/v1/developer-settings')
+    fetch('/api/v1/developer-settings', { cache: 'no-store' })
       .then(res => res.ok ? res.json() : null)
       .then(data => {
         if (data && data.success && data.data) {

@@ -51,6 +51,14 @@ app.get('/admin/achievements', (req, res) => {
   res.sendFile(path.join(rootPath, 'admin/achievements.html'));
 });
 
+app.get('/activities', (req, res) => {
+  res.sendFile(path.join(rootPath, 'activities.html'));
+});
+
+app.get('/admin/activities', (req, res) => {
+  res.sendFile(path.join(rootPath, 'admin/activities.html'));
+});
+
 app.get('/admin/events', (req, res) => {
   res.sendFile(path.join(rootPath, 'admin/events.html'));
 });

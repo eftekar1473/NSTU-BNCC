@@ -11,6 +11,7 @@ const upload = require('../middleware/upload');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
 const siteService = require('../services/site.service');
+const activityService = require('../services/activity.service');
 
 // Apply verifyToken to all admin routes
 router.use(verifyToken);
@@ -189,6 +190,7 @@ router.post('/batches', async (req, res) => {
     : buildDefaultBatchStructure(batchId, name, academicSession);
 
   store.platoon_batches.push(newBatch);
+  db.persistStore();
 
   if (db.isPostgres()) {
     try {
@@ -245,6 +247,7 @@ router.put('/batches/:id', async (req, res) => {
   }
 
   store.platoon_batches[index] = { ...store.platoon_batches[index], ...req.body, id: req.params.id };
+  db.persistStore();
 
   if (db.isPostgres()) {
     try {
@@ -279,6 +282,7 @@ router.delete('/batches/:id', async (req, res) => {
   }
 
   const removed = store.platoon_batches.splice(index, 1)[0];
+  db.persistStore();
 
   if (db.isPostgres()) {
     try {
@@ -327,6 +331,7 @@ router.post('/news', (req, res) => {
   };
 
   store.news.push(newArticle);
+  db.persistStore();
 
   res.status(201).json({
     success: true,
@@ -349,6 +354,7 @@ router.delete('/news/:id', (req, res) => {
   }
 
   store.news.splice(idx, 1);
+  db.persistStore();
   res.json({
     success: true,
     message: 'Article deleted successfully.'
@@ -380,6 +386,7 @@ router.post('/notices', (req, res) => {
   };
 
   store.notices.push(newNotice);
+  db.persistStore();
 
   res.status(201).json({
     success: true,
@@ -402,6 +409,7 @@ router.delete('/notices/:id', (req, res) => {
   }
 
   store.notices.splice(idx, 1);
+  db.persistStore();
   res.json({
     success: true,
     message: 'Notice deleted successfully.'
@@ -834,6 +842,210 @@ router.post('/achievements/upload', upload.single('image'), (req, res) => {
       url: relativePath,
       filename: req.file.filename,
       size: req.file.size
+    }
+  });
+});
+
+// --- Activities & Programs Management Endpoints ---
+
+// GET /api/v1/admin/activities
+router.get('/activities', (req, res) => {
+  const { search, category, status } = req.query;
+  const list = activityService.getAll({
+    search,
+    category,
+    status: status || 'all'
+  });
+  res.json({
+    success: true,
+    count: list.length,
+    data: list,
+    meta: {
+      categories: activityService.getCategories()
+    }
+  });
+});
+
+// GET /api/v1/admin/activities/categories
+router.get('/activities/categories', (req, res) => {
+  res.json({
+    success: true,
+    data: activityService.getCategories()
+  });
+});
+
+// GET /api/v1/admin/activities/:id
+router.get('/activities/:id', (req, res) => {
+  const item = activityService.getById(req.params.id);
+  if (!item) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Activity record not found.' }
+    });
+  }
+  res.json({ success: true, data: item });
+});
+
+// POST /api/v1/admin/activities
+router.post('/activities', (req, res) => {
+  const {
+    title,
+    category,
+    short_description,
+    description,
+    wallpaper_url,
+    image_url,
+    badge,
+    frequency,
+    status,
+    order_index
+  } = req.body;
+
+  if (!title || !title.trim()) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Activity Title is mandatory.' }
+    });
+  }
+  if (!category || !category.trim()) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'VALIDATION_ERROR', message: 'Category is mandatory.' }
+    });
+  }
+
+  try {
+    const created = activityService.create({
+      title,
+      category,
+      short_description: short_description || description || '',
+      wallpaper_url: wallpaper_url || image_url || 'assets/media/nstu-bncc-hero-poster.webp',
+      badge,
+      frequency,
+      status,
+      order_index
+    });
+
+    const store = db.getStore();
+    store.audit_logs.push({
+      id: store.audit_logs.length + 1,
+      actor: req.user?.email || 'admin',
+      action: 'CREATE_ACTIVITY',
+      entity_type: 'activity',
+      entity_id: String(created.id),
+      details: `Added activity: ${created.title} (${created.category})`,
+      created_at: new Date().toISOString()
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Activity created and published successfully.',
+      data: created
+    });
+  } catch (err) {
+    res.status(400).json({
+      success: false,
+      error: { code: 'ACTIVITY_CREATE_FAILED', message: err.message }
+    });
+  }
+});
+
+// PUT /api/v1/admin/activities/:id
+router.put('/activities/:id', (req, res) => {
+  const updated = activityService.update(req.params.id, req.body);
+  if (!updated) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Activity record not found.' }
+    });
+  }
+
+  const store = db.getStore();
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user?.email || 'admin',
+    action: 'UPDATE_ACTIVITY',
+    entity_type: 'activity',
+    entity_id: String(updated.id),
+    details: `Updated activity: ${updated.title}`,
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    success: true,
+    message: 'Activity updated successfully.',
+    data: updated
+  });
+});
+
+// PATCH /api/v1/admin/activities/:id/toggle
+router.patch('/activities/:id/toggle', (req, res) => {
+  const current = activityService.getById(req.params.id);
+  if (!current) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Activity record not found.' }
+    });
+  }
+
+  const nextStatus = current.status === 'published' ? 'draft' : 'published';
+  const updated = activityService.update(req.params.id, { status: nextStatus });
+
+  res.json({
+    success: true,
+    message: `Activity marked as ${nextStatus}.`,
+    data: updated
+  });
+});
+
+// DELETE /api/v1/admin/activities/:id
+router.delete('/activities/:id', (req, res) => {
+  const ok = activityService.delete(req.params.id);
+  if (!ok) {
+    return res.status(404).json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: 'Activity record not found.' }
+    });
+  }
+
+  const store = db.getStore();
+  store.audit_logs.push({
+    id: store.audit_logs.length + 1,
+    actor: req.user?.email || 'admin',
+    action: 'DELETE_ACTIVITY',
+    entity_type: 'activity',
+    entity_id: String(req.params.id),
+    details: `Deleted activity #${req.params.id}`,
+    created_at: new Date().toISOString()
+  });
+
+  res.json({
+    success: true,
+    message: 'Activity record removed successfully.'
+  });
+});
+
+// POST /api/v1/admin/activities/upload
+router.post('/activities/upload', upload.single('wallpaper'), (req, res) => {
+  const file = req.file;
+  if (!file) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'FILE_MISSING', message: 'No wallpaper file uploaded.' }
+    });
+  }
+
+  upload.syncUploadedFile(file.filename);
+  const relativePath = `uploads/${file.filename}`;
+
+  res.status(201).json({
+    success: true,
+    message: 'Wallpaper uploaded successfully.',
+    data: {
+      url: relativePath,
+      path: relativePath,
+      filename: file.filename,
+      size: file.size
     }
   });
 });

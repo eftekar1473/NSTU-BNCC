@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activities &amp; Programs Manager — NSTU BNCC Admin</title>
+  <link rel="icon" type="image/png" href="../assets/icons/bncc.png">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <style>
+    .admin-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      background: rgba(10, 25, 47, 0.6);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-filter-input, .admin-filter-select {
+      background: rgba(4, 9, 19, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.85rem;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .admin-filter-input {
+      flex: 2;
+      min-width: 220px;
+    }
+    .admin-filter-select {
+      flex: 1;
+      min-width: 160px;
+    }
+    .activity-table-thumb {
+      width: 64px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #020a05;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      display: block;
+    }
+    .activity-cat-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    .badge-ceremonial { background: rgba(212, 175, 55, 0.2); color: #facc15; border: 1px solid rgba(212, 175, 55, 0.4); }
+    .badge-military   { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-camp       { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-volunteer  { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-health     { background: rgba(20, 184, 166, 0.2); color: #2dd4bf; border: 1px solid rgba(20, 184, 166, 0.4); }
+    .badge-skill      { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-general    { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+    }
+    .status-published { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status-draft { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .btn-icon {
+      background: transparent;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0.35rem;
+      border-radius: 4px;
+      transition: background 0.15s ease;
+    }
+    .btn-icon:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .btn-icon--danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    /* Modal styling */
+    .admin-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    .admin-modal.is-active {
+      display: flex;
+    }
+    .admin-modal-card {
+      background: #0a1122;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 960px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+    .admin-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(4, 9, 19, 0.7);
+    }
+    .admin-modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    .admin-modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      background: rgba(4, 9, 19, 0.7);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 860px) {
+      .modal-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+    .form-group .form-control {
+      width: 100%;
+      background: rgba(4, 9, 19, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.55rem 0.75rem;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+    .form-group .form-control:focus {
+      outline: none;
+      border-color: var(--admin-gold, #facc15);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+    .upload-zone {
+      border: 2px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      background: rgba(4, 9, 19, 0.5);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 0.5rem;
+    }
+    .upload-zone:hover {
+      border-color: var(--admin-gold, #facc15);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    /* Live Card Preview */
+    .preview-card-wrapper {
+      background: #040913;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .preview-card-media {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: #020a05;
+    }
+    .preview-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-card-body {
+      padding: 1.25rem;
+    }
+    .preview-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .preview-card-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .preview-card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 0.75rem;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__header">
+      <img src="../assets/images/bncc.png" alt="NSTU BNCC Logo" width="36" height="36">
+      <div>
+        <div style="font-weight: 800; font-size: 1rem; color: #fff;">NSTU BNCC</div>
+        <small style="color: var(--admin-gold); text-transform: uppercase; font-size: 0.7rem;">Admin Console</small>
+      </div>
+    </div>
+    <nav class="admin-sidebar__nav">
+      <a href="index.html" class="admin-nav-item">📊 Overview</a>
+      <a href="platoons.html" class="admin-nav-item">🎖️ Platoons &amp; Batches</a>
+      <a href="activities.html" class="admin-nav-item active">🎯 Activities &amp; Programs</a>
+      <a href="news.html" class="admin-nav-item">📰 News Management</a>
+      <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
+      <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
+      <a href="achievements.html" class="admin-nav-item">🏆 Achievements</a>
+      <a href="gallery.html" class="admin-nav-item">🖼️ Gallery &amp; Albums</a>
+      <a href="settings.html" class="admin-nav-item">🎬 Hero Media Settings</a>
+      <a href="contact-messages.html" class="admin-nav-item">✉️ Inquiries Inbox</a>
+      <a href="users.html" class="admin-nav-item">👥 Users &amp; Audit Logs</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <a href="../activities.html" target="_blank" style="color: #94a3b8; text-decoration: none;">🌐 View Public Activities ↗</a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">Activities &amp; Programs Manager</div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-gold" onclick="AdminActivities.openCreateModal()">
+          ➕ Add New Activity Card
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- Stat Cards -->
+      <div class="admin-stat-grid">
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Total Activities</span>
+          <div class="admin-stat-value" id="adminTotalCount">0</div>
+          <span class="admin-stat-desc">All configured program cards</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Published Live</span>
+          <div class="admin-stat-value" id="adminPublishedCount">0</div>
+          <span class="admin-stat-desc">Visible on public site</span>
+        </div>
+
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Active Categories</span>
+          <div class="admin-stat-value" id="adminCategoriesCount">0</div>
+          <span class="admin-stat-desc">Ceremonial, Drill, Camp, etc.</span>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="admin-filter-bar">
+        <input type="text" id="searchActivities" class="admin-filter-input" placeholder="🔍 Search activities by title, description, category...">
+        <select id="filterCategory" class="admin-filter-select">
+          <option value="">All Categories</option>
+        </select>
+        <select id="filterStatus" class="admin-filter-select">
+          <option value="all">All Statuses</option>
+          <option value="published">Published Only</option>
+          <option value="draft">Drafts Only</option>
+        </select>
+      </div>
+
+      <!-- Activities Table -->
+      <div class="admin-card">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Wallpaper</th>
+                <th>Activity Title &amp; Category</th>
+                <th>Short Description</th>
+                <th style="text-align: center;">Status</th>
+                <th style="text-align: center;">Order</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
+                  Loading activities from server...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Activity Modal -->
+  <div class="admin-modal" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="admin-modal-card">
+      <div class="admin-modal-header">
+        <div style="font-weight: 700; font-size: 1.1rem; color: #fff;" id="modalTitle">Add New Activity Card</div>
+        <button type="button" class="btn-icon" onclick="AdminActivities.closeModal()" style="color: #94a3b8; font-size: 1.25rem;">✕</button>
+      </div>
+
+      <form id="activityForm">
+        <div class="admin-modal-body">
+          <input type="hidden" id="activityId">
+
+          <div class="modal-grid">
+            <!-- Left Column: Form Fields -->
+            <div>
+              <div class="form-group">
+                <label for="activityTitle">Activity Title *</label>
+                <input type="text" id="activityTitle" class="form-control" placeholder="e.g. Guard of honor" required>
+              </div>
+
+              <div class="form-group">
+                <label for="activityCategory">Category *</label>
+                <input type="text" id="activityCategory" list="categoryDatalist" class="form-control" placeholder="e.g. Ceremonial" required>
+                <datalist id="categoryDatalist">
+                  <option value="Ceremonial">
+                  <option value="Military Training">
+                  <option value="Regimental Camp">
+                  <option value="Volunteerism">
+                  <option value="Health & Welfare">
+                  <option value="Skill Workshop">
+                </datalist>
+                <small style="color: #94a3b8; font-size: 0.75rem; margin-top: 3px; display: block;">Select from suggestions or enter custom category</small>
+              </div>
+
+              <div class="form-group">
+                <label for="activityDescription">Short Description *</label>
+                <textarea id="activityDescription" class="form-control" rows="3" placeholder="Brief summary of this activity or service..." required></textarea>
+                <small style="color: #94a3b8; font-size: 0.75rem;">Clear 1–2 sentence overview for the card.</small>
+              </div>
+
+              <!-- Wallpaper Uploader -->
+              <div class="form-group">
+                <label>Activity Wallpaper Image</label>
+                <div class="upload-zone" onclick="document.getElementById('wallpaperFileInput').click()">
+                  <div style="font-size: 1.75rem; margin-bottom: 0.25rem;">📷</div>
+                  <strong style="color: var(--admin-gold); font-size: 0.9rem;">Click to Upload Wallpaper</strong>
+                  <div style="color: #94a3b8; font-size: 0.78rem;">Supports JPG, PNG, WEBP (Max 25MB)</div>
+                  <input type="file" id="wallpaperFileInput" accept="image/*">
+                </div>
+                <div id="uploadStatusText" style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 0.4rem;"></div>
+                <input type="text" id="activityWallpaperUrl" class="form-control" placeholder="uploads/activities/guard-of-honor.jpg" style="font-size: 0.82rem;">
+              </div>
+
+              <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                  <label for="activityFrequency">Frequency / Tag</label>
+                  <input type="text" id="activityFrequency" class="form-control" placeholder="e.g. Special Occasions, Weekly">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label for="activityBadge">Custom Badge Text</label>
+                  <input type="text" id="activityBadge" class="form-control" placeholder="e.g. Official Contingent">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                  <label for="activityOrder">Display Order</label>
+                  <input type="number" id="activityOrder" class="form-control" value="1" min="1">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label for="activityStatus">Publish Status</label>
+                  <select id="activityStatus" class="form-control">
+                    <option value="published">Published (Live)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Card Preview -->
+            <div>
+              <div style="font-weight: 700; color: var(--admin-gold); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+                👁️ Live Card Preview
+              </div>
+              <div class="preview-card-wrapper">
+                <div class="preview-card-media">
+                  <img id="previewCardImg" src="../uploads/activities/guard-of-honor.jpg" alt="Wallpaper Preview" onerror="this.src='../assets/images/bncc.png'">
+                  <div style="position: absolute; top: 12px; left: 12px;">
+                    <span id="previewCardCategory" class="activity-cat-badge badge-ceremonial">Ceremonial</span>
+                  </div>
+                </div>
+                <div class="preview-card-body">
+                  <h3 id="previewCardTitle" class="preview-card-title">Guard of honor</h3>
+                  <p id="previewCardDesc" class="preview-card-desc">
+                    Prestigious ceremonial presentation offered to the Chancellor, Vice Chancellor, Army dignitaries, and state visitors during university events.
+                  </p>
+                  <div class="preview-card-footer">
+                    <span id="previewCardFrequency">Frequency: Special Occasions</span>
+                    <span style="color: var(--admin-gold);">NSTU BNCC</span>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 1rem; padding: 0.85rem; background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px;">
+                <small style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.4; display: block;">
+                  💡 <strong>Tip:</strong> Changes saved here are persisted on the backend and immediately updated on the public Activities page!
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-admin btn-admin-outline" onclick="AdminActivities.closeModal()">Cancel</button>
+          <button type="submit" class="btn-admin btn-admin-gold" id="saveActivityBtn">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/admin-activities.js"></script>
+</body>
+</html>

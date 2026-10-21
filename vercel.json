@@ -37,6 +37,14 @@
     {
       "source": "/admin/achievements",
       "destination": "/admin/achievements.html"
+    },
+    {
+      "source": "/activities",
+      "destination": "/activities.html"
+    },
+    {
+      "source": "/admin/activities",
+      "destination": "/admin/activities.html"
     }
   ]
 }

@@ -88,6 +88,44 @@ class EventService {
     }
   }
 
+  async hydrateFromDatabase() {
+    if (!db.isPostgres()) return;
+    try {
+      const res = await db.query('SELECT * FROM event_articles ORDER BY id ASC');
+      if (res && res.rows && res.rows.length > 0) {
+        this.events = res.rows.map(r => ({
+          id: r.id,
+          title: r.title,
+          slug: r.slug,
+          event_date: r.event_date,
+          category: r.category,
+          short_description: r.short_description,
+          venue: r.venue,
+          cover_image_url: r.cover_image_url,
+          status: r.status,
+          template_key: r.template_key,
+          author: r.author,
+          seo_title: r.seo_title,
+          seo_description: r.seo_description,
+          pages: typeof r.pages === 'string' ? JSON.parse(r.pages) : (r.pages || []),
+          created_at: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+          updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
+          published_at: r.published_at ? new Date(r.published_at).toISOString() : new Date().toISOString(),
+          created_by: r.author || 'Platoon Commander'
+        }));
+        this.saveStore();
+        console.log(`[EventService] Successfully hydrated ${this.events.length} events from PostgreSQL.`);
+      } else {
+        console.log('[EventService] PostgreSQL events table is empty. Seeding initial event...');
+        for (const ev of this.events) {
+          await this.syncToPostgres(ev);
+        }
+      }
+    } catch (e) {
+      console.warn('[EventService Database Hydration Warning]:', e.message);
+    }
+  }
+
   async syncToPostgres(event) {
     if (!db.isPostgres()) return;
     try {

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Annual Training Camp (ATC) Schedule & Briefing Guidelines",
+    "slug": "atc-camp-schedule-2026",
+    "description": "Mandatory documentation and medical clearance submission for all participating cadets.",
+    "ref_no": "BNCC/NSTU/2026/08",
+    "status": "published",
+    "published_at": "2026-10-14"
+  },
+  {
+    "id": 2,
+    "title": "Guard of Honour Drill Session for University Convocation",
+    "slug": "guard-of-honour-convocation-2026",
+    "description": "Special evening rehearsals scheduled on Central Field.",
+    "ref_no": "BNCC/NSTU/2026/07",
+    "status": "published",
+    "published_at": "2026-10-08"
+  }
+]

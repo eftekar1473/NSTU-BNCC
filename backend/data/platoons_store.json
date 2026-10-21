@@ -1,0 +1,866 @@
+[
+  {
+    "id": "batch-1",
+    "name": "1st Batch",
+    "academicSession": "2023–2024",
+    "status": "1st Pioneer Cadet Batch",
+    "cuo": {
+      "name": "Md Himel Rana",
+      "role": "Cadet Under Officer (CUO)",
+      "photo": "",
+      "rank": "cuo"
+    },
+    "platoon1": {
+      "title": "Platoon 1 (Male Cadets)",
+      "badge": "PLATOON — 01",
+      "sergeant": {
+        "name": "Eftekar Hossen",
+        "role": "Platoon Sergeant",
+        "photo": "uploads/WhatsApp_Image_2026-10-15_at_8_32_11_PM_1792213258054.jpeg",
+        "rank": "sgt"
+      },
+      "sections": [
+        {
+          "number": 1,
+          "title": "Section-1",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 1",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 2",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 3",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 4",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 5",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 6",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 7",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 8",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Section-2",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 9",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 10",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 11",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 12",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 13",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 14",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 15",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 16",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Section-3",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 17",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 18",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 19",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 20",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 21",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 22",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 23",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 24",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        }
+      ]
+    },
+    "platoon2": {
+      "title": "Platoon 2 (Female Cadets)",
+      "badge": "PLATOON — 02",
+      "sergeant": {
+        "name": "Cadet Sergeant Name",
+        "role": "Platoon Sergeant",
+        "photo": "",
+        "rank": "sgt"
+      },
+      "sections": [
+        {
+          "number": 1,
+          "title": "Section-1",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 1",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 2",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 3",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 4",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 5",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 6",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 7",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 8",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Section-2",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 9",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 10",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 11",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 12",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 13",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 14",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 15",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 16",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Section-3",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 17",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 18",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 19",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 20",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 21",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 22",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 23",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 24",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "batch-2",
+    "name": "2nd Batch",
+    "academicSession": "2024–2025",
+    "status": "Current Operational Batch",
+    "cuo": {
+      "name": "Cadet Under Officer (2nd Batch)",
+      "role": "Cadet Under Officer (CUO)",
+      "photo": "",
+      "rank": "cuo"
+    },
+    "platoon1": {
+      "title": "Platoon 1 (Male Cadets)",
+      "badge": "PLATOON — 01",
+      "sergeant": {
+        "name": "Cadet Sergeant (2nd Batch)",
+        "role": "Platoon Sergeant",
+        "photo": "",
+        "rank": "sgt"
+      },
+      "sections": [
+        {
+          "number": 1,
+          "title": "Section-1",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 1",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 2",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 3",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 4",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 5",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 6",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 7",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 8",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Section-2",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 9",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 10",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 11",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 12",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 13",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 14",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 15",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 16",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Section-3",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 17",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 18",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 19",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 20",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 21",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 22",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 23",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 24",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        }
+      ]
+    },
+    "platoon2": {
+      "title": "Platoon 2 (Female Cadets)",
+      "badge": "PLATOON — 02",
+      "sergeant": {
+        "name": "Cadet Sergeant (2nd Batch)",
+        "role": "Platoon Sergeant",
+        "photo": "",
+        "rank": "sgt"
+      },
+      "sections": [
+        {
+          "number": 1,
+          "title": "Section-1",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 1",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 2",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 3",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 4",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 5",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 6",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 7",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 8",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Section-2",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 9",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 10",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 11",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 12",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 13",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 14",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 15",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 16",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Section-3",
+          "corporal": {
+            "name": "Cadet Corporal Name",
+            "role": "Section Commander",
+            "photo": "",
+            "rank": "cpl"
+          },
+          "lanceCorporal": {
+            "name": "Cadet L/Cpl Name",
+            "role": "Section 2IC",
+            "photo": "",
+            "rank": "lcpl"
+          },
+          "cadets": [
+            {
+              "name": "Cadet Name 17",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 18",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 19",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 20",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 21",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 22",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 23",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            },
+            {
+              "name": "Cadet Name 24",
+              "role": "Cadet",
+              "photo": "",
+              "rank": "cadet"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
