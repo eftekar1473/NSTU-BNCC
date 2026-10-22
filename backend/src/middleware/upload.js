@@ -77,7 +77,15 @@ async function handleCloudinaryUpload(file) {
         isCloud: true
       };
     } catch (err) {
-      console.error('[Cloudinary Upload Error, falling back to local]:', err.message);
+      console.error('[Cloudinary Upload Error, falling back to local]:', err);
+      syncUploadedFile(file.filename);
+      const localPath = `uploads/${file.filename}`;
+      return {
+        url: localPath,
+        path: localPath,
+        isCloud: false,
+        error: err.message || (typeof err === 'object' ? JSON.stringify(err) : String(err))
+      };
     }
   }
 

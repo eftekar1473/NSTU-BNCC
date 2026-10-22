@@ -678,7 +678,8 @@ router.post('/upload-image', upload.single('image'), async (req, res) => {
       path: finalPath,
       filename: req.file.filename,
       size: req.file.size,
-      isCloud: uploadResult.isCloud
+      isCloud: uploadResult.isCloud,
+      cloudError: uploadResult.error || null
     }
   });
 });
