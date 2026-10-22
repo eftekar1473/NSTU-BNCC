@@ -22,6 +22,8 @@ ALTER TABLE activities ADD COLUMN IF NOT EXISTS wallpaper_url TEXT;
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS badge VARCHAR(100);
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS frequency VARCHAR(100);
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS order_index INTEGER DEFAULT 0;
+ALTER TABLE activities ALTER COLUMN category TYPE VARCHAR(100);
+ALTER TABLE activities ALTER COLUMN description DROP NOT NULL;
 
 -- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_activities_category ON activities(category);
