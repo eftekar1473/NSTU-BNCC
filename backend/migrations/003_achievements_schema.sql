@@ -32,6 +32,8 @@ ALTER TABLE achievements ADD COLUMN IF NOT EXISTS category VARCHAR(100) DEFAULT 
 ALTER TABLE achievements ADD COLUMN IF NOT EXISTS awarded_by VARCHAR(255);
 ALTER TABLE achievements ADD COLUMN IF NOT EXISTS image_url TEXT;
 ALTER TABLE achievements ADD COLUMN IF NOT EXISTS card_image_url TEXT;
+ALTER TABLE achievements ALTER COLUMN title DROP NOT NULL;
+ALTER TABLE achievements ALTER COLUMN description DROP NOT NULL;
 
 -- Performance Indexes
 CREATE INDEX IF NOT EXISTS idx_achievements_date ON achievements(date DESC);

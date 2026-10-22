@@ -204,10 +204,11 @@ class AchievementService {
     if (!db.isPostgres()) return;
     try {
       await db.query(
-        `INSERT INTO achievements (id, award_name, award_for, recipient_name, recipient_rank, camp_name, date, date_display, category, awarded_by, description, image_url, card_image_url, status, created_at, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+        `INSERT INTO achievements (id, title, award_name, award_for, recipient_name, recipient_rank, camp_name, date, date_display, category, awarded_by, description, image_url, card_image_url, status, created_at, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          ON CONFLICT (id)
          DO UPDATE SET
+           title = EXCLUDED.title,
            award_name = EXCLUDED.award_name,
            award_for = EXCLUDED.award_for,
            recipient_name = EXCLUDED.recipient_name,
@@ -224,6 +225,7 @@ class AchievementService {
            updated_at = EXCLUDED.updated_at;`,
         [
           item.id,
+          item.award_name || 'Regimental Honor',
           item.award_name,
           item.award_for,
           item.recipient_name,
