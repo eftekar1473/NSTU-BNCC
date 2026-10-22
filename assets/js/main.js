@@ -121,17 +121,48 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSections = document.querySelectorAll('.about-section-block');
 
   if (aboutSubnav && aboutSections.length > 0 && subnavPills.length > 0) {
+    const subnavContainer = aboutSubnav.querySelector('.about-subnav__container');
     let isClickScrolling = false;
     let scrollTimer = null;
+    let currentActiveId = null;
 
-    const setActivePill = (targetId) => {
+    // Horizontally scroll the active pill into view WITHIN subnavContainer ONLY.
+    // Crucial: We do NOT use element.scrollIntoView() because it forces unwanted
+    // vertical page-level scrolling and interrupts ongoing window smooth scrolls.
+    const centerPillInSubnav = (pill, smooth = true) => {
+      if (!subnavContainer || !pill) return;
+      const pillLeft = pill.offsetLeft;
+      const pillWidth = pill.offsetWidth;
+      const containerWidth = subnavContainer.clientWidth;
+      const targetScrollLeft = pillLeft - (containerWidth / 2) + (pillWidth / 2);
+
+      if (typeof subnavContainer.scrollTo === 'function') {
+        subnavContainer.scrollTo({
+          left: Math.max(0, targetScrollLeft),
+          behavior: smooth ? 'smooth' : 'auto'
+        });
+      } else {
+        subnavContainer.scrollLeft = Math.max(0, targetScrollLeft);
+      }
+    };
+
+    const setActivePill = (targetId, forceCenter = false) => {
+      if (!targetId) return;
+      const changed = currentActiveId !== targetId;
+      if (!changed && !forceCenter) return;
+      currentActiveId = targetId;
+
       subnavPills.forEach((pill) => {
         const pillHref = pill.getAttribute('href');
         if (pillHref === `#${targetId}`) {
           pill.classList.add('active');
-          pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          pill.setAttribute('aria-current', 'true');
+          if (changed || forceCenter) {
+            centerPillInSubnav(pill, true);
+          }
         } else {
           pill.classList.remove('active');
+          pill.removeAttribute('aria-current');
         }
       });
 
@@ -146,64 +177,117 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    // Calculate exact target offset so section header is directly beneath sticky subnav
+    const getTargetScrollTop = (targetEl) => {
+      const headerEl = document.querySelector('.site-header');
+      const headerHeight = headerEl ? headerEl.offsetHeight : 68;
+      const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
+      const totalOffset = headerHeight + subnavHeight;
+      const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const rectTop = targetEl.getBoundingClientRect().top;
+      return Math.max(0, Math.round(rectTop + currentScrollY - totalOffset + 1));
+    };
+
+    const scrollToSection = (targetId, updateHistory = true) => {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      isClickScrolling = true;
+      clearTimeout(scrollTimer);
+
+      setActivePill(targetId, true);
+
+      const targetTop = getTargetScrollTop(targetEl);
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+
+      if (updateHistory && history.pushState) {
+        history.pushState(null, null, `#${targetId}`);
+      }
+
+      // Keep isClickScrolling true until scroll finishes
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', () => {
+          isClickScrolling = false;
+          setActivePill(targetId, true);
+        }, { once: true });
+      }
+
+      scrollTimer = setTimeout(() => {
+        isClickScrolling = false;
+        setActivePill(targetId, true);
+      }, 1200);
+    };
+
+    // If user interacts manually with touch/wheel, cancel programmatic scroll lock immediately
+    const unlockScroll = () => {
+      if (isClickScrolling) {
+        isClickScrolling = false;
+        clearTimeout(scrollTimer);
+      }
+    };
+    window.addEventListener('touchstart', unlockScroll, { passive: true });
+    window.addEventListener('wheel', unlockScroll, { passive: true });
+
     // Smooth scroll and immediate active state upon pill click
     subnavPills.forEach((pill) => {
       pill.addEventListener('click', (e) => {
-        const targetId = pill.getAttribute('href').replace('#', '');
-        const targetEl = document.getElementById(targetId);
-        if (!targetEl) return;
-
         e.preventDefault();
-        setActivePill(targetId);
+        const targetId = pill.getAttribute('href').replace('#', '');
+        scrollToSection(targetId, true);
+      });
+    });
 
-        isClickScrolling = true;
-        clearTimeout(scrollTimer);
-
-        const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
-        const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
-        const totalOffset = headerHeight + subnavHeight + 8;
-        const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - totalOffset;
-
-        window.scrollTo({
-          top: targetTop,
-          behavior: 'smooth'
-        });
-
-        if (history.pushState) {
-          history.pushState(null, null, `#${targetId}`);
+    // Handle dropdown links on About page
+    document.querySelectorAll('.dropdown-link').forEach((dLink) => {
+      dLink.addEventListener('click', (e) => {
+        const href = dLink.getAttribute('href');
+        if (href && href.includes('#')) {
+          const targetId = href.split('#')[1];
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            scrollToSection(targetId, true);
+          }
         }
-
-        scrollTimer = setTimeout(() => {
-          isClickScrolling = false;
-        }, 750);
       });
     });
 
     const updateActiveSection = () => {
       if (isClickScrolling) return;
 
-      const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
+      const headerEl = document.querySelector('.site-header');
+      const headerHeight = headerEl ? headerEl.offsetHeight : 68;
       const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
-      const triggerY = headerHeight + subnavHeight + 35;
+      const triggerY = headerHeight + subnavHeight + 25;
+
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+      const scrollHeight = document.documentElement.scrollHeight;
 
       let currentSectionId = '';
 
-      // Check which section intersects triggerY using viewport coordinates
-      aboutSections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= triggerY && rect.bottom > triggerY) {
-          currentSectionId = section.getAttribute('id');
-        }
-      });
-
-      // Bottom of page check: activate last section if near the bottom
-      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 70)) {
+      // 1. Bottom of page check: activate last section if near bottom
+      if (scrollY + windowHeight >= scrollHeight - 70) {
         currentSectionId = aboutSections[aboutSections.length - 1].getAttribute('id');
       }
-
-      // Top of page check: activate first section if near top of the page
-      if (window.scrollY < 180 && aboutSections[0]) {
+      // 2. Top of page check: activate first section if near top
+      else if (scrollY < 220 && aboutSections[0]) {
         currentSectionId = aboutSections[0].getAttribute('id');
+      }
+      // 3. Middle sections: scanline trigger
+      else {
+        for (let i = 0; i < aboutSections.length; i++) {
+          const rect = aboutSections[i].getBoundingClientRect();
+          if (rect.top <= triggerY && rect.bottom > triggerY) {
+            currentSectionId = aboutSections[i].getAttribute('id');
+            break;
+          }
+        }
       }
 
       if (currentSectionId) {
@@ -211,21 +295,38 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    // Throttled scroll listener using requestAnimationFrame for optimal 60/120fps performance
+    let scrollRafId = null;
+    window.addEventListener('scroll', () => {
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(() => {
+          updateActiveSection();
+          scrollRafId = null;
+        });
+      }
+    }, { passive: true });
+
+    // Handle browser back/forward or direct hash changes
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash) {
+        const hashId = window.location.hash.substring(1);
+        if (document.getElementById(hashId)) {
+          scrollToSection(hashId, false);
+        }
+      }
+    });
 
     // Handle initial load if hash is present
     if (window.location.hash) {
       const hashId = window.location.hash.substring(1);
       const targetEl = document.getElementById(hashId);
       if (targetEl) {
-        setActivePill(hashId);
+        setActivePill(hashId, true);
         setTimeout(() => {
-          const headerHeight = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 76;
-          const subnavHeight = aboutSubnav ? aboutSubnav.offsetHeight : 48;
-          const totalOffset = headerHeight + subnavHeight + 8;
-          const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - totalOffset;
-          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          scrollToSection(hashId, false);
         }, 150);
+      } else {
+        updateActiveSection();
       }
     } else {
       updateActiveSection();
