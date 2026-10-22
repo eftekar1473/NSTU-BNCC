@@ -7,6 +7,7 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const cloudinaryConfig = require('../config/cloudinary');
 
 const backendUploadDir = path.resolve(__dirname, '../../uploads');
 const rootUploadDir = path.resolve(__dirname, '../../../uploads');
@@ -39,6 +40,55 @@ function syncUploadedFile(filename) {
       console.warn(`[Upload Sync Warning] Failed copying ${filename} to ${targetPath}:`, err.message);
     }
   });
+}
+
+/**
+ * Handles permanent cloud storage upload to Cloudinary with transparent local fallback
+ */
+async function handleCloudinaryUpload(file) {
+  if (!file) return null;
+
+  if (cloudinaryConfig.isConfigured()) {
+    try {
+      let resourceType = 'image';
+      if (file.mimetype.startsWith('video/')) {
+        resourceType = 'video';
+      } else if (file.mimetype === 'application/pdf') {
+        resourceType = 'raw';
+      }
+
+      console.log(`[Cloudinary] Uploading ${file.filename} (${file.size} bytes) to Cloudinary...`);
+      const res = await cloudinaryConfig.cloudinary.uploader.upload(file.path, {
+        folder: 'nstu_bncc',
+        resource_type: resourceType,
+        use_filename: true,
+        unique_filename: true
+      });
+
+      console.log(`[Cloudinary] Successfully uploaded: ${res.secure_url}`);
+
+      // Also keep local copy synced for immediate local requests
+      syncUploadedFile(file.filename);
+
+      return {
+        url: res.secure_url,
+        path: res.secure_url,
+        public_id: res.public_id,
+        isCloud: true
+      };
+    } catch (err) {
+      console.error('[Cloudinary Upload Error, falling back to local]:', err.message);
+    }
+  }
+
+  // Fallback to local storage
+  syncUploadedFile(file.filename);
+  const localPath = `uploads/${file.filename}`;
+  return {
+    url: localPath,
+    path: localPath,
+    isCloud: false
+  };
 }
 
 const storage = multer.diskStorage({
@@ -78,6 +128,8 @@ const upload = multer({
 });
 
 upload.syncUploadedFile = syncUploadedFile;
+upload.handleCloudinaryUpload = handleCloudinaryUpload;
+upload.isCloudinaryConfigured = () => cloudinaryConfig.isConfigured();
 upload.backendUploadDir = backendUploadDir;
 upload.rootUploadDir = rootUploadDir;
 upload.frontendUploadDir = frontendUploadDir;

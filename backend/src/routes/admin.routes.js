@@ -629,7 +629,7 @@ router.delete('/events/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/media (Upload endpoint)
-router.post('/media', upload.single('media_file'), (req, res) => {
+router.post('/media', upload.single('media_file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
@@ -637,22 +637,27 @@ router.post('/media', upload.single('media_file'), (req, res) => {
     });
   }
 
-  upload.syncUploadedFile(req.file.filename);
+  const uploadResult = await upload.handleCloudinaryUpload(req.file);
+  const finalPath = uploadResult.url;
 
   res.status(201).json({
     success: true,
-    message: 'Media asset uploaded and validated successfully.',
+    message: uploadResult.isCloud
+      ? 'Media asset uploaded to Cloudinary CDN permanently.'
+      : 'Media asset uploaded and validated successfully.',
     data: {
       filename: req.file.filename,
       size: req.file.size,
       mimetype: req.file.mimetype,
-      path: `uploads/${req.file.filename}`
+      path: finalPath,
+      url: finalPath,
+      isCloud: uploadResult.isCloud
     }
   });
 });
 
 // POST /api/v1/admin/upload-image (Universal image uploader for all site editable images)
-router.post('/upload-image', upload.single('image'), (req, res) => {
+router.post('/upload-image', upload.single('image'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
@@ -660,17 +665,20 @@ router.post('/upload-image', upload.single('image'), (req, res) => {
     });
   }
 
-  upload.syncUploadedFile(req.file.filename);
-  const relativePath = `uploads/${req.file.filename}`;
+  const uploadResult = await upload.handleCloudinaryUpload(req.file);
+  const finalPath = uploadResult.url;
 
   res.status(201).json({
     success: true,
-    message: 'Image uploaded and synchronized across all environments successfully.',
+    message: uploadResult.isCloud
+      ? 'Image uploaded to Cloudinary CDN permanently.'
+      : 'Image uploaded and synchronized across all environments successfully.',
     data: {
-      url: relativePath,
-      path: relativePath,
+      url: finalPath,
+      path: finalPath,
       filename: req.file.filename,
-      size: req.file.size
+      size: req.file.size,
+      isCloud: uploadResult.isCloud
     }
   });
 });
@@ -825,7 +833,7 @@ router.delete('/achievements/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/achievements/upload
-router.post('/achievements/upload', upload.single('image'), (req, res) => {
+router.post('/achievements/upload', upload.single('image'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
@@ -833,15 +841,20 @@ router.post('/achievements/upload', upload.single('image'), (req, res) => {
     });
   }
 
-  upload.syncUploadedFile(req.file.filename);
-  const relativePath = `uploads/${req.file.filename}`;
+  const uploadResult = await upload.handleCloudinaryUpload(req.file);
+  const finalPath = uploadResult.url;
+
   res.status(201).json({
     success: true,
-    message: 'Achievement image uploaded successfully.',
+    message: uploadResult.isCloud
+      ? 'Achievement image uploaded to Cloudinary CDN permanently.'
+      : 'Achievement image uploaded successfully.',
     data: {
-      url: relativePath,
+      url: finalPath,
+      path: finalPath,
       filename: req.file.filename,
-      size: req.file.size
+      size: req.file.size,
+      isCloud: uploadResult.isCloud
     }
   });
 });
@@ -1026,7 +1039,7 @@ router.delete('/activities/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/activities/upload
-router.post('/activities/upload', upload.single('wallpaper'), (req, res) => {
+router.post('/activities/upload', upload.single('wallpaper'), async (req, res) => {
   const file = req.file;
   if (!file) {
     return res.status(400).json({
@@ -1035,17 +1048,20 @@ router.post('/activities/upload', upload.single('wallpaper'), (req, res) => {
     });
   }
 
-  upload.syncUploadedFile(file.filename);
-  const relativePath = `uploads/${file.filename}`;
+  const uploadResult = await upload.handleCloudinaryUpload(file);
+  const finalPath = uploadResult.url;
 
   res.status(201).json({
     success: true,
-    message: 'Wallpaper uploaded successfully.',
+    message: uploadResult.isCloud
+      ? 'Wallpaper uploaded to Cloudinary CDN permanently.'
+      : 'Wallpaper uploaded successfully.',
     data: {
-      url: relativePath,
-      path: relativePath,
+      url: finalPath,
+      path: finalPath,
       filename: file.filename,
-      size: file.size
+      size: file.size,
+      isCloud: uploadResult.isCloud
     }
   });
 });

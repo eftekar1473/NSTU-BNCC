@@ -11,6 +11,7 @@ const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
 const siteService = require('../services/site.service');
 const activityService = require('../services/activity.service');
+const cloudinaryConfig = require('../config/cloudinary');
 const { JWT_SECRET } = require('../config/security');
 
 // Ensure all public API responses are never cached by browsers/proxies so admin updates reflect instantly
@@ -24,10 +25,15 @@ router.use((req, res, next) => {
 // GET /api/v1/health
 router.get('/health', async (req, res) => {
   const dbStatus = await db.checkConnection();
+  const isCloudinary = cloudinaryConfig.isConfigured();
   res.json({
     success: true,
     version: '2.1.2',
     database: dbStatus,
+    storage: {
+      provider: isCloudinary ? 'Cloudinary CDN (Permanent)' : 'Local Disk (Ephemeral fallback)',
+      is_permanent: isCloudinary
+    },
     timestamp: new Date().toISOString()
   });
 });
