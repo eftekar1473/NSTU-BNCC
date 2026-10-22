@@ -22,10 +22,12 @@ router.use((req, res, next) => {
 });
 
 // GET /api/v1/health
-router.get('/health', (req, res) => {
+router.get('/health', async (req, res) => {
+  const dbStatus = await db.checkConnection();
   res.json({
     success: true,
     version: '2.1.2',
+    database: dbStatus,
     timestamp: new Date().toISOString()
   });
 });

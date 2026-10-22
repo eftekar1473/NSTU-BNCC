@@ -9,6 +9,7 @@ const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const DATA_DIR = path.resolve(__dirname, '../../data');
 if (!fs.existsSync(DATA_DIR)) {
@@ -324,34 +325,92 @@ function persistStore() {
   saveDiskStore('contact_messages.json', inMemoryStore.contact_messages);
 }
 
-try {
-  pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    connectionTimeoutMillis: 2000
-  });
+function getPoolConfig() {
+  const connStr = process.env.DATABASE_URL;
+  if (!connStr) return null;
+  const isCloud = !connStr.includes('localhost') && !connStr.includes('127.0.0.1');
+  const config = {
+    connectionString: connStr,
+    connectionTimeoutMillis: 10000, // 10s for serverless Neon cold starts
+    idleTimeoutMillis: 30000,
+    max: 10
+  };
+  if (isCloud) {
+    config.ssl = { rejectUnauthorized: false };
+  }
+  return config;
+}
 
-  pool.query('SELECT 1', (err) => {
-    if (err) {
-      console.warn('[NSTU BNCC Database] PostgreSQL not actively connected. Operating in high-fidelity mock adapter mode:', err.message);
-      isPostgresAvailable = false;
-    } else {
-      console.log('[NSTU BNCC Database] PostgreSQL connected successfully.');
-      isPostgresAvailable = true;
+const poolConfig = getPoolConfig();
+if (poolConfig) {
+  try {
+    pool = new Pool(poolConfig);
+    pool.query('SELECT 1', (err) => {
+      if (err) {
+        console.warn('[NSTU BNCC Database] PostgreSQL not actively connected. Operating in high-fidelity mock adapter mode:', err.message);
+        isPostgresAvailable = false;
+      } else {
+        console.log('[NSTU BNCC Database] PostgreSQL connected successfully.');
+        isPostgresAvailable = true;
+      }
+    });
+  } catch (e) {
+    console.warn('[NSTU BNCC Database] Pool initialization error:', e.message);
+    isPostgresAvailable = false;
+  }
+}
+
+async function checkConnection() {
+  if (!process.env.DATABASE_URL) {
+    return {
+      connected: false,
+      error: 'DATABASE_URL environment variable is not defined.'
+    };
+  }
+  if (!pool) {
+    try {
+      const cfg = getPoolConfig();
+      if (cfg) pool = new Pool(cfg);
+    } catch (e) {
+      return { connected: false, error: e.message };
     }
-  });
-} catch (e) {
-  isPostgresAvailable = false;
+  }
+  try {
+    const start = Date.now();
+    const res = await pool.query('SELECT 1 as ping, current_database() as db_name, version() as version');
+    isPostgresAvailable = true;
+    return {
+      connected: true,
+      database: res.rows[0].db_name,
+      latencyMs: Date.now() - start
+    };
+  } catch (err) {
+    isPostgresAvailable = false;
+    return {
+      connected: false,
+      error: err.message
+    };
+  }
 }
 
 module.exports = {
   query: async (text, params) => {
-    if (isPostgresAvailable && pool) {
-      return pool.query(text, params);
+    if (pool) {
+      try {
+        const res = await pool.query(text, params);
+        isPostgresAvailable = true;
+        return res;
+      } catch (err) {
+        console.warn('[DB Query Warning]:', err.message);
+        // Fall back gracefully if pool fails
+      }
     }
     // Return empty result structure compatible with pg
     return { rows: [], rowCount: 0 };
   },
   getStore: () => inMemoryStore,
   persistStore,
-  isPostgres: () => isPostgresAvailable
+  isPostgres: () => isPostgresAvailable,
+  checkConnection,
+  getPoolConfig
 };
