@@ -26,12 +26,13 @@ router.use((req, res, next) => {
 router.get('/health', async (req, res) => {
   const dbStatus = await db.checkConnection();
   const isCloudinary = cloudinaryConfig.isConfigured();
+  const details = cloudinaryConfig.getConfigDetails();
   res.json({
     success: true,
     version: '2.1.2',
     database: dbStatus,
     storage: {
-      provider: isCloudinary ? 'Cloudinary CDN (Permanent)' : 'Local Disk (Ephemeral fallback)',
+      provider: isCloudinary ? `Cloudinary CDN (${details?.cloud_name || 'Active'})` : 'Local Disk (Ephemeral fallback)',
       is_permanent: isCloudinary
     },
     timestamp: new Date().toISOString()
