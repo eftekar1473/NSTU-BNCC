@@ -4,12 +4,14 @@
  */
 
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const cors = require('cors');
 
 const publicRoutes = require('./routes/public.routes');
 const authRoutes = require('./routes/auth.routes');
 const adminRoutes = require('./routes/admin.routes');
+const eventService = require('./services/event.service');
 
 const app = express();
 
@@ -36,7 +38,42 @@ app.get('/events', (req, res) => {
 });
 
 app.get('/events/:slug', (req, res) => {
-  res.sendFile(path.join(rootPath, 'event-detail.html'));
+  const filePath = path.join(rootPath, 'event-detail.html');
+  try {
+    const event = eventService.getEventBySlug(req.params.slug);
+    if (!event || event.status === 'draft') {
+      return res.sendFile(filePath);
+    }
+    fs.readFile(filePath, 'utf8', (err, html) => {
+      if (err) return res.sendFile(filePath);
+      let rendered = html;
+      const pageTitle = `${event.title} — NSTU BNCC`;
+      const desc = event.short_description || event.subtitle || 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুনের অফিসিয়াল প্রকাশনা ও ইভেন্ট বিবরণী।';
+      const pageUrl = `https://bncc.nstu.edu.bd/events/${event.slug}`;
+      const coverImg = event.cover_image_url
+        ? (event.cover_image_url.startsWith('http') ? event.cover_image_url : `https://bncc.nstu.edu.bd${event.cover_image_url.startsWith('/') ? '' : '/'}${event.cover_image_url}`)
+        : 'https://bncc.nstu.edu.bd/assets/images/og-image.png';
+
+      rendered = rendered
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`)
+        .replace(/<meta name="title" content="[\s\S]*?">/, `<meta name="title" content="${pageTitle}">`)
+        .replace(/<meta name="description" content="[\s\S]*?">/, `<meta name="description" content="${desc}">`)
+        .replace(/<meta property="og:title" content="[\s\S]*?">/, `<meta property="og:title" content="${pageTitle}">`)
+        .replace(/<meta property="og:description" content="[\s\S]*?">/, `<meta property="og:description" content="${desc}">`)
+        .replace(/<meta property="og:url" content="[\s\S]*?">/, `<meta property="og:url" content="${pageUrl}">`)
+        .replace(/<meta property="og:image" content="[\s\S]*?">/, `<meta property="og:image" content="${coverImg}">`)
+        .replace(/<meta property="og:image:secure_url" content="[\s\S]*?">/, `<meta property="og:image:secure_url" content="${coverImg}">`)
+        .replace(/<meta name="twitter:title" content="[\s\S]*?">/, `<meta name="twitter:title" content="${pageTitle}">`)
+        .replace(/<meta name="twitter:description" content="[\s\S]*?">/, `<meta name="twitter:description" content="${desc}">`)
+        .replace(/<meta name="twitter:url" content="[\s\S]*?">/, `<meta name="twitter:url" content="${pageUrl}">`)
+        .replace(/<meta name="twitter:image" content="[\s\S]*?">/, `<meta name="twitter:image" content="${coverImg}">`)
+        .replace(/<link rel="canonical" href="[\s\S]*?">/, `<link rel="canonical" href="${pageUrl}">`);
+
+      res.send(rendered);
+    });
+  } catch (err) {
+    res.sendFile(filePath);
+  }
 });
 
 app.get('/events/:slug/print', (req, res) => {

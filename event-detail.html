@@ -4,6 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ইভেন্ট ও প্রকাশনা — NSTU BNCC</title>
+  <meta name="title" content="ইভেন্ট ও প্রকাশনা — NSTU BNCC">
+  <meta name="description" content="ইভেন্ট ও প্রকাশনা — নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুনের অফিসিয়াল প্রকাশনা ও ইভেন্ট বিবরণী।">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bncc.nstu.edu.bd/events">
+  <meta property="og:site_name" content="NSTU BNCC">
+  <meta property="og:title" content="ইভেন্ট ও প্রকাশনা — NSTU BNCC">
+  <meta property="og:description" content="ইভেন্ট ও প্রকাশনা — নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুনের অফিসিয়াল প্রকাশনা ও ইভেন্ট বিবরণী।">
+  <meta property="og:image" content="https://bncc.nstu.edu.bd/assets/images/og-image.png">
+  <meta property="og:image:secure_url" content="https://bncc.nstu.edu.bd/assets/images/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="766">
+  <meta property="og:image:alt" content="Noakhali Science and Technology University - NSTU BNCC Platoon">
+  <meta property="og:locale" content="bn_BD">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://bncc.nstu.edu.bd/events">
+  <meta name="twitter:title" content="ইভেন্ট ও প্রকাশনা — NSTU BNCC">
+  <meta name="twitter:description" content="ইভেন্ট ও প্রকাশনা — নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুনের অফিসিয়াল প্রকাশনা ও ইভেন্ট বিবরণী।">
+  <meta name="twitter:image" content="https://bncc.nstu.edu.bd/assets/images/og-image.png">
+  <meta name="twitter:image:alt" content="Noakhali Science and Technology University - NSTU BNCC Platoon">
+
+  <link rel="canonical" href="https://bncc.nstu.edu.bd/events">
   <link rel="icon" type="image/png" href="assets/icons/bncc.png">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/events.css">
@@ -451,6 +477,29 @@
         document.getElementById('eventShortDesc').textContent = event.short_description || '';
         document.getElementById('eventDate').textContent = event.event_date || 'তারিখ নির্ধারিত হয়নি';
         document.getElementById('eventVenue').textContent = event.venue || 'NSTU Campus';
+
+        // Dynamically update OG and Twitter Card tags in DOM
+        const updateMeta = (selector, attr, val) => {
+          let el = document.querySelector(selector);
+          if (el) el.setAttribute(attr, val);
+        };
+        if (event.title) {
+          updateMeta('meta[property="og:title"]', 'content', `${event.title} — NSTU BNCC`);
+          updateMeta('meta[name="twitter:title"]', 'content', `${event.title} — NSTU BNCC`);
+        }
+        if (event.short_description) {
+          updateMeta('meta[name="description"]', 'content', event.short_description);
+          updateMeta('meta[property="og:description"]', 'content', event.short_description);
+          updateMeta('meta[name="twitter:description"]', 'content', event.short_description);
+        }
+        if (event.cover_image_url) {
+          const cover = event.cover_image_url.startsWith('http')
+            ? event.cover_image_url
+            : `${window.location.origin}${event.cover_image_url.startsWith('/') ? '' : '/'}${event.cover_image_url}`;
+          updateMeta('meta[property="og:image"]', 'content', cover);
+          updateMeta('meta[property="og:image:secure_url"]', 'content', cover);
+          updateMeta('meta[name="twitter:image"]', 'content', cover);
+        }
 
         if (event.cover_image_url) {
           const heroEl = document.querySelector('.event-detail-hero');
