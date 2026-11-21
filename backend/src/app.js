@@ -47,12 +47,13 @@ app.get('/events/:slug', (req, res) => {
     fs.readFile(filePath, 'utf8', (err, html) => {
       if (err) return res.sendFile(filePath);
       let rendered = html;
+      const baseHost = req.get('host') ? `${req.protocol}://${req.get('host')}` : 'https://nstu-bncc.vercel.app';
       const pageTitle = `${event.title} — NSTU BNCC`;
       const desc = event.short_description || event.subtitle || 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় বিএনসিসি প্লাটুনের অফিসিয়াল প্রকাশনা ও ইভেন্ট বিবরণী।';
-      const pageUrl = `https://bncc.nstu.edu.bd/events/${event.slug}`;
+      const pageUrl = `${baseHost}/events/${event.slug}`;
       const coverImg = event.cover_image_url
-        ? (event.cover_image_url.startsWith('http') ? event.cover_image_url : `https://bncc.nstu.edu.bd${event.cover_image_url.startsWith('/') ? '' : '/'}${event.cover_image_url}`)
-        : 'https://bncc.nstu.edu.bd/assets/images/og-image.png';
+        ? (event.cover_image_url.startsWith('http') ? event.cover_image_url : `${baseHost}${event.cover_image_url.startsWith('/') ? '' : '/'}${event.cover_image_url}`)
+        : `${baseHost}/assets/images/og-image.png`;
 
       rendered = rendered
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`)
