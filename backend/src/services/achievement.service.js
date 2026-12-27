@@ -165,9 +165,9 @@ class AchievementService {
   }
 
   async hydrateFromDatabase() {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      const res = await db.query('SELECT * FROM achievements ORDER BY date DESC, id DESC');
+      const res = await db.queryStrict('SELECT * FROM achievements ORDER BY date DESC, id DESC');
       if (res && res.rows && res.rows.length > 0) {
         this.achievements = res.rows.map(r => ({
           id: r.id,
@@ -201,9 +201,9 @@ class AchievementService {
   }
 
   async syncToPostgres(item) {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      await db.query(
+      await db.queryStrict(
         `INSERT INTO achievements (id, title, award_name, award_for, recipient_name, recipient_rank, camp_name, date, date_display, category, awarded_by, description, image_url, card_image_url, status, created_at, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          ON CONFLICT (id)
@@ -319,7 +319,7 @@ class AchievementService {
     return this.achievements.find(item => item.id === numId);
   }
 
-  create(data) {
+  async create(data) {
     const nextId = this.achievements.length > 0 
       ? Math.max(...this.achievements.map(a => a.id || 0)) + 1 
       : 1;
@@ -348,11 +348,11 @@ class AchievementService {
 
     this.achievements.unshift(newAchievement);
     this.saveStore();
-    this.syncToPostgres(newAchievement);
+    await this.syncToPostgres(newAchievement);
     return newAchievement;
   }
 
-  update(id, updates) {
+  async update(id, updates) {
     const numId = parseInt(id, 10);
     const index = this.achievements.findIndex(item => item.id === numId);
     if (index === -1) return null;
@@ -386,11 +386,11 @@ class AchievementService {
 
     this.achievements[index] = updated;
     this.saveStore();
-    this.syncToPostgres(updated);
+    await this.syncToPostgres(updated);
     return updated;
   }
 
-  delete(id) {
+  async delete(id) {
     const numId = parseInt(id, 10);
     const index = this.achievements.findIndex(item => item.id === numId);
     if (index === -1) return false;
@@ -398,8 +398,12 @@ class AchievementService {
     this.achievements.splice(index, 1);
     this.saveStore();
 
-    if (db.isPostgres()) {
-      db.query('DELETE FROM achievements WHERE id = $1', [numId]).catch(() => {});
+    if (db.hasDatabase()) {
+      try {
+        await db.queryStrict('DELETE FROM achievements WHERE id = $1', [numId]);
+      } catch (err) {
+        console.warn(`[AchievementService] Postgres delete warning (${numId}):`, err.message);
+      }
     }
 
     return true;

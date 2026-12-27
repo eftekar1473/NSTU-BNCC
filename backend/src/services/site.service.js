@@ -115,21 +115,10 @@ function getSettings() {
   return cachedSettings;
 }
 
-// Sync to PostgreSQL if active
+// Sync to PostgreSQL if configured
 async function syncToPostgres(key, value) {
-  if (db.isPostgres()) {
-    try {
-      await db.query(
-        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
-         VALUES ($1, $2, CURRENT_TIMESTAMP)
-         ON CONFLICT (setting_key)
-         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
-        [key, JSON.stringify(value)]
-      );
-    } catch (e) {
-      console.warn(`[SiteService Postgres Sync Warning (${key})]:`, e.message);
-    }
-  }
+  if (!db.hasDatabase()) return false;
+  return db.syncSetting(key, value);
 }
 
 class SiteService {
@@ -142,27 +131,67 @@ class SiteService {
   }
 
   async hydrateFromDatabase() {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      const res = await db.query('SELECT setting_key, setting_value FROM site_settings');
-      if (res && res.rows && res.rows.length > 0) {
-        const s = getSettings();
-        for (const row of res.rows) {
-          try {
-            const parsed = typeof row.setting_value === 'string' ? JSON.parse(row.setting_value) : row.setting_value;
-            if (s[row.setting_key]) {
-              s[row.setting_key] = { ...s[row.setting_key], ...parsed };
-            }
-          } catch (e) {}
+      const res = await db.queryStrict('SELECT setting_key, setting_value, updated_at FROM site_settings');
+      const rows = (res && res.rows) ? res.rows : [];
+      const rowMap = new Map();
+      for (const row of rows) {
+        try {
+          const parsed = typeof row.setting_value === 'string' ? JSON.parse(row.setting_value) : row.setting_value;
+          rowMap.set(row.setting_key, {
+            value: parsed,
+            updatedAt: row.updated_at ? new Date(row.updated_at).getTime() : 0
+          });
+        } catch (e) {
+          console.warn(`[SiteService] Failed parsing setting "${row.setting_key}":`, e.message);
         }
-        cachedSettings = s;
+      }
+
+      const s = getSettings();
+      const applyCanonicalOrLegacy = async (canonicalKey, legacyKey, extractLegacy) => {
+        const canonical = rowMap.get(canonicalKey);
+        const legacy = legacyKey ? rowMap.get(legacyKey) : null;
+        const useLegacy = legacy && (!canonical || legacy.updatedAt > canonical.updatedAt);
+
+        if (useLegacy) {
+          const legacyVal = extractLegacy ? extractLegacy(legacy.value) : legacy.value;
+          if (legacyVal && typeof legacyVal === 'object') {
+            s[canonicalKey] = { ...s[canonicalKey], ...legacyVal };
+            await syncToPostgres(canonicalKey, s[canonicalKey]);
+            console.log(`[SiteService] Migrated newer legacy setting "${legacyKey}" -> "${canonicalKey}".`);
+            return true;
+          }
+        }
+
+        if (canonical && canonical.value && typeof canonical.value === 'object') {
+          s[canonicalKey] = { ...s[canonicalKey], ...canonical.value };
+          return true;
+        }
+
+        await syncToPostgres(canonicalKey, s[canonicalKey]);
+        return false;
+      };
+
+      const changed = [
+        await applyCanonicalOrLegacy('hero', 'site_settings'),
+        await applyCanonicalOrLegacy('platoons', 'platoon_settings'),
+        await applyCanonicalOrLegacy('about_leadership', 'about_settings', (v) => v?.leadership),
+        await applyCanonicalOrLegacy('about_spirit', 'about_settings', (v) => v?.spirit),
+        await applyCanonicalOrLegacy('developer', 'developer_settings')
+      ].some(Boolean);
+
+      cachedSettings = s;
+      if (changed) {
         saveSettingsToDisk(s);
+        try {
+          const store = db.getStore();
+          if (store) {
+            store.site_settings = { ...s.hero };
+            store.platoon_settings = { ...s.platoons };
+          }
+        } catch (e) {}
         console.log('[SiteService] Successfully hydrated site settings from PostgreSQL.');
-      } else {
-        const s = getSettings();
-        for (const [k, v] of Object.entries(s)) {
-          await syncToPostgres(k, v);
-        }
       }
     } catch (e) {
       console.warn('[SiteService Database Hydration Warning]:', e.message);
@@ -191,7 +220,7 @@ class SiteService {
     });
 
     saveSettingsToDisk(s);
-    await syncToPostgres('site_settings', s.hero);
+    await syncToPostgres('hero', s.hero);
 
     // Also update in-memory db store for compatibility
     try {
@@ -235,7 +264,7 @@ class SiteService {
     });
 
     saveSettingsToDisk(s);
-    await syncToPostgres('platoon_settings', s.platoons);
+    await syncToPostgres('platoons', s.platoons);
 
     try {
       const store = db.getStore();
@@ -285,10 +314,10 @@ class SiteService {
     }
 
     saveSettingsToDisk(s);
-    await syncToPostgres('about_settings', {
-      leadership: s.about_leadership,
-      spirit: s.about_spirit
-    });
+    await Promise.all([
+      syncToPostgres('about_leadership', s.about_leadership),
+      syncToPostgres('about_spirit', s.about_spirit)
+    ]);
 
     return {
       leadership: s.about_leadership,
@@ -311,7 +340,7 @@ class SiteService {
     if (updates.developer_image !== undefined) s.developer.developer_image = String(updates.developer_image).trim();
 
     saveSettingsToDisk(s);
-    await syncToPostgres('developer_settings', s.developer);
+    await syncToPostgres('developer', s.developer);
     return s.developer;
   }
 

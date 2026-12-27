@@ -157,9 +157,9 @@ class ActivityService {
   }
 
   async hydrateFromDatabase() {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      const res = await db.query('SELECT * FROM activities ORDER BY order_index ASC, id ASC');
+      const res = await db.queryStrict('SELECT * FROM activities ORDER BY order_index ASC, id ASC');
       if (res && res.rows && res.rows.length > 0) {
         this.activities = res.rows.map(r => ({
           id: r.id,
@@ -190,9 +190,9 @@ class ActivityService {
   }
 
   async syncToPostgres(act) {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      await db.query(
+      await db.queryStrict(
         `INSERT INTO activities (id, title, slug, category, short_description, wallpaper_url, badge, frequency, status, order_index, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, CURRENT_TIMESTAMP)
          ON CONFLICT (id)
@@ -226,9 +226,9 @@ class ActivityService {
   }
 
   async deleteFromPostgres(id) {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      await db.query('DELETE FROM activities WHERE id = $1', [id]);
+      await db.queryStrict('DELETE FROM activities WHERE id = $1', [id]);
     } catch (e) {
       console.warn(`[ActivityService Postgres Delete Warning (${id})]:`, e.message);
     }
@@ -280,7 +280,7 @@ class ActivityService {
     return Array.from(set).sort();
   }
 
-  create(data) {
+  async create(data) {
     if (!data.title || !data.title.trim()) {
       throw new Error('Activity Title is mandatory.');
     }
@@ -313,12 +313,12 @@ class ActivityService {
 
     this.activities.push(newActivity);
     this.saveStore();
-    this.syncToPostgres(newActivity);
+    await this.syncToPostgres(newActivity);
 
     return newActivity;
   }
 
-  update(id, updates) {
+  async update(id, updates) {
     const idx = this.activities.findIndex(a => a.id === parseInt(id, 10));
     if (idx === -1) return null;
 
@@ -350,19 +350,19 @@ class ActivityService {
 
     this.activities[idx] = updated;
     this.saveStore();
-    this.syncToPostgres(updated);
+    await this.syncToPostgres(updated);
 
     return updated;
   }
 
-  delete(id) {
+  async delete(id) {
     const numericId = parseInt(id, 10);
     const idx = this.activities.findIndex(a => a.id === numericId);
     if (idx === -1) return null;
 
     const removed = this.activities.splice(idx, 1)[0];
     this.saveStore();
-    this.deleteFromPostgres(numericId);
+    await this.deleteFromPostgres(numericId);
 
     return removed;
   }

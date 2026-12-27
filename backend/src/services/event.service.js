@@ -89,9 +89,9 @@ class EventService {
   }
 
   async hydrateFromDatabase() {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      const res = await db.query('SELECT * FROM event_articles ORDER BY id ASC');
+      const res = await db.queryStrict('SELECT * FROM event_articles ORDER BY id ASC');
       if (res && res.rows && res.rows.length > 0) {
         this.events = res.rows.map(r => ({
           id: r.id,
@@ -127,9 +127,9 @@ class EventService {
   }
 
   async syncToPostgres(event) {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      await db.query(
+      await db.queryStrict(
         `INSERT INTO event_articles (id, title, slug, event_date, category, short_description, venue, cover_image_url, status, template_key, author, seo_title, seo_description, pages, created_at, updated_at, published_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          ON CONFLICT (id)
@@ -175,9 +175,9 @@ class EventService {
   }
 
   async deleteFromPostgres(id) {
-    if (!db.isPostgres()) return;
+    if (!db.hasDatabase()) return;
     try {
-      await db.query('DELETE FROM event_articles WHERE id = $1', [id]);
+      await db.queryStrict('DELETE FROM event_articles WHERE id = $1', [id]);
     } catch (err) {
       console.warn('[EventService] Postgres delete warning:', err.message);
     }
@@ -248,7 +248,7 @@ class EventService {
     return this.events.find(e => e.id === numId) || null;
   }
 
-  createEvent(payload, userEmail = 'admin') {
+  async createEvent(payload, userEmail = 'admin') {
     const {
       title,
       slug,
@@ -324,12 +324,12 @@ class EventService {
 
     this.events.unshift(newEvent);
     this.saveStore();
-    this.syncToPostgres(newEvent);
+    await this.syncToPostgres(newEvent);
 
     return newEvent;
   }
 
-  updateEvent(id, payload, userEmail = 'admin') {
+  async updateEvent(id, payload, userEmail = 'admin') {
     const event = this.getEventById(id);
     if (!event) {
       throw new Error(`Event with ID ${id} not found.`);
@@ -405,12 +405,12 @@ class EventService {
 
     event.updated_at = new Date().toISOString();
     this.saveStore();
-    this.syncToPostgres(event);
+    await this.syncToPostgres(event);
 
     return event;
   }
 
-  autoFormatEvent(id, userEmail = 'admin') {
+  async autoFormatEvent(id, userEmail = 'admin') {
     const event = this.getEventById(id);
     if (!event) {
       throw new Error(`Event with ID ${id} not found.`);
@@ -430,12 +430,12 @@ class EventService {
 
     event.updated_at = new Date().toISOString();
     this.saveStore();
-    this.syncToPostgres(event);
+    await this.syncToPostgres(event);
 
     return event;
   }
 
-  setPublishStatus(id, newStatus, userEmail = 'admin') {
+  async setPublishStatus(id, newStatus, userEmail = 'admin') {
     const event = this.getEventById(id);
     if (!event) {
       throw new Error(`Event with ID ${id} not found.`);
@@ -453,12 +453,12 @@ class EventService {
     event.updated_at = new Date().toISOString();
 
     this.saveStore();
-    this.syncToPostgres(event);
+    await this.syncToPostgres(event);
 
     return event;
   }
 
-  deleteEvent(id, userEmail = 'admin') {
+  async deleteEvent(id, userEmail = 'admin') {
     const numId = parseInt(id, 10);
     const idx = this.events.findIndex(e => e.id === numId);
     if (idx === -1) {
@@ -467,7 +467,7 @@ class EventService {
 
     const removed = this.events.splice(idx, 1)[0];
     this.saveStore();
-    this.deleteFromPostgres(numId);
+    await this.deleteFromPostgres(numId);
 
     return removed;
   }

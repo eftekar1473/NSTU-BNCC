@@ -393,6 +393,76 @@ async function checkConnection() {
   }
 }
 
+async function queryStrict(text, params) {
+  if (!pool) {
+    throw new Error('PostgreSQL pool is not configured.');
+  }
+  const res = await pool.query(text, params);
+  isPostgresAvailable = true;
+  return res;
+}
+
+async function syncSetting(key, value) {
+  if (!pool) return false;
+  try {
+    await queryStrict(
+      `INSERT INTO site_settings (setting_key, setting_value, updated_at)
+       VALUES ($1, $2, CURRENT_TIMESTAMP)
+       ON CONFLICT (setting_key)
+       DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
+      [key, JSON.stringify(value)]
+    );
+    return true;
+  } catch (err) {
+    console.warn(`[DB Setting Sync Warning (${key})]:`, err.message);
+    return false;
+  }
+}
+
+async function getSetting(key) {
+  if (!pool) return { found: false, value: null };
+  const res = await queryStrict(
+    'SELECT setting_value, updated_at FROM site_settings WHERE setting_key = $1 LIMIT 1',
+    [key]
+  );
+  if (res && res.rows && res.rows.length > 0) {
+    const raw = res.rows[0].setting_value;
+    const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    return { found: true, value, updated_at: res.rows[0].updated_at };
+  }
+  return { found: false, value: null };
+}
+
+async function hydrateFromDatabase() {
+  if (!pool) return;
+  const mappings = [
+    { dbKey: 'platoon_batches', storeKey: 'platoon_batches' },
+    { dbKey: 'news_items', storeKey: 'news' },
+    { dbKey: 'notice_items', storeKey: 'notices' },
+    { dbKey: 'contact_messages', storeKey: 'contact_messages' }
+  ];
+
+  let hydratedAny = false;
+  for (const { dbKey, storeKey } of mappings) {
+    try {
+      const res = await getSetting(dbKey);
+      if (res.found && Array.isArray(res.value)) {
+        inMemoryStore[storeKey] = res.value;
+        hydratedAny = true;
+        console.log(`[DB Store] Hydrated ${storeKey} (${res.value.length} items) from PostgreSQL.`);
+      } else {
+        await syncSetting(dbKey, inMemoryStore[storeKey] || []);
+      }
+    } catch (err) {
+      console.warn(`[DB Store] Hydration warning for ${dbKey}:`, err.message);
+    }
+  }
+
+  if (hydratedAny) {
+    persistStore();
+  }
+}
+
 module.exports = {
   query: async (text, params) => {
     if (pool) {
@@ -408,9 +478,14 @@ module.exports = {
     // Return empty result structure compatible with pg
     return { rows: [], rowCount: 0 };
   },
+  queryStrict,
+  syncSetting,
+  getSetting,
+  hydrateFromDatabase,
   getStore: () => inMemoryStore,
   persistStore,
   isPostgres: () => isPostgresAvailable,
+  hasDatabase: () => Boolean(pool),
   checkConnection,
   getPoolConfig
 };

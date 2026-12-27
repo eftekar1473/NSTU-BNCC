@@ -161,8 +161,18 @@ function buildDefaultBatchStructure(batchId, batchName, session) {
 }
 
 // GET /api/v1/admin/batches (List all batches)
-router.get('/batches', (req, res) => {
+router.get('/batches', async (req, res) => {
   const store = db.getStore();
+  if (db.hasDatabase()) {
+    try {
+      const saved = await db.getSetting('platoon_batches');
+      if (saved.found && Array.isArray(saved.value)) {
+        store.platoon_batches = saved.value;
+      }
+    } catch (err) {
+      console.warn('[Admin Batches Query Fallback]:', err.message);
+    }
+  }
   res.json({
     success: true,
     data: store.platoon_batches || []
@@ -191,20 +201,7 @@ router.post('/batches', async (req, res) => {
 
   store.platoon_batches.push(newBatch);
   db.persistStore();
-
-  if (db.isPostgres()) {
-    try {
-      await db.query(
-        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
-         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
-         ON CONFLICT (setting_key)
-         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
-        [JSON.stringify(store.platoon_batches)]
-      );
-    } catch (err) {
-      console.warn('[Postgres Batches Save Warning]:', err.message);
-    }
-  }
+  await db.syncSetting('platoon_batches', store.platoon_batches);
 
   store.audit_logs.push({
     id: store.audit_logs.length + 1,
@@ -248,20 +245,7 @@ router.put('/batches/:id', async (req, res) => {
 
   store.platoon_batches[index] = { ...store.platoon_batches[index], ...req.body, id: req.params.id };
   db.persistStore();
-
-  if (db.isPostgres()) {
-    try {
-      await db.query(
-        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
-         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
-         ON CONFLICT (setting_key)
-         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
-        [JSON.stringify(store.platoon_batches)]
-      );
-    } catch (err) {
-      console.warn('[Postgres Batches Update Warning]:', err.message);
-    }
-  }
+  await db.syncSetting('platoon_batches', store.platoon_batches);
 
   res.json({
     success: true,
@@ -283,20 +267,7 @@ router.delete('/batches/:id', async (req, res) => {
 
   const removed = store.platoon_batches.splice(index, 1)[0];
   db.persistStore();
-
-  if (db.isPostgres()) {
-    try {
-      await db.query(
-        `INSERT INTO site_settings (setting_key, setting_value, updated_at)
-         VALUES ('platoon_batches', $1, CURRENT_TIMESTAMP)
-         ON CONFLICT (setting_key)
-         DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = CURRENT_TIMESTAMP`,
-        [JSON.stringify(store.platoon_batches)]
-      );
-    } catch (err) {
-      console.warn('[Postgres Batches Delete Warning]:', err.message);
-    }
-  }
+  await db.syncSetting('platoon_batches', store.platoon_batches);
 
   res.json({
     success: true,
@@ -306,7 +277,7 @@ router.delete('/batches/:id', async (req, res) => {
 });
 
 // POST /api/v1/admin/news
-router.post('/news', (req, res) => {
+router.post('/news', async (req, res) => {
   const { title, summary, body, category, status } = req.body;
 
   if (!title || !summary || !body) {
@@ -318,9 +289,10 @@ router.post('/news', (req, res) => {
 
   const store = db.getStore();
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  const nextId = store.news.reduce((max, item) => Math.max(max, item.id || 0), 0) + 1;
 
   const newArticle = {
-    id: store.news.length + 1,
+    id: nextId,
     title: title.trim(),
     slug,
     summary: summary.trim(),
@@ -332,6 +304,7 @@ router.post('/news', (req, res) => {
 
   store.news.push(newArticle);
   db.persistStore();
+  await db.syncSetting('news_items', store.news);
 
   res.status(201).json({
     success: true,
@@ -341,7 +314,7 @@ router.post('/news', (req, res) => {
 });
 
 // DELETE /api/v1/admin/news/:id
-router.delete('/news/:id', (req, res) => {
+router.delete('/news/:id', async (req, res) => {
   const store = db.getStore();
   const id = parseInt(req.params.id, 10);
   const idx = store.news.findIndex((n) => n.id === id);
@@ -355,6 +328,7 @@ router.delete('/news/:id', (req, res) => {
 
   store.news.splice(idx, 1);
   db.persistStore();
+  await db.syncSetting('news_items', store.news);
   res.json({
     success: true,
     message: 'Article deleted successfully.'
@@ -362,7 +336,7 @@ router.delete('/news/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/notices
-router.post('/notices', (req, res) => {
+router.post('/notices', async (req, res) => {
   const { title, description, ref_no } = req.body;
 
   if (!title || !description) {
@@ -374,19 +348,21 @@ router.post('/notices', (req, res) => {
 
   const store = db.getStore();
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const nextId = store.notices.reduce((max, item) => Math.max(max, item.id || 0), 0) + 1;
 
   const newNotice = {
-    id: store.notices.length + 1,
+    id: nextId,
     title: title.trim(),
     slug,
     description: description.trim(),
-    ref_no: ref_no || `BNCC/NSTU/${new Date().getFullYear()}/${store.notices.length + 1}`,
+    ref_no: ref_no || `BNCC/NSTU/${new Date().getFullYear()}/${nextId}`,
     status: 'published',
     published_at: new Date().toISOString().split('T')[0]
   };
 
   store.notices.push(newNotice);
   db.persistStore();
+  await db.syncSetting('notice_items', store.notices);
 
   res.status(201).json({
     success: true,
@@ -396,7 +372,7 @@ router.post('/notices', (req, res) => {
 });
 
 // DELETE /api/v1/admin/notices/:id
-router.delete('/notices/:id', (req, res) => {
+router.delete('/notices/:id', async (req, res) => {
   const store = db.getStore();
   const id = parseInt(req.params.id, 10);
   const idx = store.notices.findIndex((n) => n.id === id);
@@ -410,6 +386,7 @@ router.delete('/notices/:id', (req, res) => {
 
   store.notices.splice(idx, 1);
   db.persistStore();
+  await db.syncSetting('notice_items', store.notices);
   res.json({
     success: true,
     message: 'Notice deleted successfully.'
@@ -452,7 +429,7 @@ router.get('/events/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/events (Create event with starter template or blank canvas)
-router.post('/events', (req, res) => {
+router.post('/events', async (req, res) => {
   const { title, venue, starts_at, event_date } = req.body;
 
   if (!title || !title.trim()) {
@@ -469,7 +446,7 @@ router.post('/events', (req, res) => {
       venue: venue || req.body.location || 'NSTU'
     };
 
-    const newEvent = eventService.createEvent(payload, req.user?.email || 'admin');
+    const newEvent = await eventService.createEvent(payload, req.user?.email || 'admin');
 
     // Also mirror to store.events for backward compatibility
     const store = db.getStore();
@@ -508,9 +485,9 @@ router.post('/events', (req, res) => {
 });
 
 // PUT /api/v1/admin/events/:id (Save draft or update event with multi-page blocks)
-router.put('/events/:id', (req, res) => {
+router.put('/events/:id', async (req, res) => {
   try {
-    const updated = eventService.updateEvent(req.params.id, req.body, req.user?.email || 'admin');
+    const updated = await eventService.updateEvent(req.params.id, req.body, req.user?.email || 'admin');
 
     // Update mirror in store.events
     const store = db.getStore();
@@ -550,9 +527,9 @@ router.put('/events/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/events/:id/auto-format (Rebuild dynamic PDF layout from description and images)
-router.post('/events/:id/auto-format', (req, res) => {
+router.post('/events/:id/auto-format', async (req, res) => {
   try {
-    const updated = eventService.autoFormatEvent(req.params.id, req.user?.email || 'admin');
+    const updated = await eventService.autoFormatEvent(req.params.id, req.user?.email || 'admin');
     res.json({
       success: true,
       message: 'Dynamic PDF layout generated successfully.',
@@ -567,10 +544,10 @@ router.post('/events/:id/auto-format', (req, res) => {
 });
 
 // PATCH /api/v1/admin/events/:id/publish (Toggle or set publish state)
-router.patch('/events/:id/publish', (req, res) => {
+router.patch('/events/:id/publish', async (req, res) => {
   try {
     const targetStatus = req.body.status || 'published';
-    const updated = eventService.setPublishStatus(req.params.id, targetStatus, req.user?.email || 'admin');
+    const updated = await eventService.setPublishStatus(req.params.id, targetStatus, req.user?.email || 'admin');
 
     const store = db.getStore();
     store.audit_logs.push({
@@ -597,9 +574,9 @@ router.patch('/events/:id/publish', (req, res) => {
 });
 
 // DELETE /api/v1/admin/events/:id
-router.delete('/events/:id', (req, res) => {
+router.delete('/events/:id', async (req, res) => {
   try {
-    const removed = eventService.deleteEvent(req.params.id, req.user?.email || 'admin');
+    const removed = await eventService.deleteEvent(req.params.id, req.user?.email || 'admin');
 
     const store = db.getStore();
     const idx = store.events.findIndex(e => e.id === parseInt(req.params.id, 10));
@@ -722,7 +699,7 @@ router.get('/achievements/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/achievements
-router.post('/achievements', (req, res) => {
+router.post('/achievements', async (req, res) => {
   const {
     award_name,
     award_for,
@@ -745,7 +722,7 @@ router.post('/achievements', (req, res) => {
     });
   }
 
-  const created = achievementService.create({
+  const created = await achievementService.create({
     award_name,
     award_for,
     recipient_name,
@@ -779,8 +756,8 @@ router.post('/achievements', (req, res) => {
 });
 
 // PUT /api/v1/admin/achievements/:id
-router.put('/achievements/:id', (req, res) => {
-  const updated = achievementService.update(req.params.id, req.body);
+router.put('/achievements/:id', async (req, res) => {
+  const updated = await achievementService.update(req.params.id, req.body);
   if (!updated) {
     return res.status(404).json({
       success: false,
@@ -807,8 +784,8 @@ router.put('/achievements/:id', (req, res) => {
 });
 
 // DELETE /api/v1/admin/achievements/:id
-router.delete('/achievements/:id', (req, res) => {
-  const ok = achievementService.delete(req.params.id);
+router.delete('/achievements/:id', async (req, res) => {
+  const ok = await achievementService.delete(req.params.id);
   if (!ok) {
     return res.status(404).json({
       success: false,
@@ -901,7 +878,7 @@ router.get('/activities/:id', (req, res) => {
 });
 
 // POST /api/v1/admin/activities
-router.post('/activities', (req, res) => {
+router.post('/activities', async (req, res) => {
   const {
     title,
     category,
@@ -929,7 +906,7 @@ router.post('/activities', (req, res) => {
   }
 
   try {
-    const created = activityService.create({
+    const created = await activityService.create({
       title,
       category,
       short_description: short_description || description || '',
@@ -965,8 +942,8 @@ router.post('/activities', (req, res) => {
 });
 
 // PUT /api/v1/admin/activities/:id
-router.put('/activities/:id', (req, res) => {
-  const updated = activityService.update(req.params.id, req.body);
+router.put('/activities/:id', async (req, res) => {
+  const updated = await activityService.update(req.params.id, req.body);
   if (!updated) {
     return res.status(404).json({
       success: false,
@@ -993,7 +970,7 @@ router.put('/activities/:id', (req, res) => {
 });
 
 // PATCH /api/v1/admin/activities/:id/toggle
-router.patch('/activities/:id/toggle', (req, res) => {
+router.patch('/activities/:id/toggle', async (req, res) => {
   const current = activityService.getById(req.params.id);
   if (!current) {
     return res.status(404).json({
@@ -1003,7 +980,7 @@ router.patch('/activities/:id/toggle', (req, res) => {
   }
 
   const nextStatus = current.status === 'published' ? 'draft' : 'published';
-  const updated = activityService.update(req.params.id, { status: nextStatus });
+  const updated = await activityService.update(req.params.id, { status: nextStatus });
 
   res.json({
     success: true,
@@ -1013,8 +990,8 @@ router.patch('/activities/:id/toggle', (req, res) => {
 });
 
 // DELETE /api/v1/admin/activities/:id
-router.delete('/activities/:id', (req, res) => {
-  const ok = activityService.delete(req.params.id);
+router.delete('/activities/:id', async (req, res) => {
+  const ok = await activityService.delete(req.params.id);
   if (!ok) {
     return res.status(404).json({
       success: false,

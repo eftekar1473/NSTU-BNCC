@@ -227,11 +227,11 @@ router.get('/platoons/batches', async (req, res) => {
   const store = db.getStore();
   let batches = store.platoon_batches || [];
 
-  if (db.isPostgres()) {
+  if (db.hasDatabase()) {
     try {
-      const result = await db.query("SELECT setting_value FROM site_settings WHERE setting_key = 'platoon_batches'");
-      if (result.rows && result.rows.length > 0) {
-        batches = JSON.parse(result.rows[0].setting_value);
+      const saved = await db.getSetting('platoon_batches');
+      if (saved.found && Array.isArray(saved.value)) {
+        batches = saved.value;
         store.platoon_batches = batches;
       }
     } catch (err) {
@@ -247,8 +247,18 @@ router.get('/platoons/batches', async (req, res) => {
 });
 
 // GET /api/v1/platoons/batches/:id
-router.get('/platoons/batches/:id', (req, res) => {
+router.get('/platoons/batches/:id', async (req, res) => {
   const store = db.getStore();
+  if (db.hasDatabase()) {
+    try {
+      const saved = await db.getSetting('platoon_batches');
+      if (saved.found && Array.isArray(saved.value)) {
+        store.platoon_batches = saved.value;
+      }
+    } catch (err) {
+      console.warn('[Batch Query Fallback]:', err.message);
+    }
+  }
   const batch = (store.platoon_batches || []).find(b => b.id === req.params.id);
   if (!batch) {
     return res.status(404).json({
@@ -321,7 +331,7 @@ router.get('/recruitment', (req, res) => {
 });
 
 // POST /api/v1/contact
-router.post('/contact', (req, res) => {
+router.post('/contact', async (req, res) => {
   const { sender_name, sender_email, subject, message } = req.body;
 
   if (!sender_name || !sender_email || !subject || !message) {
@@ -340,8 +350,9 @@ router.post('/contact', (req, res) => {
   }
 
   const store = db.getStore();
+  const nextId = store.contact_messages.reduce((max, item) => Math.max(max, item.id || 0), 0) + 1;
   const newMsg = {
-    id: store.contact_messages.length + 1,
+    id: nextId,
     sender_name: sender_name.trim(),
     sender_email: sender_email.trim(),
     subject: subject.trim(),
@@ -351,6 +362,8 @@ router.post('/contact', (req, res) => {
   };
 
   store.contact_messages.push(newMsg);
+  db.persistStore();
+  await db.syncSetting('contact_messages', store.contact_messages);
 
   res.status(201).json({
     success: true,
