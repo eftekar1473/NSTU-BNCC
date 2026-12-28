@@ -85,6 +85,10 @@ app.get('/achievements', (req, res) => {
   res.sendFile(path.join(rootPath, 'achievements.html'));
 });
 
+app.get('/achievement-submit', (req, res) => {
+  res.sendFile(path.join(rootPath, 'achievement-submit.html'));
+});
+
 app.get('/admin/achievements', (req, res) => {
   res.sendFile(path.join(rootPath, 'admin/achievements.html'));
 });

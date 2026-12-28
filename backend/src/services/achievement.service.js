@@ -301,8 +301,14 @@ class AchievementService {
       });
     }
 
-    // Sort order: Default is DESC (recent date on top, decreasing order)
+    // ALWAYS pin Military Coin winner card(s) at the very top,
+    // then sort remaining records by date (default DESC = newest first)
+    const isMilitaryCoin = (item) => /military\s*coin/i.test(item?.award_name || '');
     list.sort((a, b) => {
+      const aCoin = isMilitaryCoin(a) ? 1 : 0;
+      const bCoin = isMilitaryCoin(b) ? 1 : 0;
+      if (aCoin !== bCoin) return bCoin - aCoin;
+
       const dateA = new Date(a.date || a.created_at || 0).getTime();
       const dateB = new Date(b.date || b.created_at || 0).getTime();
       if (sort === 'asc') {

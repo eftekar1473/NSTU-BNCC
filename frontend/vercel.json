@@ -49,6 +49,10 @@
     {
       "source": "/platoon-update",
       "destination": "/platoon-update.html"
+    },
+    {
+      "source": "/achievement-submit",
+      "destination": "/achievement-submit.html"
     }
   ]
 }

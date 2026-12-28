@@ -10,6 +10,7 @@ const { verifyToken, requireRole } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
+const achievementSubmissionService = require('../services/achievementSubmission.service');
 const siteService = require('../services/site.service');
 const activityService = require('../services/activity.service');
 const platoonSubmissionService = require('../services/platoonSubmission.service');
@@ -940,6 +941,106 @@ router.post('/achievements/upload', upload.single('image'), async (req, res) => 
       isCloud: uploadResult.isCloud
     }
   });
+});
+
+// --- Achievement Submissions (Pending Admin Approval) ---
+
+// GET /api/v1/admin/achievement-submissions
+router.get('/achievement-submissions', async (req, res) => {
+  try {
+    const { status } = req.query;
+    const result = await achievementSubmissionService.listSubmissions({ status });
+    res.json({
+      success: true,
+      counts: result.counts,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'FETCH_FAILED', message: err.message }
+    });
+  }
+});
+
+// POST /api/v1/admin/achievement-submissions/:id/approve
+router.post('/achievement-submissions/:id/approve', async (req, res) => {
+  try {
+    const result = await achievementSubmissionService.approveSubmission(
+      req.params.id,
+      req.body || {},
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'APPROVE_FAILED', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: `Approved "${result.data.achievement.award_name}" (${result.data.achievement.recipient_name}) and added to Achievements.`,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'APPROVE_FAILED', message: err.message }
+    });
+  }
+});
+
+// POST /api/v1/admin/achievement-submissions/:id/reject
+router.post('/achievement-submissions/:id/reject', async (req, res) => {
+  try {
+    const result = await achievementSubmissionService.rejectSubmission(
+      req.params.id,
+      req.body?.admin_note || '',
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'REJECT_FAILED', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: `Rejected achievement submission "${result.data.award_name}".`,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'REJECT_FAILED', message: err.message }
+    });
+  }
+});
+
+// DELETE /api/v1/admin/achievement-submissions/:id
+router.delete('/achievement-submissions/:id', async (req, res) => {
+  try {
+    const result = await achievementSubmissionService.deleteSubmission(
+      req.params.id,
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: 'Achievement submission record deleted.',
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'DELETE_FAILED', message: err.message }
+    });
+  }
 });
 
 // --- Activities & Programs Management Endpoints ---

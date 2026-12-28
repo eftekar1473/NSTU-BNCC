@@ -320,8 +320,14 @@ const BNCCAchievements = (function () {
       result = result.filter(item => item.date === currentFilters.date);
     }
 
-    // SERIAL BY DATE: Recent date will be on top and decreasing order
+    // ALWAYS pin Military Coin winner card(s) at the very top,
+    // then sort remaining cards by date (default DESC = newest first)
+    const isMilitaryCoin = (item) => /military\s*coin/i.test(item?.award_name || '');
     result.sort((a, b) => {
+      const aCoin = isMilitaryCoin(a) ? 1 : 0;
+      const bCoin = isMilitaryCoin(b) ? 1 : 0;
+      if (aCoin !== bCoin) return bCoin - aCoin;
+
       const dateA = new Date(a.date || 0).getTime();
       const dateB = new Date(b.date || 0).getTime();
       if (currentFilters.sort === 'asc') {

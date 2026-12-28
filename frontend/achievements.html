@@ -88,9 +88,9 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Showcase Section -->
+    <!-- Hero Showcase Section (Clean Centered Banner) -->
     <section class="achieve-hero">
-      <div class="container">
+      <div class="container achieve-hero__inner">
         <div class="achieve-hero__badge">
           <span>🎖️</span> Regimental Distinctions
         </div>
@@ -98,7 +98,7 @@
           Cadet <span>Achievements</span>
         </h1>
         <p class="achieve-hero__subtitle">
-          Documenting our victories, military coins, sports triumphs, and distinguished honors earned by NSTU BNCC Cadets across national and regimental camps.
+          Victories, military coins, sports triumphs &amp; distinguished honors earned by NSTU BNCC Cadets.
         </p>
       </div>
     </section>
@@ -155,14 +155,19 @@
           </div>
         </div>
 
-        <!-- Results Counter & Reset Action -->
+        <!-- Results Counter, Reset & Submit Action -->
         <div class="achieve-results-meta">
           <div class="achieve-results-count">
-            Showing <span id="resultsCountNumber">0</span> achievement records (Recent dates on top)
+            Showing <span id="resultsCountNumber">0</span> achievement records <span class="achieve-results-note">• Military Coin pinned on top</span>
           </div>
-          <button type="button" id="resetFiltersBtn" class="achieve-reset-btn" style="display: none;">
-            ✕ Reset All Filters
-          </button>
+          <div class="achieve-results-actions">
+            <button type="button" id="resetFiltersBtn" class="achieve-reset-btn" style="display: none;">
+              ✕ Reset Filters
+            </button>
+            <a href="achievement-submit.html" class="achieve-submit-cta">
+              🏆 Submit an Achievement
+            </a>
+          </div>
         </div>
 
         <!-- Chronological Timeline Stream -->

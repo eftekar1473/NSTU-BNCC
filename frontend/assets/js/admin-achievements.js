@@ -7,6 +7,8 @@ const AdminAchievements = (function () {
   'use strict';
 
   let achievements = [];
+  let submissions = [];
+  let currentSubFilter = 'pending';
   let filterState = {
     search: '',
     camp: '',
@@ -561,10 +563,268 @@ const AdminAchievements = (function () {
     }
   }
 
+  // --- Achievement Submissions Approval Queue ---
+  async function loadSubmissions() {
+    const listEl = document.getElementById('achievementSubmissionsList');
+    if (!listEl) return;
+
+    try {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/achievement-submissions?status=${encodeURIComponent(currentSubFilter)}`, {
+        headers: {
+          'Authorization': `Bearer ${getToken()}`
+        }
+      });
+
+      if (!res.ok) {
+        if (res.status === 401) {
+          window.location.href = 'login.html';
+          return;
+        }
+        listEl.innerHTML = `<div style="text-align: center; padding: 1.25rem; color: #dc2626;">Could not load achievement submissions.</div>`;
+        return;
+      }
+
+      const json = await res.json();
+      submissions = Array.isArray(json.data) ? json.data : [];
+      const counts = json.counts || { pending: 0, approved: 0, rejected: 0, all: submissions.length };
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('achCountPending', counts.pending);
+      setText('achCountApproved', counts.approved);
+      setText('achCountRejected', counts.rejected);
+      setText('achCountAll', counts.all);
+      setText('achSubPendingBadge', `${counts.pending} Pending`);
+
+      renderSubmissions();
+    } catch (err) {
+      console.error(err);
+      listEl.innerHTML = `<div style="text-align: center; padding: 1.25rem; color: #dc2626;">Network error loading submissions.</div>`;
+    }
+  }
+
+  function renderSubmissions() {
+    const listEl = document.getElementById('achievementSubmissionsList');
+    if (!listEl) return;
+
+    if (!submissions.length) {
+      listEl.innerHTML = `<div style="text-align: center; padding: 1.5rem; color: #64748b;">${
+        currentSubFilter === 'pending'
+          ? '🎉 No pending achievement submissions right now.'
+          : `No ${escapeHtml(currentSubFilter)} achievement submissions found.`
+      }</div>`;
+      return;
+    }
+
+    listEl.innerHTML = submissions.map(sub => {
+      const photoSrc = resolveImageUrl(sub.image_url);
+      const statusClass = sub.status === 'approved' ? 'sub-card--approved' : (sub.status === 'rejected' ? 'sub-card--rejected' : '');
+      const badgeClass = `sub-badge--${sub.status || 'pending'}`;
+      const submittedTime = sub.submitted_at ? new Date(sub.submitted_at).toLocaleString() : '';
+
+      const verifyParts = [];
+      if (sub.submitter_cadet_id) verifyParts.push(`<span><strong>Cadet ID:</strong> ${escapeHtml(sub.submitter_cadet_id)}${sub.submitter_batch ? ` (${escapeHtml(sub.submitter_batch)})` : ''}</span>`);
+      if (sub.submitter_student_id) verifyParts.push(`<span><strong>Student ID:</strong> ${escapeHtml(sub.submitter_student_id)}</span>`);
+      if (sub.submitter_department) verifyParts.push(`<span><strong>Dept:</strong> ${escapeHtml(sub.submitter_department)}</span>`);
+      if (sub.submitter_whatsapp) verifyParts.push(`<span><strong>WhatsApp:</strong> ${escapeHtml(sub.submitter_whatsapp)}</span>`);
+      if (sub.note) verifyParts.push(`<span><strong>Note:</strong> ${escapeHtml(sub.note)}</span>`);
+      if (sub.admin_note) verifyParts.push(`<span><strong>Admin Note:</strong> ${escapeHtml(sub.admin_note)}</span>`);
+
+      return `
+        <div class="sub-card ${statusClass}">
+          <div class="sub-photo">
+            <img src="${escapeHtml(photoSrc)}" alt="" onerror="this.src='../assets/images/bncc.png';">
+          </div>
+          <div>
+            <div class="sub-meta-top">
+              <span class="sub-name">${escapeHtml(sub.award_name)}</span>
+              ${sub.award_for ? `<span class="sub-role">• ${escapeHtml(sub.award_for)}</span>` : ''}
+              <span class="sub-badge ${badgeClass}">${escapeHtml(sub.status || 'pending')}</span>
+            </div>
+            <div class="sub-placement">
+              🎖️ ${escapeHtml(sub.recipient_name)} (${escapeHtml(sub.recipient_rank || 'Cadet')})
+              &nbsp;|&nbsp; ⛺ ${escapeHtml(sub.camp_name)}
+              &nbsp;|&nbsp; 📅 ${escapeHtml(sub.date_display || sub.date)}
+              &nbsp;|&nbsp; 🏷️ ${escapeHtml(sub.category || 'Other')}
+            </div>
+            <div class="sub-desc">${escapeHtml(sub.description)}</div>
+            <div class="sub-verify">
+              <span><strong>Ref:</strong> <code>${escapeHtml(sub.id)}</code></span>
+              ${submittedTime ? `<span><strong>Submitted:</strong> ${escapeHtml(submittedTime)}</span>` : ''}
+              ${sub.awarded_by ? `<span><strong>Awarded by:</strong> ${escapeHtml(sub.awarded_by)}</span>` : ''}
+              ${verifyParts.join('')}
+            </div>
+          </div>
+          <div class="sub-actions">
+            ${sub.status === 'pending' ? `
+              <button type="button" class="btn-admin btn-admin-approve" style="padding: 0.42rem 0.7rem; font-size: 0.78rem;" onclick="AdminAchievements.openApproveModal('${escapeHtml(sub.id)}')">✓ Review &amp; Approve</button>
+              <button type="button" class="btn-admin btn-admin-danger" style="padding: 0.38rem 0.7rem; font-size: 0.78rem;" onclick="AdminAchievements.rejectSubmission('${escapeHtml(sub.id)}')">✕ Reject</button>
+            ` : ''}
+            ${sub.status === 'approved' && sub.approved_achievement_id ? `
+              <span style="font-size: 0.75rem; font-weight: 700; color: #15803d; text-align: center;">Live ID #${escapeHtml(String(sub.approved_achievement_id))}</span>
+            ` : ''}
+            <button type="button" class="btn-admin" style="padding: 0.32rem 0.7rem; font-size: 0.74rem;" onclick="AdminAchievements.deleteSubmission('${escapeHtml(sub.id)}')">🗑️ Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openApproveModal(subId) {
+    const sub = submissions.find(s => s.id === subId);
+    if (!sub) return;
+
+    document.getElementById('achApproveSubId').value = sub.id;
+    document.getElementById('achApproveAwardName').value = sub.award_name || '';
+    document.getElementById('achApproveAwardFor').value = sub.award_for || '';
+    document.getElementById('achApproveRecipient').value = sub.recipient_name || '';
+    document.getElementById('achApproveRank').value = sub.recipient_rank || 'Cadet';
+    document.getElementById('achApproveCamp').value = sub.camp_name || '';
+    document.getElementById('achApproveDate').value = sub.date || '';
+    document.getElementById('achApproveCategory').value = sub.category || 'Other';
+    document.getElementById('achApproveAwardedBy').value = sub.awarded_by || '';
+    document.getElementById('achApproveDescription').value = sub.description || '';
+    document.getElementById('achApproveStatus').value = 'published';
+    document.getElementById('achApproveNote').value = '';
+
+    const summary = document.getElementById('achApproveSummary');
+    if (summary) {
+      summary.innerHTML = `Reviewing submission <strong>${escapeHtml(sub.id)}</strong> for <strong>${escapeHtml(sub.recipient_name)}</strong>. You may adjust any field below before publishing live.`;
+    }
+
+    document.getElementById('achApproveModalBackdrop').classList.add('is-open');
+  }
+
+  function closeApproveModal() {
+    const backdrop = document.getElementById('achApproveModalBackdrop');
+    if (backdrop) backdrop.classList.remove('is-open');
+  }
+
+  async function confirmApproveSubmission() {
+    const subId = document.getElementById('achApproveSubId').value;
+    if (!subId) return;
+
+    const btn = document.getElementById('btnConfirmAchApprove');
+    btn.disabled = true;
+    btn.textContent = 'Approving...';
+
+    const payload = {
+      award_name: document.getElementById('achApproveAwardName').value.trim(),
+      award_for: document.getElementById('achApproveAwardFor').value.trim(),
+      recipient_name: document.getElementById('achApproveRecipient').value.trim(),
+      recipient_rank: document.getElementById('achApproveRank').value.trim(),
+      camp_name: document.getElementById('achApproveCamp').value.trim(),
+      date: document.getElementById('achApproveDate').value,
+      category: document.getElementById('achApproveCategory').value,
+      awarded_by: document.getElementById('achApproveAwardedBy').value.trim(),
+      description: document.getElementById('achApproveDescription').value.trim(),
+      status: document.getElementById('achApproveStatus').value,
+      admin_note: document.getElementById('achApproveNote').value.trim()
+    };
+
+    try {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/achievement-submissions/${encodeURIComponent(subId)}/approve`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${getToken()}`
+        },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        alert(json.message || 'Achievement approved and published live!');
+        closeApproveModal();
+        await Promise.all([loadSubmissions(), loadAchievements()]);
+      } else {
+        alert(json?.error?.message || 'Failed to approve submission.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network error approving submission.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✓ Approve & Publish Live';
+    }
+  }
+
+  async function rejectSubmission(subId) {
+    const reason = prompt('Optional reason for rejecting this achievement submission:');
+    if (reason === null) return;
+
+    try {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/achievement-submissions/${encodeURIComponent(subId)}/reject`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${getToken()}`
+        },
+        body: JSON.stringify({ admin_note: reason })
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        await loadSubmissions();
+      } else {
+        alert(json?.error?.message || 'Failed to reject submission.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network error rejecting submission.');
+    }
+  }
+
+  async function deleteSubmission(subId) {
+    if (!confirm('Delete this submission record permanently? (Approved live achievements will remain intact.)')) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`${getApiBase()}/api/v1/admin/achievement-submissions/${encodeURIComponent(subId)}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': `Bearer ${getToken()}`
+        }
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        await loadSubmissions();
+      } else {
+        alert(json?.error?.message || 'Failed to delete submission.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network error deleting submission.');
+    }
+  }
+
+  function initSubmissionHooks() {
+    document.querySelectorAll('#achievementSubmissionsPanel .sub-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#achievementSubmissionsPanel .sub-tab-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentSubFilter = btn.getAttribute('data-status') || 'pending';
+        loadSubmissions();
+      });
+    });
+
+    const refreshBtn = document.getElementById('btnRefreshAchSubs');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', loadSubmissions);
+    }
+
+    const backdrop = document.getElementById('achApproveModalBackdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeApproveModal();
+      });
+    }
+  }
+
   return {
     init: function () {
       initLivePreviewHooks();
       initFilterHooks();
+      initSubmissionHooks();
+      loadSubmissions();
       loadAchievements();
     },
     openCreateModal,
@@ -573,7 +833,12 @@ const AdminAchievements = (function () {
     handleFileSelect,
     handleDirectUrlInput,
     handleSubmit,
-    deleteAchievement
+    deleteAchievement,
+    openApproveModal,
+    closeApproveModal,
+    confirmApproveSubmission,
+    rejectSubmission,
+    deleteSubmission
   };
 })();
 

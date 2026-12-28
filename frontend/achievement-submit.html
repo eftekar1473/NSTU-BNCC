@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Achievement — NSTU BNCC</title>
+  <meta name="description" content="Submit a cadet or platoon achievement, award, or distinction for the NSTU BNCC Achievements wall. Entries are published after admin approval.">
+  <link rel="icon" type="image/png" href="assets/icons/bncc.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/achievements.css">
+  <style>
+    .achieve-form-section {
+      padding: 2.5rem 0 5rem 0;
+    }
+    .achieve-form-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .achieve-form-card {
+      background: rgba(12, 26, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .cf-step-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 0.45rem;
+      margin: 1.5rem 0 1rem 0;
+    }
+    .cf-step-title:first-of-type {
+      margin-top: 0;
+    }
+    .cf-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .cf-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .cf-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .cf-label .req {
+      color: #f87171;
+    }
+    .cf-hint {
+      font-size: 0.79rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .cf-uniform-note {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 7px;
+      background: rgba(212, 175, 55, 0.11);
+      border-left: 3px solid var(--gold-400);
+      color: #fef3c7;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .cf-input,
+    .cf-select,
+    .cf-textarea {
+      width: 100%;
+      background: #071222;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 8px;
+      color: #f8fafc;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cf-textarea {
+      resize: vertical;
+      min-height: 105px;
+      line-height: 1.55;
+    }
+    .cf-input:focus,
+    .cf-select:focus,
+    .cf-textarea:focus {
+      outline: none;
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .cf-select option {
+      background: #071222;
+      color: #f8fafc;
+    }
+    .cf-detect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+    .cf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(7, 18, 34, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+    .cf-chip--error {
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+    }
+    .cf-upload-zone {
+      border: 1.5px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 1.1rem;
+      background: rgba(7, 18, 34, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cf-upload-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-500);
+      color: var(--gold-400);
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .cf-upload-btn:hover {
+      background: var(--gold-500);
+      color: #071222;
+    }
+    .cf-upload-status {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      flex: 1;
+      min-width: 180px;
+    }
+    .cf-upload-status.is-success {
+      color: #4ade80;
+    }
+    .cf-upload-status.is-error {
+      color: #f87171;
+    }
+    .cf-submit-row {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cf-submit-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b89322 100%);
+      color: #071222;
+      border: none;
+      border-radius: 8px;
+      padding: 0.82rem 1.8rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+    }
+    .cf-submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.42);
+    }
+    .cf-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .cf-secondary-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.78rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cf-secondary-btn:hover {
+      border-color: var(--gold-400);
+      color: var(--gold-400);
+    }
+    .cf-alert {
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .cf-alert.is-visible {
+      display: block;
+    }
+    .cf-alert--error {
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    /* Preview Side Panel */
+    .cf-preview-panel {
+      background: rgba(12, 26, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      position: sticky;
+      top: 96px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .cf-preview-panel h3 {
+      color: var(--gold-400);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+    .cf-preview-placement {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    /* Compact vertical adaptation of bncc-card inside sidebar */
+    .ach-preview-card .bncc-card {
+      margin: 0;
+    }
+    .ach-preview-card .bncc-card__inner {
+      display: flex;
+      flex-direction: column;
+      padding: 1.15rem;
+      gap: 1rem;
+    }
+    .ach-preview-card .bncc-card__left {
+      width: 100%;
+    }
+    .ach-preview-card .bncc-card__photo-frame {
+      max-height: 210px;
+      border-width: 2px;
+    }
+    .ach-preview-card .bncc-card__photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .ach-preview-card .bncc-card__cadet-box {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+    }
+    .ach-preview-card .bncc-card__cadet-avatar {
+      width: 38px;
+      height: 38px;
+    }
+    .ach-preview-card .bncc-card__cadet-avatar svg {
+      width: 22px;
+      height: 22px;
+    }
+    .ach-preview-card .bncc-card__cadet-name {
+      font-size: 0.92rem;
+    }
+    .ach-preview-card .bncc-card__cadet-rank {
+      font-size: 0.74rem;
+    }
+    .ach-preview-card .bncc-card__pill {
+      font-size: 0.68rem;
+      padding: 0.22rem 0.85rem;
+    }
+    .ach-preview-card .bncc-card__crest {
+      width: 40px;
+      height: 40px;
+    }
+    .ach-preview-card .bncc-card__award-title {
+      font-size: 1.35rem;
+      margin-top: 0.35rem;
+    }
+    .ach-preview-card .bncc-card__award-for {
+      font-size: 0.82rem;
+    }
+    .ach-preview-card .bncc-card__gold-divider {
+      margin: 0.45rem 0 0.7rem;
+    }
+    .ach-preview-card .bncc-card__description {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-bottom: 0.75rem;
+    }
+    .ach-preview-card .bncc-card__meta-badge {
+      font-size: 0.68rem;
+    }
+    .ach-preview-card .bncc-card__date-box {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+    .ach-preview-card .bncc-card__bottom-bar {
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+    }
+    .ach-preview-card .bncc-card__watermark {
+      font-size: 0.7rem;
+    }
+    .cf-preview-checklist {
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 0.9rem;
+      margin-top: 1rem;
+      font-size: 0.79rem;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+    .cf-preview-checklist strong {
+      color: #e2e8f0;
+    }
+
+    /* Success State */
+    .cf-success-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      display: none;
+    }
+    .cf-success-card.is-visible {
+      display: block;
+    }
+    .cf-success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(22, 163, 74, 0.18);
+      border: 2px solid #4ade80;
+      color: #4ade80;
+      font-size: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .cf-ref-box {
+      display: inline-block;
+      margin: 0.75rem 0 1.25rem 0;
+      padding: 0.45rem 1rem;
+      background: #071222;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--gold-400);
+    }
+
+    @media (max-width: 960px) {
+      .achieve-form-shell {
+        grid-template-columns: 1fr;
+      }
+      .cf-preview-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 600px) {
+      .achieve-form-card {
+        padding: 1.35rem;
+      }
+      .cf-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link" aria-label="NSTU BNCC Home">
+        <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+        <div>
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item nav-item--dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle" id="aboutDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              About <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <li><a href="about.html#glance" class="dropdown-link">BNCC at a Glance</a></li>
+              <li><a href="about.html#history" class="dropdown-link">History of BNCC</a></li>
+              <li><a href="about.html#motto-values" class="dropdown-link">Motto &amp; Core Values</a></li>
+              <li><a href="about.html#spirit" class="dropdown-link">Spirit of BNCC</a></li>
+              <li><a href="about.html#objectives" class="dropdown-link">Objective of BNCC</a></li>
+              <li><a href="about.html#roles-responsibilities" class="dropdown-link">Roles &amp; Responsibilities</a></li>
+            </ul>
+          </li>
+          <li><a href="platoons.html" class="nav-link">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="achievements.html" class="nav-link active">Achievements</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--dark" style="padding: 3rem 0 1.75rem 0; text-align: center;">
+      <div class="container">
+        <span class="section-pretitle" style="color: var(--gold-400);">Official Honors &amp; Awards Submission</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Submit a Cadet Achievement</h1>
+        <p style="color: #cbd5e1; max-width: 720px; margin: 0 auto 1rem auto; font-size: 0.98rem; line-height: 1.6;">
+          Share your military coins, camp trophies, sports victories, or regimental distinctions. Once the Admin approves your submission, your achievement card will appear live on the Achievements page.
+        </p>
+        <a href="achievements.html" class="cf-secondary-btn" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; font-size: 0.85rem;">← Back to Achievements</a>
+      </div>
+    </section>
+
+    <section class="achieve-form-section">
+      <div class="achieve-form-shell">
+        <!-- Main Form Card -->
+        <div class="achieve-form-card">
+          <div id="formAlert" class="cf-alert" role="alert"></div>
+
+          <form id="achievementSubmissionForm" novalidate>
+            <!-- SECTION 1 -->
+            <div class="cf-step-title">1. Achievement &amp; Award Details (Publicly Displayed)</div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afAwardName">Award Name <span class="req">*</span></label>
+                <input type="text" id="afAwardName" class="cf-input" placeholder="e.g. MILITARY COIN" maxlength="140" required>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afAwardFor">Award For / Subtitle <span class="req">*</span></label>
+                <input type="text" id="afAwardFor" class="cf-input" placeholder="e.g. FOR TOP QUIZ PERFORMER" maxlength="160" required>
+              </div>
+            </div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afRecipientName">Recipient Name / Contingent <span class="req">*</span></label>
+                <input type="text" id="afRecipientName" class="cf-input" placeholder="e.g. SANJIDA AKTER" maxlength="140" required>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afRecipientRank">Cadet Rank / Designation</label>
+                <input type="text" id="afRecipientRank" class="cf-input" placeholder="e.g. Cadet Corporal" maxlength="100" list="bnccRanksList">
+                <datalist id="bnccRanksList">
+                  <option value="Cadet Under Officer (CUO)"></option>
+                  <option value="Cadet Sergeant"></option>
+                  <option value="Cadet Corporal"></option>
+                  <option value="Cadet Lance Corporal"></option>
+                  <option value="Cadet"></option>
+                  <option value="Platoon Contingent"></option>
+                  <option value="Sports Squad"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afCampName">Camp / Event Name <span class="req">*</span></label>
+                <input type="text" id="afCampName" class="cf-input" placeholder="e.g. Central Camping (02) – 2025" maxlength="160" list="existingCampsList" required>
+                <datalist id="existingCampsList"></datalist>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afDate">Date of Achievement <span class="req">*</span></label>
+                <input type="date" id="afDate" class="cf-input" required>
+              </div>
+            </div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afCategory">Category / Discipline <span class="req">*</span></label>
+                <select id="afCategory" class="cf-select" required>
+                  <option value="Quiz">Quiz</option>
+                  <option value="Football">Football</option>
+                  <option value="Badminton">Badminton</option>
+                  <option value="Drill & March-Past">Drill &amp; March-Past</option>
+                  <option value="Firing / Marksmanship">Firing / Marksmanship</option>
+                  <option value="Civic Service">Civic Service</option>
+                  <option value="Athletics">Athletics</option>
+                  <option value="Leadership">Leadership</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afAwardedBy">Awarded By (Dignitary / Authority)</label>
+                <input type="text" id="afAwardedBy" class="cf-input" placeholder="e.g. Brigadier General Humayun Kabir, Sir" maxlength="160">
+              </div>
+            </div>
+
+            <div class="cf-field">
+              <label class="cf-label" for="afDescription">Description / Citation <span class="req">*</span></label>
+              <textarea id="afDescription" class="cf-textarea" rows="4" maxlength="1500" placeholder="Describe what was achieved, who presented the award, and the camp/competition details..." required></textarea>
+              <span class="cf-hint">Key terms like the award name, camp name, and dignitary are highlighted in gold automatically on the card.</span>
+            </div>
+
+            <div class="cf-field">
+              <label class="cf-label" for="afPhotoFile">Ceremony / Award Photograph</label>
+              <div class="cf-upload-zone">
+                <label class="cf-upload-btn" for="afPhotoFile">
+                  📷 Upload Photo
+                </label>
+                <input type="file" id="afPhotoFile" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <input type="hidden" id="afPhotoUrl" value="">
+                <div class="cf-upload-status" id="afUploadStatus">
+                  JPG, PNG, or WebP (max 5 MB).
+                </div>
+                <button type="button" id="afClearPhotoBtn" class="cf-secondary-btn" style="display: none; padding: 0.35rem 0.75rem; font-size: 0.78rem;">Remove</button>
+              </div>
+              <div class="cf-uniform-note">
+                <strong>Tip:</strong> Clear photos of the award ceremony, trophy, medal, or certificate help the Admin verify and approve your submission faster.
+              </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="cf-step-title">2. Verification Details (Admin Only — Not Public)</div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afCadetId">Your Cadet ID (Optional, 8 Digits)</label>
+                <input type="text" id="afCadetId" class="cf-input" placeholder="e.g. 23060700" maxlength="8" inputmode="numeric" pattern="\d{8}" autocomplete="off">
+                <div class="cf-detect-chips" id="afDetectChips"></div>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afStudentId">NSTU Student ID (Optional)</label>
+                <input type="text" id="afStudentId" class="cf-input" placeholder="e.g. MUH2201001M" maxlength="40">
+              </div>
+            </div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="afDepartment">Department (Optional)</label>
+                <select id="afDepartment" class="cf-select">
+                  <option value="">Select Department</option>
+                </select>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="afWhatsapp">WhatsApp (Optional)</label>
+                <input type="tel" id="afWhatsapp" class="cf-input" placeholder="e.g. 01XXXXXXXXX" maxlength="30">
+              </div>
+            </div>
+
+            <div class="cf-field">
+              <label class="cf-label" for="afNote">Optional Note for Admin</label>
+              <input type="text" id="afNote" class="cf-input" placeholder="e.g. Team award won by Platoon-01 cadets during ATC" maxlength="400">
+            </div>
+
+            <div class="cf-submit-row">
+              <button type="submit" class="cf-submit-btn" id="afSubmitBtn">Submit for Approval</button>
+              <a href="achievements.html" class="cf-secondary-btn">Cancel</a>
+            </div>
+          </form>
+
+          <!-- Success State -->
+          <div id="afSuccessCard" class="cf-success-card">
+            <div class="cf-success-icon">✓</div>
+            <h2 style="color: #4ade80; font-size: 1.45rem; margin-bottom: 0.4rem;">Submission Received!</h2>
+            <p style="color: #cbd5e1; max-width: 520px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;" id="afSuccessMessage">
+              Your achievement has been sent to the NSTU BNCC Admin panel for review. Once approved, it will automatically appear on the Achievements page.
+            </p>
+            <div class="cf-ref-box" id="afSuccessRef">REF: —</div>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+              <a href="achievements.html" class="cf-submit-btn" style="text-decoration: none;">View Achievements Page</a>
+              <button type="button" class="cf-secondary-btn" id="afSubmitAnotherBtn">Submit Another Achievement</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Card Preview Panel -->
+        <aside class="cf-preview-panel" aria-label="Live achievement card preview">
+          <h3>Live Card Preview</h3>
+          <div class="cf-preview-placement">Updates automatically as you type</div>
+
+          <div class="ach-preview-card" id="achLivePreview">
+            <!-- Rendered by assets/js/achievement-submit.js -->
+          </div>
+
+          <div class="cf-preview-checklist">
+            <div><strong>How it works:</strong></div>
+            <div>• Fill in the award, recipient, camp, date &amp; citation.</div>
+            <div>• Upload a clear photo of the ceremony, trophy, or coin.</div>
+            <div>• Your entry stays pending until Admin verifies &amp; approves it.</div>
+            <div>• Once approved, it publishes live on <a href="achievements.html" style="color: var(--gold-400);">achievements.html</a> sorted by date.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+            <div>
+              <strong style="color: #ffffff; font-size: 1.15rem; display: block; line-height: 1.2;">NSTU BNCC</strong>
+              <small style="color: var(--gold-400); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; font-size: 0.72rem;">ARMY WING</small>
+            </div>
+          </div>
+          <p>
+            Noakhali Science and Technology University Bangladesh National Cadet Corps represents youth empowerment, military discipline, and selfless community service.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-nav">
+            <li><a href="about.html">About NSTU BNCC</a></li>
+            <li><a href="platoons.html">Platoon Information</a></li>
+            <li><a href="activities.html">Training &amp; Drills</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="recruitment.html">Recruitment FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Affiliations</h4>
+          <ul class="footer-nav">
+            <li><a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">NSTU Official Website ↗</a></li>
+            <li><a href="https://bncc.info/" target="_blank" rel="noopener noreferrer">BNCC National HQ ↗</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="admin/login.html" style="color: var(--gold-400);">Admin Portal 🔒</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-developer">
+          <div class="footer-developer__photo-frame">
+            <img src="assets/Developer/developer.png" alt="Eftekar Hossen - Developer" class="footer-developer__img" width="125" height="155" loading="lazy">
+          </div>
+          <div class="footer-developer__info">
+            <span class="footer-developer__label">Developed by :</span>
+            <h4 class="footer-developer__name">Eftekar Hossen</h4>
+            <div class="footer-developer__rank">Cadet Sergeant</div>
+            <div class="footer-developer__meta">Platoon – 01</div>
+            <div class="footer-developer__meta">NSTU BNCC</div>
+            <div class="footer-developer__meta">6 Battalion , D Company</div>
+            <div class="footer-developer__meta">Mainamati Regiment</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/achievement-submit.js"></script>
+</body>
+</html>

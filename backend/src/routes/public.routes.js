@@ -9,6 +9,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
+const achievementSubmissionService = require('../services/achievementSubmission.service');
 const siteService = require('../services/site.service');
 const activityService = require('../services/activity.service');
 const platoonSubmissionService = require('../services/platoonSubmission.service');
@@ -42,6 +43,8 @@ function createSimpleRateLimiter(maxRequests, windowMs) {
 
 const cadetUploadLimiter = createSimpleRateLimiter(12, 15 * 60 * 1000);
 const cadetSubmitLimiter = createSimpleRateLimiter(15, 15 * 60 * 1000);
+const achievementUploadLimiter = createSimpleRateLimiter(12, 15 * 60 * 1000);
+const achievementSubmitLimiter = createSimpleRateLimiter(15, 15 * 60 * 1000);
 
 // Cache public GET endpoints briefly on Edge CDN (Vercel) so visitors load instantly even during backend cold-starts,
 // while max-age=0 ensures browsers always revalidate and never get stuck on old data after an admin update.
@@ -461,6 +464,91 @@ router.get('/achievements', (req, res) => {
       categories: achievementService.getCategories()
     }
   });
+});
+
+// GET /api/v1/achievements/form-config — Returns categories, ranks, camps & departments for submission form
+router.get('/achievements/form-config', (req, res) => {
+  res.json({
+    success: true,
+    data: achievementSubmissionService.getFormConfig()
+  });
+});
+
+// POST /api/v1/achievements/submissions/upload — Public ceremony photo upload (images only, max 5MB)
+router.post('/achievements/submissions/upload', achievementUploadLimiter, (req, res, next) => {
+  upload.publicImageUpload.single('photo')(req, res, (err) => {
+    if (err) {
+      return res.status(err.status || 400).json({
+        success: false,
+        error: {
+          code: err.code || 'UPLOAD_ERROR',
+          message: err.code === 'LIMIT_FILE_SIZE'
+            ? 'Image is too large. Maximum allowed size is 5 MB.'
+            : (err.message || 'Invalid image file.')
+        }
+      });
+    }
+    next();
+  });
+}, async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'FILE_MISSING', message: 'Please select an image file (JPG, PNG, or WebP).' }
+    });
+  }
+
+  try {
+    const uploadResult = await upload.handleCloudinaryUpload(req.file);
+    res.status(201).json({
+      success: true,
+      message: 'Ceremony photo uploaded successfully.',
+      data: {
+        url: uploadResult.url,
+        path: uploadResult.url,
+        filename: req.file.filename,
+        size: req.file.size,
+        isCloud: uploadResult.isCloud
+      }
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'UPLOAD_FAILED', message: 'Failed to process uploaded photo.' }
+    });
+  }
+});
+
+// POST /api/v1/achievements/submissions — Public achievement submission (requires admin approval)
+router.post('/achievements/submissions', achievementSubmitLimiter, async (req, res) => {
+  try {
+    const result = await achievementSubmissionService.createSubmission(req.body || {});
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'VALIDATION_ERROR', message: result.error }
+      });
+    }
+
+    res.status(201).json({
+      success: true,
+      message: 'Your achievement has been submitted for admin approval. It will appear on the Achievements page once approved.',
+      data: {
+        id: result.data.id,
+        status: result.data.status,
+        award_name: result.data.award_name,
+        recipient_name: result.data.recipient_name,
+        camp_name: result.data.camp_name,
+        submitted_at: result.data.submitted_at
+      }
+    });
+  } catch (err) {
+    console.error('[Achievement Submission Error]:', err);
+    res.status(500).json({
+      success: false,
+      error: { code: 'SUBMISSION_FAILED', message: 'Could not save your achievement submission. Please try again.' }
+    });
+  }
 });
 
 // GET /api/v1/achievements/:id

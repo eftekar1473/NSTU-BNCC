@@ -260,6 +260,7 @@ const inMemoryStore = {
   ],
   contact_messages: [],
   cadet_submissions: [],
+  achievement_submissions: [],
   audit_logs: [
     {
       id: 1,
@@ -324,12 +325,18 @@ if (savedCadetSubmissions && Array.isArray(savedCadetSubmissions)) {
   inMemoryStore.cadet_submissions = savedCadetSubmissions;
 }
 
+const savedAchievementSubmissions = loadDiskStore('achievement_submissions.json', null);
+if (savedAchievementSubmissions && Array.isArray(savedAchievementSubmissions)) {
+  inMemoryStore.achievement_submissions = savedAchievementSubmissions;
+}
+
 function persistStore() {
   saveDiskStore('platoons_store.json', inMemoryStore.platoon_batches);
   saveDiskStore('news_store.json', inMemoryStore.news);
   saveDiskStore('notices_store.json', inMemoryStore.notices);
   saveDiskStore('contact_messages.json', inMemoryStore.contact_messages);
   saveDiskStore('cadet_submissions.json', inMemoryStore.cadet_submissions);
+  saveDiskStore('achievement_submissions.json', inMemoryStore.achievement_submissions);
 }
 
 function getPoolConfig() {
@@ -447,7 +454,8 @@ async function hydrateFromDatabase() {
     { dbKey: 'news_items', storeKey: 'news' },
     { dbKey: 'notice_items', storeKey: 'notices' },
     { dbKey: 'contact_messages', storeKey: 'contact_messages' },
-    { dbKey: 'cadet_submissions', storeKey: 'cadet_submissions' }
+    { dbKey: 'cadet_submissions', storeKey: 'cadet_submissions' },
+    { dbKey: 'achievement_submissions', storeKey: 'achievement_submissions' }
   ];
 
   let hydratedAny = false;
