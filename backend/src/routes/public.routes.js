@@ -11,15 +11,96 @@ const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
 const siteService = require('../services/site.service');
 const activityService = require('../services/activity.service');
+const platoonSubmissionService = require('../services/platoonSubmission.service');
+const upload = require('../middleware/upload');
 const cloudinaryConfig = require('../config/cloudinary');
 const { JWT_SECRET } = require('../config/security');
 
-// Ensure all public API responses are never cached by browsers/proxies so admin updates reflect instantly
+function createSimpleRateLimiter(maxRequests, windowMs) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip || 'unknown';
+    const now = Date.now();
+    const record = hits.get(ip);
+    if (!record || now - record.start > windowMs) {
+      hits.set(ip, { start: now, count: 1 });
+      return next();
+    }
+    record.count += 1;
+    if (record.count > maxRequests) {
+      return res.status(429).json({
+        success: false,
+        error: {
+          code: 'RATE_LIMITED',
+          message: 'Too many requests. Please wait a few minutes before trying again.'
+        }
+      });
+    }
+    next();
+  };
+}
+
+const cadetUploadLimiter = createSimpleRateLimiter(12, 15 * 60 * 1000);
+const cadetSubmitLimiter = createSimpleRateLimiter(15, 15 * 60 * 1000);
+
+// Cache public GET endpoints briefly on Edge CDN (Vercel) so visitors load instantly even during backend cold-starts,
+// while max-age=0 ensures browsers always revalidate and never get stuck on old data after an admin update.
 router.use((req, res, next) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate, proxy-revalidate');
-  res.setHeader('Pragma', 'no-cache');
-  res.setHeader('Expires', '0');
+  if (req.path === '/health' || req.method !== 'GET' || req.query._fresh || req.headers.authorization) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
+  }
   next();
+});
+
+// GET /api/v1/bootstrap — Single consolidated public payload for instant first-load hydration
+router.get('/bootstrap', async (req, res) => {
+  const store = db.getStore();
+  let batches = store.platoon_batches || [];
+
+  // Only query PostgreSQL directly on explicit fresh refresh; normal requests read from
+  // hydrated in-memory state so responses return in milliseconds without DB cold-start delays.
+  if (req.query._fresh && db.hasDatabase()) {
+    try {
+      const saved = await db.getSetting('platoon_batches');
+      if (saved.found && Array.isArray(saved.value)) {
+        batches = saved.value;
+        store.platoon_batches = batches;
+      }
+    } catch (err) {
+      console.warn('[Bootstrap Batches Fallback]:', err.message);
+    }
+  }
+
+  const dynamicEvents = eventService.getAllEvents({ publishedOnly: true }).map(ev => ({
+    ...ev,
+    starts_at: ev.event_date || ev.starts_at,
+    description: ev.short_description || ev.description
+  }));
+
+  const eventsData = dynamicEvents.length > 0 ? dynamicEvents : (store.events || []);
+
+  res.json({
+    success: true,
+    version: db.getDataVersion ? db.getDataVersion() : Date.now(),
+    data: {
+      hero: siteService.getHeroSettings(),
+      platoons: siteService.getPlatoonSettings(),
+      about: siteService.getAboutSettings(),
+      developer: siteService.getDeveloperSettings(),
+      news: (store.news || []).filter((item) => item.status === 'published'),
+      notices: store.notices || [],
+      events: eventsData,
+      calendar: store.events || [],
+      activities: activityService.getAll({ status: 'published' }),
+      activity_categories: activityService.getCategories(),
+      achievements: achievementService.getAll({ sort: 'desc', status: 'published' }),
+      platoon_batches: batches
+    }
+  });
 });
 
 // GET /api/v1/health
@@ -176,7 +257,7 @@ router.get('/activities', (req, res) => {
     status: 'published'
   });
 
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
   res.json({
     success: true,
     count: data.length,
@@ -189,7 +270,7 @@ router.get('/activities', (req, res) => {
 
 // GET /api/v1/activities/categories
 router.get('/activities/categories', (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
   res.json({
     success: true,
     data: activityService.getCategories()
@@ -206,7 +287,7 @@ router.get('/activities/:id', (req, res) => {
     });
   }
 
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
   res.json({ success: true, data: item });
 });
 
@@ -227,7 +308,7 @@ router.get('/platoons/batches', async (req, res) => {
   const store = db.getStore();
   let batches = store.platoon_batches || [];
 
-  if (db.hasDatabase()) {
+  if (req.query._fresh && db.hasDatabase()) {
     try {
       const saved = await db.getSetting('platoon_batches');
       if (saved.found && Array.isArray(saved.value)) {
@@ -239,7 +320,11 @@ router.get('/platoons/batches', async (req, res) => {
     }
   }
 
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  if (req.query._fresh) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=300');
+  }
   res.json({
     success: true,
     data: batches
@@ -267,6 +352,90 @@ router.get('/platoons/batches/:id', async (req, res) => {
     });
   }
   res.json({ success: true, data: batch });
+});
+
+// GET /api/v1/platoons/form-config — Returns batch prefixes, departments & rank roles
+router.get('/platoons/form-config', (req, res) => {
+  res.json({
+    success: true,
+    data: platoonSubmissionService.getFormConfig()
+  });
+});
+
+// POST /api/v1/platoons/submissions/upload — Public cadet portrait photo upload (images only, max 5MB)
+router.post('/platoons/submissions/upload', cadetUploadLimiter, (req, res, next) => {
+  upload.publicImageUpload.single('photo')(req, res, (err) => {
+    if (err) {
+      return res.status(err.status || 400).json({
+        success: false,
+        error: {
+          code: err.code || 'UPLOAD_ERROR',
+          message: err.code === 'LIMIT_FILE_SIZE'
+            ? 'Image is too large. Maximum allowed size is 5 MB.'
+            : (err.message || 'Invalid image file.')
+        }
+      });
+    }
+    next();
+  });
+}, async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      error: { code: 'FILE_MISSING', message: 'Please select an image file (JPG, PNG, or WebP).' }
+    });
+  }
+
+  try {
+    const uploadResult = await upload.handleCloudinaryUpload(req.file);
+    res.status(201).json({
+      success: true,
+      message: 'Portrait photo uploaded successfully.',
+      data: {
+        url: uploadResult.url,
+        path: uploadResult.url,
+        filename: req.file.filename,
+        size: req.file.size,
+        isCloud: uploadResult.isCloud
+      }
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'UPLOAD_FAILED', message: 'Failed to process uploaded photo.' }
+    });
+  }
+});
+
+// POST /api/v1/platoons/submissions — Public cadet roster submission (requires admin approval)
+router.post('/platoons/submissions', cadetSubmitLimiter, async (req, res) => {
+  try {
+    const result = await platoonSubmissionService.createSubmission(req.body || {});
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'VALIDATION_ERROR', message: result.error }
+      });
+    }
+
+    res.status(201).json({
+      success: true,
+      message: 'Your details have been submitted for admin approval. They will appear on the Platoons page once approved.',
+      data: {
+        id: result.data.id,
+        status: result.data.status,
+        placement_label: result.data.placement_label,
+        name: result.data.name,
+        submitted_at: result.data.submitted_at
+      }
+    });
+  } catch (err) {
+    console.error('[Cadet Submission Error]:', err);
+    res.status(500).json({
+      success: false,
+      error: { code: 'SUBMISSION_FAILED', message: 'Could not save your submission. Please try again.' }
+    });
+  }
 });
 
 // GET /api/v1/achievements (Public honors listing, sorted desc by date, filterable)

@@ -25,6 +25,8 @@ backend/uploads/*
 !backend/uploads/camp2025/**
 !backend/uploads/disaster/
 !backend/uploads/disaster/**
+backend/data/cadet_submissions.json
+backend/data/cadet_submissions.json.tmp
 
 # Logs & Debugging
 *.log

@@ -87,14 +87,6 @@
   </header>
 
   <main id="main-content">
-    <section class="section section--dark" style="padding: 3.5rem 0 2rem 0; text-align: center;">
-      <div class="container">
-        <span class="section-pretitle" style="color: var(--gold-400);">Meet our proud cadets of</span>
-        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Platoon-1 &amp; Platoon-2</h1>
-        <p style="color: #cbd5e1; max-width: 860px; margin: 0 auto; font-size: 1.05rem; line-height: 1.65;">Explore the organizational structure, leadership hierarchy, and training activities of Platoon-1 and Platoon-2, representing the male and female cadet contingents of NSTU BNCC Army Wing, guided by the motto “Knowledge &amp; Discipline” and inspired by the spirit of “The Volunteers.”</p>
-      </div>
-    </section>
-
     <!-- Platoon Hierarchy & Cadet Formation Section -->
     <section class="platoon-hierarchy-section" id="platoonHierarchySection">
       <div class="hierarchy-container">
@@ -128,8 +120,9 @@
           </div>
 
           <div class="batch-status-display">
-            <span class="batch-indicator-dot" aria-hidden="true"></span>
-            <span>Displaying: <strong id="batchCurrentHeading" style="color: var(--gold-400);">1st Batch Hierarchy</strong></span>
+            <a href="platoon-update.html" class="btn btn--gold" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.2rem; border-radius: 7px; background: linear-gradient(135deg, #d4af37 0%, #b89322 100%); color: #071222; font-weight: 800; font-size: 0.88rem; text-decoration: none; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28); white-space: nowrap;">
+              📝 Submit / Update My Cadet Info
+            </a>
           </div>
 
           <!-- Platoon formation filter buttons for tablet and mobile views -->
@@ -138,6 +131,11 @@
             <button type="button" class="filter-btn" data-view="platoon-1">Platoon 1 (Male)</button>
             <button type="button" class="filter-btn" data-view="platoon-2">Platoon 2 (Female)</button>
           </div>
+        </div>
+
+        <div style="text-align: center; padding: 0.25rem 0 0.75rem 0;">
+          <span class="section-pretitle" style="color: var(--gold-400); margin-bottom: 0.2rem; display: inline-block;">Meet our proud cadets of</span>
+          <h1 style="color: #ffffff; margin: 0; line-height: 1.15;">NSTU BNCC Platoon</h1>
         </div>
 
         <!-- Dynamic Hierarchy Batches Stage -->
@@ -149,9 +147,25 @@
         <span class="rank-banner-pill">Cadet Under Officer</span>
         <div class="rank-banner-arrow rank-banner-arrow--right"></div>
       </div>
-
-      <div class="cuo-command-stage">
-        
+      <div class="command-podium-stage">
+        <div class="podium-slot podium-slot--sgt-p1">
+          <span class="podium-slot-label podium-slot-label--p1">Platoon — 01 • Sgt</span>
+          
+      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <img class="cadet-photo-img" src="https://nstu-bncc-backend.onrender.com/uploads/WhatsApp_Image_2026-10-15_at_8_32_11_PM_1792213258054.jpeg" alt="Eftekar Hossen" loading="lazy">
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Eftekar Hossen</div>
+          <div class="cadet-rank-sub">Platoon Sergeant</div>
+        </div>
+      </div>
+        </div>
+        <div class="podium-slot podium-slot--cuo">
+          
       <div class="cadet-slot-card cadet-slot-card--cuo cadet-card--cuo-top">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -166,587 +180,9 @@
           <div class="cadet-rank-sub">Cadet Under Officer (CUO)</div>
         </div>
       </div>
-  
-      </div>
-
-      <div class="hierarchy-rank-banner rank-banner--sgt">
-        <div class="rank-banner-arrow rank-banner-arrow--left"></div>
-        <span class="rank-banner-pill">Cadet Sergeant</span>
-        <div class="rank-banner-arrow rank-banner-arrow--right"></div>
-      </div>
-
-      <div class="platoons-formation-wrapper" id="formation-batch-1">
-        
-      <div class="platoon-box platoon-box--p1" id="platoon1-box">
-        <div class="platoon-box-header">
-          <span class="platoon-badge platoon-badge--male">PLATOON — 01</span>
-          <h3 class="platoon-box-title">Platoon 1 (Male Cadets)</h3>
         </div>
-
-        <div class="platoon-sergeant-tier">
-          
-      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <img class="cadet-photo-img" src="https://nstu-bncc-backend.onrender.com/uploads/WhatsApp_Image_2026-10-15_at_8_32_11_PM_1792213258054.jpeg" alt="Eftekar Hossen" loading="lazy">
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Eftekar Hossen</div>
-          <div class="cadet-rank-sub">Platoon Sergeant</div>
-        </div>
-      </div>
-  
-        </div>
-
-        <div class="inner-rank-divider">
-          <span class="divider-line"></span>
-          <span class="divider-pill">Cadet Corporal</span>
-          <span class="divider-line"></span>
-        </div>
-
-        <div class="platoon-sections-grid">
-          
-            <div class="section-column">
-              <div class="section-column-header">
-                <span class="section-header-title">Section-1</span>
-              </div>
-
-              <div class="section-rank-unit unit--cpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--cpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Corporal Name</div>
-          <div class="cadet-rank-sub">Section Commander</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
-              <div class="section-rank-unit unit--lcpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--lcpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet L/Cpl Name</div>
-          <div class="cadet-rank-sub">Section 2IC</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
-              <div class="section-cadets-grid">
-                
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 1</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 2</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 3</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 4</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 5</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 6</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 7</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 8</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-              </div>
-            </div>
-          
-            <div class="section-column">
-              <div class="section-column-header">
-                <span class="section-header-title">Section-2</span>
-              </div>
-
-              <div class="section-rank-unit unit--cpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--cpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Corporal Name</div>
-          <div class="cadet-rank-sub">Section Commander</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
-              <div class="section-rank-unit unit--lcpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--lcpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet L/Cpl Name</div>
-          <div class="cadet-rank-sub">Section 2IC</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
-              <div class="section-cadets-grid">
-                
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 9</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 10</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 11</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 12</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 13</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 14</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 15</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 16</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-              </div>
-            </div>
-          
-            <div class="section-column">
-              <div class="section-column-header">
-                <span class="section-header-title">Section-3</span>
-              </div>
-
-              <div class="section-rank-unit unit--cpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--cpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Corporal Name</div>
-          <div class="cadet-rank-sub">Section Commander</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
-              <div class="section-rank-unit unit--lcpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--lcpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet L/Cpl Name</div>
-          <div class="cadet-rank-sub">Section 2IC</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
-              <div class="section-cadets-grid">
-                
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 17</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 18</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 19</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 20</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 21</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 22</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 23</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 24</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-              </div>
-            </div>
-          
-        </div>
-      </div>
-  
-        
-      <div class="platoon-box platoon-box--p2" id="platoon2-box">
-        <div class="platoon-box-header">
-          <span class="platoon-badge platoon-badge--female">PLATOON — 02</span>
-          <h3 class="platoon-box-title">Platoon 2 (Female Cadets)</h3>
-        </div>
-
-        <div class="platoon-sergeant-tier">
+        <div class="podium-slot podium-slot--sgt-p2">
+          <span class="podium-slot-label podium-slot-label--p2">Platoon — 02 • Sgt</span>
           
       <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
@@ -762,22 +198,26 @@
           <div class="cadet-rank-sub">Platoon Sergeant</div>
         </div>
       </div>
-  
         </div>
-
+      </div>
+      <div class="platoons-formation-wrapper" id="formation-batch-1">
+        
+      <div class="platoon-box platoon-box--p1" id="platoon1-box">
+        <div class="platoon-box-header">
+          <span class="platoon-badge platoon-badge--male">PLATOON — 01</span>
+          <h3 class="platoon-box-title">Platoon 1 (Male Cadets)</h3>
+        </div>
         <div class="inner-rank-divider">
           <span class="divider-line"></span>
           <span class="divider-pill">Cadet Corporal</span>
           <span class="divider-line"></span>
         </div>
-
         <div class="platoon-sections-grid">
           
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-1</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -794,13 +234,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -817,13 +252,8 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -840,7 +270,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -855,7 +284,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -870,7 +298,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -885,75 +312,12 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 5</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 6</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 7</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 8</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
-          
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-2</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -970,13 +334,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -993,13 +352,108 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
+              <div class="section-micro-divider"><span>Cadet</span></div>
+              <div class="section-cadets-grid">
+                
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 5</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 6</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 7</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 8</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
               </div>
-
+            </div>
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">Section-3</span>
+              </div>
+              <div class="section-rank-unit unit--cpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--cpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Corporal Name</div>
+          <div class="cadet-rank-sub">Section Commander</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
+              <div class="section-rank-unit unit--lcpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--lcpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet L/Cpl Name</div>
+          <div class="cadet-rank-sub">Section 2IC</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -1016,7 +470,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1031,7 +484,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1046,7 +498,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1061,75 +512,27 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 13</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 14</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 15</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 16</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
+        </div>
+      </div>
+        
+      <div class="platoon-box platoon-box--p2" id="platoon2-box">
+        <div class="platoon-box-header">
+          <span class="platoon-badge platoon-badge--female">PLATOON — 02</span>
+          <h3 class="platoon-box-title">Platoon 2 (Female Cadets)</h3>
+        </div>
+        <div class="inner-rank-divider">
+          <span class="divider-line"></span>
+          <span class="divider-pill">Cadet Corporal</span>
+          <span class="divider-line"></span>
+        </div>
+        <div class="platoon-sections-grid">
           
             <div class="section-column">
               <div class="section-column-header">
-                <span class="section-header-title">Section-3</span>
+                <span class="section-header-title">Section-1</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -1146,13 +549,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -1169,13 +567,8 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -1188,11 +581,10 @@
           <span class="photo-size-spec">1063 × 1299</span>
         </div>
         <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 17</div>
+          <div class="cadet-name">Cadet Name 1</div>
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1203,11 +595,10 @@
           <span class="photo-size-spec">1063 × 1299</span>
         </div>
         <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 18</div>
+          <div class="cadet-name">Cadet Name 2</div>
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1218,11 +609,10 @@
           <span class="photo-size-spec">1063 × 1299</span>
         </div>
         <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 19</div>
+          <div class="cadet-name">Cadet Name 3</div>
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1233,81 +623,216 @@
           <span class="photo-size-spec">1063 × 1299</span>
         </div>
         <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 20</div>
+          <div class="cadet-name">Cadet Name 4</div>
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 21</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 22</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 23</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 24</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">Section-2</span>
+              </div>
+              <div class="section-rank-unit unit--cpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--cpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Corporal Name</div>
+          <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
+              </div>
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
+              <div class="section-rank-unit unit--lcpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--lcpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet L/Cpl Name</div>
+          <div class="cadet-rank-sub">Section 2IC</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet</span></div>
+              <div class="section-cadets-grid">
+                
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 5</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 6</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 7</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 8</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+              </div>
+            </div>
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">Section-3</span>
+              </div>
+              <div class="section-rank-unit unit--cpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--cpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Corporal Name</div>
+          <div class="cadet-rank-sub">Section Commander</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
+              <div class="section-rank-unit unit--lcpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--lcpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet L/Cpl Name</div>
+          <div class="cadet-rank-sub">Section 2IC</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet</span></div>
+              <div class="section-cadets-grid">
+                
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 9</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 10</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 11</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 12</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+              </div>
+            </div>
+        </div>
+      </div>
       </div>
     </div>
-  
-
 
     <div class="batch-hierarchy-container is-hidden" id="batch-view-batch-2" data-batch-id="batch-2" style="display: none;">
       <div class="hierarchy-rank-banner rank-banner--cuo">
@@ -1315,9 +840,27 @@
         <span class="rank-banner-pill">Cadet Under Officer</span>
         <div class="rank-banner-arrow rank-banner-arrow--right"></div>
       </div>
-
-      <div class="cuo-command-stage">
-        
+      <div class="command-podium-stage">
+        <div class="podium-slot podium-slot--sgt-p1">
+          <span class="podium-slot-label podium-slot-label--p1">Platoon — 01 • Sgt</span>
+          
+      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-sgt.svg" alt="SGT Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Sergeant (2nd Batch)</div>
+          <div class="cadet-rank-sub">Platoon Sergeant</div>
+        </div>
+      </div>
+        </div>
+        <div class="podium-slot podium-slot--cuo">
+          
       <div class="cadet-slot-card cadet-slot-card--cuo cadet-card--cuo-top">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1332,15 +875,26 @@
           <div class="cadet-rank-sub">Cadet Under Officer (CUO)</div>
         </div>
       </div>
-  
+        </div>
+        <div class="podium-slot podium-slot--sgt-p2">
+          <span class="podium-slot-label podium-slot-label--p2">Platoon — 02 • Sgt</span>
+          
+      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-sgt.svg" alt="SGT Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Sergeant (2nd Batch)</div>
+          <div class="cadet-rank-sub">Platoon Sergeant</div>
+        </div>
       </div>
-
-      <div class="hierarchy-rank-banner rank-banner--sgt">
-        <div class="rank-banner-arrow rank-banner-arrow--left"></div>
-        <span class="rank-banner-pill">Cadet Sergeant</span>
-        <div class="rank-banner-arrow rank-banner-arrow--right"></div>
+        </div>
       </div>
-
       <div class="platoons-formation-wrapper" id="formation-batch-2">
         
       <div class="platoon-box platoon-box--p1" id="platoon1-box">
@@ -1348,39 +902,17 @@
           <span class="platoon-badge platoon-badge--male">PLATOON — 01</span>
           <h3 class="platoon-box-title">Platoon 1 (Male Cadets)</h3>
         </div>
-
-        <div class="platoon-sergeant-tier">
-          
-      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-sgt.svg" alt="SGT Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Sergeant (2nd Batch)</div>
-          <div class="cadet-rank-sub">Platoon Sergeant</div>
-        </div>
-      </div>
-  
-        </div>
-
         <div class="inner-rank-divider">
           <span class="divider-line"></span>
           <span class="divider-pill">Cadet Corporal</span>
           <span class="divider-line"></span>
         </div>
-
         <div class="platoon-sections-grid">
           
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-1</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -1397,13 +929,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -1420,13 +947,8 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -1443,7 +965,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1458,7 +979,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1473,7 +993,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1488,75 +1007,12 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 5</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 6</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 7</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 8</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
-          
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-2</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -1573,13 +1029,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -1596,13 +1047,108 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
+              <div class="section-micro-divider"><span>Cadet</span></div>
+              <div class="section-cadets-grid">
+                
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 5</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 6</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 7</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 8</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
               </div>
-
+            </div>
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">Section-3</span>
+              </div>
+              <div class="section-rank-unit unit--cpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--cpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Corporal Name</div>
+          <div class="cadet-rank-sub">Section Commander</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
+              <div class="section-rank-unit unit--lcpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--lcpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet L/Cpl Name</div>
+          <div class="cadet-rank-sub">Section 2IC</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -1619,7 +1165,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1634,7 +1179,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1649,7 +1193,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -1664,288 +1207,27 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 13</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 14</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 15</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 16</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
-          
-            <div class="section-column">
-              <div class="section-column-header">
-                <span class="section-header-title">Section-3</span>
-              </div>
-
-              <div class="section-rank-unit unit--cpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--cpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Corporal Name</div>
-          <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
-              <div class="section-rank-unit unit--lcpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--lcpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet L/Cpl Name</div>
-          <div class="cadet-rank-sub">Section 2IC</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
-              <div class="section-cadets-grid">
-                
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 17</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 18</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 19</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 20</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 21</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 22</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 23</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 24</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-              </div>
-            </div>
-          
-        </div>
-      </div>
-  
         
       <div class="platoon-box platoon-box--p2" id="platoon2-box">
         <div class="platoon-box-header">
           <span class="platoon-badge platoon-badge--female">PLATOON — 02</span>
           <h3 class="platoon-box-title">Platoon 2 (Female Cadets)</h3>
         </div>
-
-        <div class="platoon-sergeant-tier">
-          
-      <div class="cadet-slot-card cadet-slot-card--sgt cadet-card--sgt-top">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-sgt.svg" alt="SGT Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Sergeant (2nd Batch)</div>
-          <div class="cadet-rank-sub">Platoon Sergeant</div>
-        </div>
-      </div>
-  
-        </div>
-
         <div class="inner-rank-divider">
           <span class="divider-line"></span>
           <span class="divider-pill">Cadet Corporal</span>
           <span class="divider-line"></span>
         </div>
-
         <div class="platoon-sections-grid">
           
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-1</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -1962,13 +1244,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -1985,13 +1262,8 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -2008,7 +1280,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2023,7 +1294,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2038,7 +1308,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2053,75 +1322,12 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 5</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 6</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 7</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 8</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
-          
             <div class="section-column">
               <div class="section-column-header">
                 <span class="section-header-title">Section-2</span>
               </div>
-
               <div class="section-rank-unit unit--cpl">
                 
       <div class="cadet-slot-card cadet-slot-card--cpl ">
@@ -2138,13 +1344,8 @@
           <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
               <div class="section-rank-unit unit--lcpl">
                 
       <div class="cadet-slot-card cadet-slot-card--lcpl ">
@@ -2161,13 +1362,108 @@
           <div class="cadet-rank-sub">Section 2IC</div>
         </div>
       </div>
-  
               </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
+              <div class="section-micro-divider"><span>Cadet</span></div>
+              <div class="section-cadets-grid">
+                
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 5</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 6</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 7</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
+      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Name 8</div>
+          <div class="cadet-rank-sub">Cadet</div>
+        </div>
+      </div>
               </div>
-
+            </div>
+            <div class="section-column">
+              <div class="section-column-header">
+                <span class="section-header-title">Section-3</span>
+              </div>
+              <div class="section-rank-unit unit--cpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--cpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet Corporal Name</div>
+          <div class="cadet-rank-sub">Section Commander</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet Lance Corporal</span></div>
+              <div class="section-rank-unit unit--lcpl">
+                
+      <div class="cadet-slot-card cadet-slot-card--lcpl ">
+        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
+          
+            <div class="cadet-placeholder-badge">
+              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
+            </div>
+          
+          <span class="photo-size-spec">1063 × 1299</span>
+        </div>
+        <div class="cadet-meta">
+          <div class="cadet-name">Cadet L/Cpl Name</div>
+          <div class="cadet-rank-sub">Section 2IC</div>
+        </div>
+      </div>
+              </div>
+              <div class="section-micro-divider"><span>Cadet</span></div>
               <div class="section-cadets-grid">
                 
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
@@ -2184,7 +1480,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2199,7 +1494,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2214,7 +1508,6 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
       <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
         <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
           
@@ -2229,252 +1522,12 @@
           <div class="cadet-rank-sub">Cadet</div>
         </div>
       </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 13</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 14</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 15</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 16</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
               </div>
             </div>
-          
-            <div class="section-column">
-              <div class="section-column-header">
-                <span class="section-header-title">Section-3</span>
-              </div>
-
-              <div class="section-rank-unit unit--cpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--cpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cpl.svg" alt="CPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Corporal Name</div>
-          <div class="cadet-rank-sub">Section Commander</div>
         </div>
       </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet Lance Corporal</span>
-              </div>
-
-              <div class="section-rank-unit unit--lcpl">
-                
-      <div class="cadet-slot-card cadet-slot-card--lcpl ">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-lcpl.svg" alt="LCPL Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet L/Cpl Name</div>
-          <div class="cadet-rank-sub">Section 2IC</div>
-        </div>
-      </div>
-  
-              </div>
-
-              <div class="section-micro-divider">
-                <span>Cadet</span>
-              </div>
-
-              <div class="section-cadets-grid">
-                
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 17</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 18</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 19</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 20</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 21</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 22</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 23</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-      <div class="cadet-slot-card cadet-slot-card--cadet cadet-card--grid-item">
-        <div class="cadet-photo-frame" title="Cadet Portrait (Aspect Ratio 1063 × 1299 px)">
-          
-            <div class="cadet-placeholder-badge">
-              <img src="assets/platoons/rank-cadet.svg" alt="CADET Insignia" class="rank-insignia-svg" loading="lazy">
-            </div>
-          
-          <span class="photo-size-spec">1063 × 1299</span>
-        </div>
-        <div class="cadet-meta">
-          <div class="cadet-name">Cadet Name 24</div>
-          <div class="cadet-rank-sub">Cadet</div>
-        </div>
-      </div>
-  
-              </div>
-            </div>
-          
-        </div>
-      </div>
-  
       </div>
     </div>
-  
         </div>
       </div>
     </section>

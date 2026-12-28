@@ -135,9 +135,35 @@ const upload = multer({
   }
 });
 
+const allowedImageMimes = [
+  'image/jpeg',
+  'image/png',
+  'image/webp'
+];
+
+const imageOnlyFilter = (req, file, cb) => {
+  if (allowedImageMimes.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    const err = new Error(`File format ${file.mimetype} is not allowed. Please upload JPG, PNG, or WebP images only.`);
+    err.status = 400;
+    err.code = 'INVALID_IMAGE_TYPE';
+    cb(err);
+  }
+};
+
+const publicImageUpload = multer({
+  storage,
+  fileFilter: imageOnlyFilter,
+  limits: {
+    fileSize: 5 * 1024 * 1024 // 5 MB max for public cadet portrait submissions
+  }
+});
+
 upload.syncUploadedFile = syncUploadedFile;
 upload.handleCloudinaryUpload = handleCloudinaryUpload;
 upload.isCloudinaryConfigured = () => cloudinaryConfig.isConfigured();
+upload.publicImageUpload = publicImageUpload;
 upload.backendUploadDir = backendUploadDir;
 upload.rootUploadDir = rootUploadDir;
 upload.frontendUploadDir = frontendUploadDir;

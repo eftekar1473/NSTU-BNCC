@@ -93,6 +93,10 @@ app.get('/activities', (req, res) => {
   res.sendFile(path.join(rootPath, 'activities.html'));
 });
 
+app.get('/platoon-update', (req, res) => {
+  res.sendFile(path.join(rootPath, 'platoon-update.html'));
+});
+
 app.get('/admin/activities', (req, res) => {
   res.sendFile(path.join(rootPath, 'admin/activities.html'));
 });

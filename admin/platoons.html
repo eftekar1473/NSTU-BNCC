@@ -54,6 +54,240 @@
     .file-upload-input {
       display: none;
     }
+
+    /* --- Cadet Submissions Approval Queue --- */
+    .sub-filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .sub-tab-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab-btn:hover {
+      border-color: #071527;
+      color: #071527;
+    }
+    .sub-tab-btn.is-active {
+      background: #071527;
+      border-color: #071527;
+      color: #facc15;
+    }
+    .sub-count-pill {
+      display: inline-block;
+      margin-left: 0.25rem;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(212, 175, 55, 0.22);
+      color: inherit;
+    }
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .sub-card {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.15rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+    }
+    .sub-card--approved {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .sub-card--rejected {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+    }
+    .sub-photo {
+      width: 68px;
+      aspect-ratio: 1063 / 1299;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #7a0004;
+      border: 1.5px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sub-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sub-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+    .sub-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sub-role {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .sub-placement {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #071527;
+      margin-bottom: 0.25rem;
+    }
+    .sub-replaces {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
+    .sub-verify {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      color: #475569;
+    }
+    .sub-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 138px;
+    }
+    .btn-admin-approve {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+    }
+    .btn-admin-approve:hover {
+      background: #15803d;
+    }
+    .sub-badge {
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sub-badge--pending { background: #fef3c7; color: #b45309; }
+    .sub-badge--approved { background: #dcfce7; color: #15803d; }
+    .sub-badge--rejected { background: #fee2e2; color: #b91c1c; }
+
+    /* Modal */
+    .sub-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+    .sub-modal-backdrop.is-open {
+      display: flex;
+    }
+    .sub-modal {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .sub-modal__header {
+      background: #071527;
+      color: #ffffff;
+      padding: 1rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sub-modal__body {
+      padding: 1.25rem 1.35rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .sub-modal__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .sub-modal label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.25rem;
+    }
+    .sub-modal .form-control {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      box-sizing: border-box;
+    }
+    .sub-modal__footer {
+      padding: 0.9rem 1.35rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+    .sub-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #071527;
+      color: #ffffff;
+      border-left: 4px solid #4ade80;
+      padding: 0.85rem 1.2rem;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 1200;
+      display: none;
+    }
+    .sub-toast.is-open {
+      display: block;
+    }
+    @media (max-width: 720px) {
+      .sub-card {
+        grid-template-columns: 60px 1fr;
+      }
+      .sub-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .sub-modal__grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body class="admin-body">
@@ -69,8 +303,8 @@
     </div>
     <nav class="admin-sidebar__nav">
       <a href="index.html" class="admin-nav-item">📊 Overview</a>
-      
-      <a href="activities.html" class="admin-nav-item">?? Activities &amp; Programs</a>
+      <a href="platoons.html" class="admin-nav-item active">🎖️ Platoons &amp; Batches</a>
+      <a href="activities.html" class="admin-nav-item">🎯 Activities &amp; Programs</a>
       <a href="news.html" class="admin-nav-item">📰 News Management</a>
       <a href="notices.html" class="admin-nav-item">📌 Notices &amp; Circulars</a>
       <a href="events.html" class="admin-nav-item">📅 Events &amp; Camps</a>
@@ -95,11 +329,40 @@
     <header class="admin-topbar">
       <div class="admin-topbar__title">Platoons &amp; Cadet Batches Management</div>
       <div class="admin-topbar__actions">
+        <button type="button" class="btn-admin btn-admin-dark" id="btnCopyCadetFormLink" title="Copy public cadet form URL to share">🔗 Copy Cadet Form Link</button>
         <button type="button" class="btn-admin btn-admin-gold" id="btnCreateBatchModal">➕ Create New Batch</button>
       </div>
     </header>
 
     <main class="admin-content">
+      <!-- Pending Cadet Submissions Approval Queue -->
+      <div class="admin-panel" id="cadetSubmissionsPanel" style="margin-bottom: 1.5rem; border-top: 3px solid var(--admin-gold);">
+        <div class="admin-panel__header" style="flex-wrap: wrap; gap: 0.75rem;">
+          <div>
+            <h3 class="admin-panel__title" style="display: flex; align-items: center; gap: 0.5rem;">
+              📥 Cadet Profile Submissions
+              <span id="subPendingBadge" class="sub-badge sub-badge--pending">0 Pending</span>
+            </h3>
+            <small style="color: #64748b;">Approve a submission to automatically update the platoon roster live on <code>platoons.html</code>.</small>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <div class="sub-filter-tabs" role="tablist" aria-label="Filter cadet submissions">
+              <button type="button" class="sub-tab-btn is-active" data-status="pending">Pending <span class="sub-count-pill" id="countPending">0</span></button>
+              <button type="button" class="sub-tab-btn" data-status="approved">Approved <span class="sub-count-pill" id="countApproved">0</span></button>
+              <button type="button" class="sub-tab-btn" data-status="rejected">Rejected <span class="sub-count-pill" id="countRejected">0</span></button>
+              <button type="button" class="sub-tab-btn" data-status="all">All <span class="sub-count-pill" id="countAll">0</span></button>
+            </div>
+            <button type="button" class="btn-admin btn-admin-dark" id="btnRefreshSubmissions" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">↻ Refresh</button>
+            <a href="../platoon-update.html" target="_blank" class="btn-admin btn-admin-gold" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">Open Form ↗</a>
+          </div>
+        </div>
+        <div style="padding: 1.25rem 1.5rem;">
+          <div id="cadetSubmissionsList" class="sub-list">
+            <div style="text-align: center; padding: 1.25rem; color: #64748b;">Loading cadet submissions...</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Batch Selector Bar -->
       <div class="admin-panel" style="margin-bottom: 1.5rem;">
         <div style="padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
@@ -205,6 +468,103 @@
       </div>
     </main>
   </div>
+
+  <!-- Approve / Review Submission Modal -->
+  <div class="sub-modal-backdrop" id="approveModal" role="dialog" aria-modal="true" aria-labelledby="approveModalTitle">
+    <div class="sub-modal">
+      <div class="sub-modal__header">
+        <h3 id="approveModalTitle" style="margin: 0; font-size: 1rem;">Review &amp; Approve Cadet Submission</h3>
+        <button type="button" id="approveModalClose" style="background: transparent; border: none; color: #fff; font-size: 1.35rem; cursor: pointer;">×</button>
+      </div>
+      <div class="sub-modal__body">
+        <input type="hidden" id="amSubId">
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.75rem;">
+          <div class="sub-photo" style="width: 58px; flex-shrink: 0;">
+            <img id="amPhotoPreview" src="../assets/platoons/rank-cadet.svg" alt="Cadet preview">
+          </div>
+          <div style="font-size: 0.82rem; color: #475569; line-height: 1.5;">
+            <div><strong>Current Slot Occupant:</strong> <span id="amCurrentOccupant">—</span></div>
+            <div id="amVerifySummary"></div>
+          </div>
+        </div>
+
+        <div class="sub-modal__grid" style="margin-bottom: 0.85rem;">
+          <div>
+            <label for="amName">Public Name *</label>
+            <input type="text" id="amName" class="form-control" required>
+          </div>
+          <div>
+            <label for="amRole">Display Role</label>
+            <input type="text" id="amRole" class="form-control">
+          </div>
+        </div>
+
+        <div class="sub-modal__grid" style="margin-bottom: 0.85rem;">
+          <div>
+            <label for="amBatch">Batch</label>
+            <select id="amBatch" class="form-control"></select>
+          </div>
+          <div>
+            <label for="amRank">Rank</label>
+            <select id="amRank" class="form-control">
+              <option value="cadet">Cadet</option>
+              <option value="lcpl">Lance Corporal (L/Cpl)</option>
+              <option value="cpl">Corporal (Cpl)</option>
+              <option value="sgt">Platoon Sergeant (Sgt)</option>
+              <option value="cuo">Cadet Under Officer (CUO)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-modal__grid" style="margin-bottom: 0.85rem;">
+          <div id="amPlatoonWrap">
+            <label for="amPlatoon">Platoon</label>
+            <select id="amPlatoon" class="form-control">
+              <option value="platoon1">Platoon 1 (Male)</option>
+              <option value="platoon2">Platoon 2 (Female)</option>
+            </select>
+          </div>
+          <div id="amSectionWrap">
+            <label for="amSection">Section</label>
+            <select id="amSection" class="form-control">
+              <option value="1">Section-1</option>
+              <option value="2">Section-2</option>
+              <option value="3">Section-3</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="amSlotWrap" style="margin-bottom: 0.85rem;">
+          <label for="amSlot">Cadet Position Slot</label>
+          <select id="amSlot" class="form-control"></select>
+        </div>
+
+        <div style="margin-bottom: 0.65rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #071527; cursor: pointer;">
+            <input type="checkbox" id="amAutoAssign" checked>
+            Auto-assign next available Section &amp; Slot (first-come, first-served)
+          </label>
+        </div>
+        <div style="margin-bottom: 0.75rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer;">
+            <input type="checkbox" id="amKeepPhoto" checked>
+            Keep existing slot photo if cadet did not upload a new photo
+          </label>
+        </div>
+
+        <div>
+          <label for="amNote">Admin Note (optional)</label>
+          <input type="text" id="amNote" class="form-control" placeholder="e.g. Verified and approved">
+        </div>
+      </div>
+      <div class="sub-modal__footer">
+        <button type="button" class="btn-admin btn-admin-dark" id="approveModalCancel">Cancel</button>
+        <button type="button" class="btn-admin btn-admin-approve" id="approveModalConfirm">✓ Approve &amp; Update Live</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-toast" id="subToast" role="status" aria-live="polite"></div>
 
   <script src="../assets/js/admin.js"></script>
   <script>
@@ -341,9 +701,9 @@
             </div>
           </div>
 
-          <!-- 8 Cadets -->
+          <!-- Cadets (19 total per platoon: 4+4+4 cadets + 3 Cpl + 3 LCpl + 1 Sgt) -->
           <div>
-            <strong style="color: #cbd5e1; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Cadets (8 Positions)</strong>
+            <strong style="color: #cbd5e1; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Cadets (${(sec.cadets || []).length} Positions)</strong>
             <div style="display: flex; flex-direction: column; gap: 0.4rem;">
               ${(sec.cadets || []).map((cadet, cIdx) => `
                 <div class="cadet-edit-row">
@@ -526,7 +886,330 @@
       document.getElementById('sgtPreviewImg').src = e.target.value || '../assets/platoons/rank-sgt.svg';
     });
 
+    // =========================================================================
+    // Cadet Profile Submissions — Approval Queue Controller
+    // =========================================================================
+    let submissions = [];
+    let currentSubFilter = 'pending';
+    let activeApproveSub = null;
+
+    function escapeSubHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function resolveAdminPhoto(photo, rank = 'cadet') {
+      if (!photo || !String(photo).trim()) {
+        return `../assets/platoons/rank-${rank || 'cadet'}.svg`;
+      }
+      const p = String(photo).trim();
+      if (/^(https?:\/\/|data:|blob:)/i.test(p)) return p;
+      const clean = p.startsWith('/') ? p.slice(1) : p;
+      return `../${clean}`;
+    }
+
+    function showSubToast(msg, isError = false) {
+      const toast = document.getElementById('subToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.borderLeftColor = isError ? '#ef4444' : '#4ade80';
+      toast.classList.add('is-open');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('is-open'), 4200);
+    }
+
+    function getAdminToken() {
+      return localStorage.getItem('nstu_bncc_token') || '';
+    }
+
+    async function loadSubmissions() {
+      const listEl = document.getElementById('cadetSubmissionsList');
+      try {
+        const res = await fetch(`/api/v1/admin/platoon-submissions?status=${encodeURIComponent(currentSubFilter)}`, {
+          headers: { 'Authorization': `Bearer ${getAdminToken()}` }
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          listEl.innerHTML = `<div style="text-align: center; padding: 1.25rem; color: #b91c1c;">${escapeSubHtml(json?.error?.message || 'Failed to load submissions.')}</div>`;
+          return;
+        }
+        submissions = Array.isArray(json.data) ? json.data : [];
+        const c = json.counts || { pending: 0, approved: 0, rejected: 0, total: 0 };
+        document.getElementById('countPending').textContent = c.pending;
+        document.getElementById('countApproved').textContent = c.approved;
+        document.getElementById('countRejected').textContent = c.rejected;
+        document.getElementById('countAll').textContent = c.total;
+        const badge = document.getElementById('subPendingBadge');
+        badge.textContent = `${c.pending} Pending`;
+        badge.className = c.pending > 0 ? 'sub-badge sub-badge--pending' : 'sub-badge sub-badge--approved';
+
+        renderSubmissions();
+      } catch (err) {
+        listEl.innerHTML = '<div style="text-align: center; padding: 1.25rem; color: #b91c1c;">Network error loading submissions.</div>';
+      }
+    }
+
+    function renderSubmissions() {
+      const listEl = document.getElementById('cadetSubmissionsList');
+      if (!submissions.length) {
+        const msg = currentSubFilter === 'pending'
+          ? '🎉 No pending cadet submissions right now. Share the form link so cadets can submit their info!'
+          : `No ${escapeSubHtml(currentSubFilter)} submissions found.`;
+        listEl.innerHTML = `<div style="text-align: center; padding: 1.5rem; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">${msg}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = submissions.map(sub => {
+        const dateStr = sub.submitted_at ? new Date(sub.submitted_at).toLocaleString() : '';
+        const badgeClass = `sub-badge--${sub.status || 'pending'}`;
+        const cardClass = sub.status === 'approved' ? 'sub-card--approved' : (sub.status === 'rejected' ? 'sub-card--rejected' : '');
+        const verifyParts = [];
+        if (sub.cadet_id) verifyParts.push(`Cadet ID: <strong>${escapeSubHtml(sub.cadet_id)}</strong>`);
+        if (sub.student_id) verifyParts.push(`Student ID: <strong>${escapeSubHtml(sub.student_id)}</strong>`);
+        if (sub.department) verifyParts.push(`Dept: <strong>${escapeSubHtml(sub.department)}</strong>`);
+        if (sub.whatsapp || sub.phone) verifyParts.push(`WhatsApp: <strong>${escapeSubHtml(sub.whatsapp || sub.phone)}</strong>`);
+        if (sub.note) verifyParts.push(`Note: <em>${escapeSubHtml(sub.note)}</em>`);
+        if (dateStr) verifyParts.push(`Submitted: ${escapeSubHtml(dateStr)}`);
+        if (sub.admin_note) verifyParts.push(`Admin note: <em>${escapeSubHtml(sub.admin_note)}</em>`);
+
+        return `
+          <div class="sub-card ${cardClass}">
+            <div class="sub-photo">
+              <img src="${escapeSubHtml(resolveAdminPhoto(sub.photo, sub.rank))}" alt="${escapeSubHtml(sub.name)}" onerror="this.src='../assets/platoons/rank-${escapeSubHtml(sub.rank || 'cadet')}.svg'">
+            </div>
+            <div>
+              <div class="sub-meta-top">
+                <span class="sub-name">${escapeSubHtml(sub.name)}</span>
+                <span class="sub-role">(${escapeSubHtml(sub.role || sub.rank)})</span>
+                <span class="sub-badge ${badgeClass}">${escapeSubHtml(sub.status)}</span>
+              </div>
+              <div class="sub-placement">📍 ${escapeSubHtml(sub.placement_label || `${sub.batch_name} → ${sub.rank}`)}</div>
+              <div class="sub-replaces">
+                ${sub.status === 'approved'
+                  ? `Approved by <strong>${escapeSubHtml(sub.reviewed_by || 'admin')}</strong>`
+                  : `Replaces current entry: <strong>${escapeSubHtml(sub.current_slot_name || 'Empty')}</strong>${sub.photo ? ' • Includes new portrait photo' : ' • No new photo uploaded'}`}
+              </div>
+              <div class="sub-verify">${verifyParts.join(' &nbsp;|&nbsp; ')}</div>
+            </div>
+            <div class="sub-actions">
+              ${sub.status !== 'approved' ? `
+                <button type="button" class="btn-admin btn-admin-approve" onclick="openApproveModal('${escapeSubHtml(sub.id)}')">✓ Approve</button>
+              ` : ''}
+              ${sub.status === 'pending' ? `
+                <button type="button" class="btn-admin btn-admin-danger" onclick="rejectSubmission('${escapeSubHtml(sub.id)}')">✕ Reject</button>
+              ` : ''}
+              <button type="button" class="btn-admin btn-admin-dark" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;" onclick="deleteSubmission('${escapeSubHtml(sub.id)}')">🗑 Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateApproveModalSlots() {
+      const batchId = document.getElementById('amBatch').value;
+      const rank = document.getElementById('amRank').value;
+      const platoonKey = document.getElementById('amPlatoon').value;
+      const secNum = parseInt(document.getElementById('amSection').value, 10) || 1;
+
+      document.getElementById('amPlatoonWrap').style.display = rank === 'cuo' ? 'none' : 'block';
+      document.getElementById('amSectionWrap').style.display = ['cpl', 'lcpl', 'cadet'].includes(rank) ? 'block' : 'none';
+      document.getElementById('amSlotWrap').style.display = rank === 'cadet' ? 'block' : 'none';
+
+      const batch = batches.find(b => b.id === batchId);
+      const slotSel = document.getElementById('amSlot');
+      if (batch && rank === 'cadet') {
+        const sec = (batch[platoonKey]?.sections || []).find(s => Number(s.number) === secNum);
+        const cadets = sec?.cadets || [];
+        slotSel.innerHTML = cadets.map((c, idx) =>
+          `<option value="${idx}">Slot ${idx + 1} — ${escapeSubHtml(c.name || 'Empty')}</option>`
+        ).join('') + `<option value="new">+ Add as New Slot (Slot ${cadets.length + 1})</option>`;
+      }
+    }
+
+    function openApproveModal(subId) {
+      const sub = submissions.find(s => s.id === subId);
+      if (!sub) return;
+      activeApproveSub = sub;
+
+      document.getElementById('amSubId').value = sub.id;
+      document.getElementById('amName').value = sub.name || '';
+      document.getElementById('amRole').value = sub.role || '';
+      document.getElementById('amPhotoPreview').src = resolveAdminPhoto(sub.photo, sub.rank);
+      document.getElementById('amCurrentOccupant').textContent = sub.current_slot_name || 'Empty';
+      document.getElementById('amVerifySummary').textContent =
+        [sub.cadet_id && `Cadet ID: ${sub.cadet_id}`, sub.student_id && `Student ID: ${sub.student_id}`, sub.department && `Dept: ${sub.department}`, (sub.whatsapp || sub.phone) && `WhatsApp: ${sub.whatsapp || sub.phone}`]
+          .filter(Boolean).join(' • ') || 'No extra verification details provided.';
+
+      const batchSel = document.getElementById('amBatch');
+      const batchOpts = batches.map(b => ({ id: b.id, name: b.name }));
+      if (sub.batch_id && !batchOpts.some(b => b.id === sub.batch_id)) {
+        batchOpts.unshift({ id: sub.batch_id, name: `${sub.batch_name || sub.batch_id} (Auto-create)` });
+      }
+      batchSel.innerHTML = batchOpts.map(b =>
+        `<option value="${escapeSubHtml(b.id)}">${escapeSubHtml(b.name)}</option>`
+      ).join('');
+      batchSel.value = sub.batch_id || (batchOpts[0]?.id || '');
+
+      document.getElementById('amRank').value = sub.rank || 'cadet';
+      document.getElementById('amPlatoon').value = (sub.platoon === 'platoon2') ? 'platoon2' : 'platoon1';
+      document.getElementById('amSection').value = String(sub.section_number || 1);
+      updateApproveModalSlots();
+
+      if (sub.rank === 'cadet') {
+        document.getElementById('amSlot').value = sub.slot_index === 'new' ? 'new' : String(sub.slot_index ?? 0);
+      }
+      document.getElementById('amAutoAssign').checked = Boolean(sub.auto_assigned !== false);
+      document.getElementById('amKeepPhoto').checked = !sub.photo;
+      document.getElementById('amNote').value = '';
+      toggleManualSlotSelects();
+      document.getElementById('approveModal').classList.add('is-open');
+    }
+
+    function closeApproveModal() {
+      document.getElementById('approveModal').classList.remove('is-open');
+      activeApproveSub = null;
+    }
+
+    async function confirmApproveSubmission() {
+      if (!activeApproveSub) return;
+      const btn = document.getElementById('approveModalConfirm');
+      const rank = document.getElementById('amRank').value;
+      const autoAssign = document.getElementById('amAutoAssign').checked;
+      const payload = {
+        name: document.getElementById('amName').value.trim(),
+        role: document.getElementById('amRole').value.trim(),
+        batch_id: document.getElementById('amBatch').value,
+        rank,
+        platoon: rank === 'cuo' ? 'all' : document.getElementById('amPlatoon').value,
+        auto_assign: autoAssign,
+        section_number: !autoAssign && ['cpl', 'lcpl', 'cadet'].includes(rank) ? parseInt(document.getElementById('amSection').value, 10) : undefined,
+        slot_index: !autoAssign && rank === 'cadet' ? document.getElementById('amSlot').value : undefined,
+        keep_existing_photo: document.getElementById('amKeepPhoto').checked,
+        admin_note: document.getElementById('amNote').value.trim()
+      };
+
+      if (!payload.name || payload.name.length < 2) {
+        alert('Cadet name is required.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Updating...';
+      try {
+        const res = await fetch(`/api/v1/admin/platoon-submissions/${encodeURIComponent(activeApproveSub.id)}/approve`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${getAdminToken()}`
+          },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          closeApproveModal();
+          showSubToast(json.message || 'Submission approved and roster updated live!');
+          await Promise.all([loadSubmissions(), loadBatches()]);
+        } else {
+          showSubToast(json?.error?.message || 'Failed to approve submission.', true);
+        }
+      } catch (err) {
+        showSubToast('Network error approving submission.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✓ Approve & Update Live';
+      }
+    }
+
+    async function rejectSubmission(subId) {
+      const reason = prompt('Optional reason for rejecting this submission (leave blank to skip):', '');
+      if (reason === null) return;
+      try {
+        const res = await fetch(`/api/v1/admin/platoon-submissions/${encodeURIComponent(subId)}/reject`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${getAdminToken()}`
+          },
+          body: JSON.stringify({ admin_note: reason })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showSubToast(json.message || 'Submission rejected.');
+          loadSubmissions();
+        } else {
+          showSubToast(json?.error?.message || 'Failed to reject submission.', true);
+        }
+      } catch (err) {
+        showSubToast('Network error rejecting submission.', true);
+      }
+    }
+
+    async function deleteSubmission(subId) {
+      if (!confirm('Permanently delete this submission record?')) return;
+      try {
+        const res = await fetch(`/api/v1/admin/platoon-submissions/${encodeURIComponent(subId)}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${getAdminToken()}` }
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showSubToast('Submission record deleted.');
+          loadSubmissions();
+        } else {
+          showSubToast(json?.error?.message || 'Failed to delete submission.', true);
+        }
+      } catch (err) {
+        showSubToast('Network error deleting submission.', true);
+      }
+    }
+
+    // Filter tabs & modal wiring
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        currentSubFilter = btn.getAttribute('data-status') || 'pending';
+        loadSubmissions();
+      });
+    });
+
+    document.getElementById('btnRefreshSubmissions').addEventListener('click', loadSubmissions);
+    document.getElementById('btnCopyCadetFormLink').addEventListener('click', async () => {
+      const formUrl = new URL('../platoon-update.html', window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(formUrl);
+        showSubToast(`Copied form link: ${formUrl}`);
+      } catch (e) {
+        prompt('Copy this link to share with cadets:', formUrl);
+      }
+    });
+
+    document.getElementById('approveModalClose').addEventListener('click', closeApproveModal);
+    document.getElementById('approveModalCancel').addEventListener('click', closeApproveModal);
+    document.getElementById('approveModalConfirm').addEventListener('click', confirmApproveSubmission);
+    document.getElementById('approveModal').addEventListener('click', (e) => {
+      if (e.target.id === 'approveModal') closeApproveModal();
+    });
+    function toggleManualSlotSelects() {
+      const auto = document.getElementById('amAutoAssign').checked;
+      document.getElementById('amSection').disabled = auto;
+      document.getElementById('amSlot').disabled = auto;
+      const opacity = auto ? '0.55' : '1';
+      document.getElementById('amSectionWrap').style.opacity = opacity;
+      document.getElementById('amSlotWrap').style.opacity = opacity;
+    }
+    document.getElementById('amAutoAssign').addEventListener('change', toggleManualSlotSelects);
+    ['amBatch', 'amRank', 'amPlatoon', 'amSection'].forEach(id => {
+      document.getElementById(id).addEventListener('change', updateApproveModalSlots);
+    });
+
     loadBatches();
+    loadSubmissions();
   </script>
 </body>
 </html>

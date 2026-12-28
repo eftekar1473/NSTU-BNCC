@@ -45,6 +45,10 @@
     {
       "source": "/admin/activities",
       "destination": "/admin/activities.html"
+    },
+    {
+      "source": "/platoon-update",
+      "destination": "/platoon-update.html"
     }
   ]
 }

@@ -35,7 +35,7 @@
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
+            cadets: Array.from({ length: 4 }, (_, i) => ({
               name: `Cadet Name ${i + 1}`,
               role: 'Cadet',
               photo: '',
@@ -47,8 +47,8 @@
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 9}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 5}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -59,8 +59,8 @@
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 17}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -83,7 +83,7 @@
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
+            cadets: Array.from({ length: 4 }, (_, i) => ({
               name: `Cadet Name ${i + 1}`,
               role: 'Cadet',
               photo: '',
@@ -95,8 +95,8 @@
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 9}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 5}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -107,8 +107,8 @@
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 17}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -143,7 +143,7 @@
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
+            cadets: Array.from({ length: 4 }, (_, i) => ({
               name: `Cadet Name ${i + 1}`,
               role: 'Cadet',
               photo: '',
@@ -155,8 +155,8 @@
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 9}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 5}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -167,8 +167,8 @@
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 17}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -191,7 +191,7 @@
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
+            cadets: Array.from({ length: 4 }, (_, i) => ({
               name: `Cadet Name ${i + 1}`,
               role: 'Cadet',
               photo: '',
@@ -203,8 +203,8 @@
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 9}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 5}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -215,8 +215,8 @@
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({
-              name: `Cadet Name ${i + 17}`,
+            cadets: Array.from({ length: 4 }, (_, i) => ({
+              name: `Cadet Name ${i + 9}`,
               role: 'Cadet',
               photo: '',
               rank: 'cadet'
@@ -318,11 +318,6 @@
           <h3 class="platoon-box-title">${escapeHtml(platoonData.title)}</h3>
         </div>
 
-        <!-- Platoon Sergeant Row -->
-        <div class="platoon-sergeant-tier">
-          ${renderCadetCard(platoonData.sergeant, 'sgt', 'cadet-card--sgt-top')}
-        </div>
-
         <!-- Shared Rank Divider inside Platoon: Cadet Corporal -->
         <div class="inner-rank-divider">
           <span class="divider-line"></span>
@@ -382,16 +377,19 @@
           <div class="rank-banner-arrow rank-banner-arrow--right"></div>
         </div>
 
-        <!-- CUO Centered Card -->
-        <div class="cuo-command-stage">
-          ${renderCadetCard(batch.cuo, 'cuo', 'cadet-card--cuo-top')}
-        </div>
-
-        <!-- Level 2: Cadet Sergeant Global Banner -->
-        <div class="hierarchy-rank-banner rank-banner--sgt">
-          <div class="rank-banner-arrow rank-banner-arrow--left"></div>
-          <span class="rank-banner-pill">Cadet Sergeant</span>
-          <div class="rank-banner-arrow rank-banner-arrow--right"></div>
+        <!-- Command Podium: P1 Sgt (left, lower) | CUO (center, higher) | P2 Sgt (right, lower) -->
+        <div class="command-podium-stage">
+          <div class="podium-slot podium-slot--sgt-p1">
+            <span class="podium-slot-label podium-slot-label--p1">Platoon — 01 • Sgt</span>
+            ${renderCadetCard(batch.platoon1.sergeant, 'sgt', 'cadet-card--sgt-top')}
+          </div>
+          <div class="podium-slot podium-slot--cuo">
+            ${renderCadetCard(batch.cuo, 'cuo', 'cadet-card--cuo-top')}
+          </div>
+          <div class="podium-slot podium-slot--sgt-p2">
+            <span class="podium-slot-label podium-slot-label--p2">Platoon — 02 • Sgt</span>
+            ${renderCadetCard(batch.platoon2.sergeant, 'sgt', 'cadet-card--sgt-top')}
+          </div>
         </div>
 
         <!-- Dual Platoons Formation (Platoon-1 and Platoon-2 Side-by-Side) -->
@@ -571,25 +569,36 @@
   }
 
   /**
-   * Fetch batches from backend API (/api/v1/platoons/batches) with fallback
+   * Fetch batches via shared Edge-cached bootstrap API (same-origin first), with Render fallback
    */
   async function fetchBackendBatches() {
-    const candidateEndpoints = [
-      'https://nstu-bncc-backend.onrender.com/api/v1/platoons/batches',
-      '/api/v1/platoons/batches',
-      'http://localhost:5000/api/v1/platoons/batches'
-    ];
+    if (window.BNCCLiveCache && window.BNCCLiveCache.fetchBootstrap) {
+      const fresh = await window.BNCCLiveCache.fetchBootstrap();
+      if (fresh && Array.isArray(fresh.platoon_batches) && fresh.platoon_batches.length > 0) {
+        activeBatches = fresh.platoon_batches;
+        renderAllBatchesStage();
+        populateBatchDropdown();
+        return;
+      }
+    }
+
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const candidateEndpoints = isLocal
+      ? ['/api/v1/platoons/batches', 'http://localhost:5000/api/v1/platoons/batches']
+      : ['/api/v1/platoons/batches', 'https://nstu-bncc-backend.onrender.com/api/v1/platoons/batches'];
 
     for (const url of candidateEndpoints) {
       try {
-        const response = await fetch(url, { 
+        const force = window.BNCCLiveCache && window.BNCCLiveCache.shouldForceRefresh && window.BNCCLiveCache.shouldForceRefresh();
+        const response = await fetch(force ? `${url}?_fresh=${Date.now()}` : url, {
           mode: 'cors',
-          cache: 'no-store'
+          cache: force ? 'no-store' : 'default'
         });
         if (response.ok) {
           const json = await response.json();
           if (json.success && Array.isArray(json.data) && json.data.length > 0) {
             activeBatches = json.data;
+            if (window.BNCCLiveCache) window.BNCCLiveCache.saveSnapshot({ platoon_batches: activeBatches });
             renderAllBatchesStage();
             populateBatchDropdown();
             return;
@@ -600,7 +609,7 @@
       }
     }
 
-    // Default static fallback
+    // Only show hardcoded fallback if network genuinely failed
     renderAllBatchesStage();
     populateBatchDropdown();
   }
@@ -629,6 +638,14 @@
   window.selectPlatoonBatch = selectBatch;
 
   function initModule() {
+    const stage = document.getElementById('hierarchyBatchesStage');
+    const snap = window.BNCCLiveCache ? window.BNCCLiveCache.getSnapshot() : null;
+    const hasCachedBatches = Boolean(snap && Array.isArray(snap.platoon_batches) && snap.platoon_batches.length > 0);
+
+    if (hasCachedBatches) {
+      activeBatches = snap.platoon_batches;
+    }
+
     // Check URL parameters for batch (e.g. ?batch=batch-2)
     const urlParams = new URLSearchParams(window.location.search);
     const queryBatch = urlParams.get('batch');
@@ -638,16 +655,17 @@
 
     setupListeners();
 
-    // If stage is empty, render default batches; if already pre-rendered, just sync dropdown and selection
-    const stage = document.getElementById('hierarchyBatchesStage');
-    if (stage && (!stage.children || stage.children.length === 0)) {
+    if (hasCachedBatches) {
+      // Paint latest cached batches immediately (0ms, replaces stale static HTML)
       renderAllBatchesStage();
-    } else {
-      selectBatch(currentSelectedBatchId);
+      populateBatchDropdown();
+    } else if (stage) {
+      // Avoid flashing stale static hardcoded roster while fetching live data
+      stage.innerHTML = '<div style="text-align: center; padding: 3.5rem 1rem; color: #cbd5e1;">Loading latest platoon roster...</div>';
+      populateBatchDropdown();
     }
-    populateBatchDropdown();
 
-    // Check backend in background for any updates
+    // Revalidate in background via Edge-cached bootstrap API
     fetchBackendBatches();
   }
 

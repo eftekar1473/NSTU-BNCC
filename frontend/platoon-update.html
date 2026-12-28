@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadet Roster Update Form — NSTU BNCC</title>
+  <meta name="description" content="Submit or update your cadet profile details for the NSTU BNCC Platoons roster. Entries are published after admin approval.">
+  <link rel="icon" type="image/png" href="assets/icons/bncc.png">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .cadet-form-section {
+      padding: 2.5rem 0 5rem 0;
+    }
+    .cadet-form-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .cadet-form-card {
+      background: rgba(12, 26, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .cf-step-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 0.45rem;
+      margin: 1.5rem 0 1rem 0;
+    }
+    .cf-step-title:first-of-type {
+      margin-top: 0;
+    }
+    .cf-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .cf-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .cf-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .cf-label .req {
+      color: #f87171;
+    }
+    .cf-hint {
+      font-size: 0.79rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .cf-uniform-note {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 7px;
+      background: rgba(212, 175, 55, 0.11);
+      border-left: 3px solid var(--gold-400);
+      color: #fef3c7;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .cf-input,
+    .cf-select {
+      width: 100%;
+      background: #071222;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 8px;
+      color: #f8fafc;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .cf-input[readonly] {
+      background: rgba(7, 18, 34, 0.6);
+      color: #facc15;
+      font-weight: 700;
+      cursor: default;
+    }
+    .cf-input:focus,
+    .cf-select:focus {
+      outline: none;
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .cf-select option {
+      background: #071222;
+      color: #f8fafc;
+    }
+    .cf-detect-banner {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    .cf-detect-banner.is-valid {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(74, 222, 128, 0.55);
+    }
+    .cf-detect-banner.is-error {
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+    .cf-detect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .cf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(7, 18, 34, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+    .cf-upload-zone {
+      border: 1.5px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 1.1rem;
+      background: rgba(7, 18, 34, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cf-upload-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-500);
+      color: var(--gold-400);
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .cf-upload-btn:hover {
+      background: var(--gold-500);
+      color: #071222;
+    }
+    .cf-upload-status {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      flex: 1;
+      min-width: 180px;
+    }
+    .cf-upload-status.is-success {
+      color: #4ade80;
+    }
+    .cf-upload-status.is-error {
+      color: #f87171;
+    }
+    .cf-submit-row {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cf-submit-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #b89322 100%);
+      color: #071222;
+      border: none;
+      border-radius: 8px;
+      padding: 0.82rem 1.8rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
+    }
+    .cf-submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.42);
+    }
+    .cf-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .cf-secondary-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.78rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cf-secondary-btn:hover {
+      border-color: var(--gold-400);
+      color: var(--gold-400);
+    }
+    .cf-alert {
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .cf-alert.is-visible {
+      display: block;
+    }
+    .cf-alert--error {
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    /* Preview Side Panel */
+    .cf-preview-panel {
+      background: rgba(12, 26, 46, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      position: sticky;
+      top: 96px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .cf-preview-panel h3 {
+      color: var(--gold-400);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+    .cf-preview-placement {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 1.25rem;
+      min-height: 1.25rem;
+    }
+    .cf-preview-card-wrap {
+      max-width: 210px;
+      margin: 0 auto 1.25rem auto;
+    }
+    .cf-preview-card-wrap .cadet-photo-frame {
+      width: 100%;
+      aspect-ratio: 1063 / 1299;
+      background: #7a0004;
+      border: 2px solid var(--gold-500);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 0.65rem;
+    }
+    .cf-preview-card-wrap .cadet-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cf-preview-checklist {
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+    .cf-preview-checklist strong {
+      color: #e2e8f0;
+    }
+
+    /* Success State */
+    .cf-success-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      display: none;
+    }
+    .cf-success-card.is-visible {
+      display: block;
+    }
+    .cf-success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(22, 163, 74, 0.18);
+      border: 2px solid #4ade80;
+      color: #4ade80;
+      font-size: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .cf-ref-box {
+      display: inline-block;
+      margin: 0.75rem 0 1.25rem 0;
+      padding: 0.45rem 1rem;
+      background: #071222;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--gold-400);
+    }
+
+    @media (max-width: 880px) {
+      .cadet-form-shell {
+        grid-template-columns: 1fr;
+      }
+      .cf-preview-panel {
+        position: static;
+      }
+    }
+    @media (max-width: 600px) {
+      .cadet-form-card {
+        padding: 1.35rem;
+      }
+      .cf-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-wrapper">
+      <a href="index.html" class="brand-link" aria-label="NSTU BNCC Home">
+        <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+        <div>
+          <span class="brand-title">NSTU BNCC</span>
+          <span class="brand-subtitle">Army Wing</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item nav-item--dropdown">
+            <a href="about.html" class="nav-link dropdown-toggle" id="aboutDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+              About <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+              <li><a href="about.html#glance" class="dropdown-link">BNCC at a Glance</a></li>
+              <li><a href="about.html#history" class="dropdown-link">History of BNCC</a></li>
+              <li><a href="about.html#motto-values" class="dropdown-link">Motto &amp; Core Values</a></li>
+              <li><a href="about.html#spirit" class="dropdown-link">Spirit of BNCC</a></li>
+              <li><a href="about.html#objectives" class="dropdown-link">Objective of BNCC</a></li>
+              <li><a href="about.html#roles-responsibilities" class="dropdown-link">Roles &amp; Responsibilities</a></li>
+            </ul>
+          </li>
+          <li><a href="platoons.html" class="nav-link active">Platoons</a></li>
+          <li><a href="activities.html" class="nav-link">Activities</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="recruitment.html" class="nav-link nav-cta-btn">Join BNCC</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section--dark" style="padding: 3rem 0 1.75rem 0; text-align: center;">
+      <div class="container">
+        <span class="section-pretitle" style="color: var(--gold-400);">Official Cadet Roster Submission</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Submit / Update Cadet Profile</h1>
+        <p style="color: #cbd5e1; max-width: 720px; margin: 0 auto 1rem auto; font-size: 0.98rem; line-height: 1.6;">
+          Enter your 8-digit Cadet ID, rank, and profile details. Once the Platoon Admin approves your submission, your section and position will automatically update live on the Platoons page.
+        </p>
+        <a href="platoons.html" class="cf-secondary-btn" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; font-size: 0.85rem;">← Back to Platoons Roster</a>
+      </div>
+    </section>
+
+    <section class="cadet-form-section">
+      <div class="cadet-form-shell">
+        <!-- Main Form Card -->
+        <div class="cadet-form-card">
+          <div id="formAlert" class="cf-alert" role="alert"></div>
+
+          <form id="cadetSubmissionForm" novalidate>
+            <!-- SECTION 1 -->
+            <div class="cf-step-title">1. Select Your Position in Platoon</div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="cfCadetId">Cadet ID (8 Digits) <span class="req">*</span></label>
+                <input type="text" id="cfCadetId" class="cf-input" placeholder="e.g. 23060700" maxlength="8" inputmode="numeric" pattern="\d{8}" autocomplete="off" required>
+                <span class="cf-hint">1st–2nd digits = Batch (e.g. 23 → 18th Batch) • 5th–6th digits = Platoon (07 → Platoon-01, 08 → Platoon-02)</span>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="cfBatchSelect">Batch (Auto-matched from Cadet ID) <span class="req">*</span></label>
+                <select id="cfBatchSelect" class="cf-select" required>
+                  <option value="">Select Batch (18th – 8th)</option>
+                </select>
+                <span class="cf-hint">Dropdown covers 18th Batch (2022–2023) down to 8th Batch (2012–2013).</span>
+              </div>
+            </div>
+
+            <div class="cf-field">
+              <label class="cf-label" for="cfRank">Rank <span class="req">*</span></label>
+              <select id="cfRank" class="cf-select" required>
+                <option value="cadet">Cadet</option>
+                <option value="lcpl">Cadet Lance Corporal (L/Cpl)</option>
+                <option value="cpl">Cadet Corporal (Cpl)</option>
+                <option value="sgt">Platoon Sergeant (Sgt)</option>
+                <option value="cuo">Cadet Under Officer (CUO)</option>
+              </select>
+            </div>
+
+            <div class="cf-detect-banner" id="cfDetectBanner">
+              Enter your 8-digit Cadet ID (e.g. <strong>23060700</strong>) to automatically detect your Batch and Platoon.
+              <div class="cf-detect-chips" id="cfDetectChips"></div>
+              <div style="margin-top: 0.45rem; font-size: 0.8rem; color: #94a3b8;">
+                ⚡ <strong>Section &amp; Cadet position</strong> are assigned <strong>automatically</strong> based on who fills the form first (first-come, first-served, 19 cadets per platoon).
+              </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="cf-step-title">2. Profile Information (Publicly Displayed)</div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="cfName">Full Name <span class="req">*</span></label>
+                <input type="text" id="cfName" class="cf-input" placeholder="e.g. Md. Rakibul Islam" maxlength="120" required>
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="cfRole">Display Role / Subtitle (According to Rank)</label>
+                <input type="text" id="cfRole" class="cf-input" value="Cadet" readonly aria-readonly="true">
+              </div>
+            </div>
+
+            <div class="cf-field">
+              <label class="cf-label" for="cfPhotoFile">Portrait Photo (Recommended: 1063 × 1299 px)</label>
+              <div class="cf-upload-zone">
+                <label class="cf-upload-btn" for="cfPhotoFile">
+                  📷 Upload Portrait
+                </label>
+                <input type="file" id="cfPhotoFile" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <input type="hidden" id="cfPhotoUrl" value="">
+                <div class="cf-upload-status" id="cfUploadStatus">
+                  JPG, PNG, or WebP (max 5 MB).
+                </div>
+                <button type="button" id="cfClearPhotoBtn" class="cf-secondary-btn" style="display: none; padding: 0.35rem 0.75rem; font-size: 0.78rem;">Remove</button>
+              </div>
+              <div class="cf-uniform-note">
+                <strong>Note:</strong> Photo must be wearing BNCC Uniform if you don't have any then Contact with CUO/SGT . Thank you
+              </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="cf-step-title">3. Verification Details (Admin Only — Not Public)</div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="cfStudentId">NSTU Student ID</label>
+                <input type="text" id="cfStudentId" class="cf-input" placeholder="e.g. MUH2201001M" maxlength="40">
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="cfDepartment">Department</label>
+                <select id="cfDepartment" class="cf-select">
+                  <option value="">Select Department</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cf-grid-2">
+              <div class="cf-field">
+                <label class="cf-label" for="cfWhatsapp">WhatsApp</label>
+                <input type="tel" id="cfWhatsapp" class="cf-input" placeholder="e.g. 01XXXXXXXXX" maxlength="30">
+              </div>
+
+              <div class="cf-field">
+                <label class="cf-label" for="cfNote">Optional Note for Admin</label>
+                <input type="text" id="cfNote" class="cf-input" placeholder="e.g. Updating my photo & spelling" maxlength="400">
+              </div>
+            </div>
+
+            <div class="cf-submit-row">
+              <button type="submit" class="cf-submit-btn" id="cfSubmitBtn">Submit for Approval</button>
+              <a href="platoons.html" class="cf-secondary-btn">Cancel</a>
+            </div>
+          </form>
+
+          <!-- Success State -->
+          <div id="cfSuccessCard" class="cf-success-card">
+            <div class="cf-success-icon">✓</div>
+            <h2 style="color: #4ade80; font-size: 1.45rem; margin-bottom: 0.4rem;">Submission Received!</h2>
+            <p style="color: #cbd5e1; max-width: 500px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;" id="cfSuccessMessage">
+              Your details have been sent to the NSTU BNCC Admin panel for review. Once approved, your profile will automatically appear on the Platoons page.
+            </p>
+            <div class="cf-ref-box" id="cfSuccessRef">REF: —</div>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+              <a href="platoons.html" class="cf-submit-btn" style="text-decoration: none;">View Platoons Page</a>
+              <button type="button" class="cf-secondary-btn" id="cfSubmitAnotherBtn">Submit Another Entry</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview Panel -->
+        <aside class="cf-preview-panel" aria-label="Live card preview">
+          <h3>Live Card Preview</h3>
+          <div class="cf-preview-placement" id="previewPlacement">Enter Cadet ID to preview</div>
+
+          <div class="cf-preview-card-wrap">
+            <div class="cadet-slot-card cadet-slot-card--cadet" id="previewCard">
+              <div class="cadet-photo-frame">
+                <img id="previewImg" class="cadet-photo-img" src="" alt="Preview" style="display: none;">
+                <div class="cadet-placeholder-badge" id="previewPlaceholder">
+                  <img id="previewRankSvg" src="assets/platoons/rank-cadet.svg" alt="Rank Insignia" class="rank-insignia-svg">
+                </div>
+                <span class="photo-size-spec">1063 × 1299</span>
+              </div>
+              <div class="cadet-meta">
+                <div class="cadet-name" id="previewName">Your Full Name</div>
+                <div class="cadet-rank-sub" id="previewRole">Cadet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-preview-checklist">
+            <div><strong>How Cadet ID works:</strong></div>
+            <div>• Example: <code style="color: var(--gold-400);">23060700</code></div>
+            <div>• <strong>23</strong> = 18th Batch (2022–2023)</div>
+            <div>• <strong>07</strong> (pos 5–6) = Platoon – 01</div>
+            <div>• <strong>08</strong> (pos 5–6) = Platoon – 02</div>
+            <div style="margin-top: 0.5rem;"><strong>Auto Placement:</strong></div>
+            <div>Section &amp; slot are assigned automatically (first-come, first-served, 19 cadets per platoon) once Admin approves.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <img src="assets/images/bncc.png" alt="NSTU BNCC Crest" class="brand-logo" width="46" height="46">
+            <div>
+              <strong style="color: #ffffff; font-size: 1.15rem; display: block; line-height: 1.2;">NSTU BNCC</strong>
+              <small style="color: var(--gold-400); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; font-size: 0.72rem;">ARMY WING</small>
+            </div>
+          </div>
+          <p>
+            Noakhali Science and Technology University Bangladesh National Cadet Corps represents youth empowerment, military discipline, and selfless community service.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-nav">
+            <li><a href="about.html">About NSTU BNCC</a></li>
+            <li><a href="platoons.html">Platoon Information</a></li>
+            <li><a href="activities.html">Training &amp; Drills</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="recruitment.html">Recruitment FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Affiliations</h4>
+          <ul class="footer-nav">
+            <li><a href="https://nstu.edu.bd/" target="_blank" rel="noopener noreferrer">NSTU Official Website ↗</a></li>
+            <li><a href="https://bncc.info/" target="_blank" rel="noopener noreferrer">BNCC National HQ ↗</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="admin/login.html" style="color: var(--gold-400);">Admin Portal 🔒</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-developer">
+          <div class="footer-developer__photo-frame">
+            <img src="assets/Developer/developer.png" alt="Eftekar Hossen - Developer" class="footer-developer__img" width="125" height="155" loading="lazy">
+          </div>
+          <div class="footer-developer__info">
+            <span class="footer-developer__label">Developed by :</span>
+            <h4 class="footer-developer__name">Eftekar Hossen</h4>
+            <div class="footer-developer__rank">Cadet Sergeant</div>
+            <div class="footer-developer__meta">Platoon – 01</div>
+            <div class="footer-developer__meta">NSTU BNCC</div>
+            <div class="footer-developer__meta">6 Battalion , D Company</div>
+            <div class="footer-developer__meta">Mainamati Regiment</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 NSTU BNCC. All rights reserved. Associated with Noakhali Science and Technology University.</div>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="contact.html">Contact</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/platoon-update.js"></script>
+</body>
+</html>

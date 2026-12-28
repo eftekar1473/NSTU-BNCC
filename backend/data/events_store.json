@@ -1,5 +1,174 @@
 [
   {
+    "id": 3,
+    "title": "Winter Orientation Camp 2026 (Updated)",
+    "subtitle": "",
+    "slug": "winter-orientation-camp-2026",
+    "event_date": "Jan 20 – Jan 25, 2026",
+    "category": "Training",
+    "short_description": "Annual orientation and stamina training camp for new recruits.",
+    "description": "",
+    "images": [],
+    "venue": "NSTU Campus Grounds",
+    "cover_image_url": "",
+    "status": "unpublished",
+    "template_key": "editorial",
+    "author": "",
+    "seo_title": "Winter Orientation Camp 2026 | NSTU BNCC",
+    "seo_description": "Annual orientation and stamina training camp for new recruits.",
+    "created_at": "2026-12-28T04:57:56.062Z",
+    "updated_at": "2026-12-28T04:57:56.454Z",
+    "published_at": "2026-12-28T04:57:56.287Z",
+    "created_by": "admin@nstu.edu.bd",
+    "pages": [
+      {
+        "id": "p_w4yubr9",
+        "title": "Page 1: Editorial Essay",
+        "settings": {
+          "backgroundColor": "#ffffff",
+          "padding": "standard",
+          "showHeader": true,
+          "showFooter": true,
+          "showPageNumber": true
+        },
+        "blocks": [
+          {
+            "id": "b_e9cpes7",
+            "type": "heading",
+            "content": {
+              "title": "Winter Orientation Camp 2026",
+              "subtitle": "Discipline, Leadership, and Patriotism in Action",
+              "level": 1,
+              "align": "center"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_blvjdwv",
+            "type": "divider",
+            "content": {
+              "style": "gold",
+              "spacing": "medium"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_qz3k6tb",
+            "type": "paragraph",
+            "content": {
+              "text": "The cadet corps experience instills lifelong values that transcend academic boundaries. Through regimental discipline, tactical coordination, and community engagement, cadets cultivate the fortitude required of modern national leaders.",
+              "lead": true,
+              "align": "justify"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_gbsubpq",
+            "type": "quote",
+            "content": {
+              "text": "True discipline is not merely obedience to command; it is the self-mastery that inspires trust under pressure.",
+              "author": "Regimental Command Note",
+              "role": "NSTU BNCC Philosophy"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_qnymw9n",
+            "type": "image",
+            "content": {
+              "url": "assets/platoons/cadets.jpeg",
+              "alt": "Cadet Contingent in Formation",
+              "caption": "Cadets of Platoon-1 and Platoon-2 demonstrating synchronized regimental precision.",
+              "size": "full",
+              "align": "center"
+            },
+            "layoutSettings": {}
+          }
+        ]
+      },
+      {
+        "id": "p_dljhb3n",
+        "title": "Page 2: Perspective & Concluding Remarks",
+        "settings": {
+          "backgroundColor": "#ffffff",
+          "padding": "standard",
+          "showHeader": true,
+          "showFooter": true,
+          "showPageNumber": true
+        },
+        "blocks": [
+          {
+            "id": "b_w9mhf90",
+            "type": "heading",
+            "content": {
+              "title": "Operational Excellence & Future Outlook",
+              "subtitle": "Sustaining high standards in civic service and tactical readiness",
+              "level": 2,
+              "align": "left"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_9sditss",
+            "type": "paragraph",
+            "content": {
+              "text": "As the contingent advances toward future regimental cycles, emphasis remains focused on rigorous training, marksman excellence, and unyielding dedication to humanitarian relief initiatives across coastal Bangladesh.",
+              "lead": false,
+              "align": "justify"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_elr8van",
+            "type": "acknowledgement",
+            "content": {
+              "title": "কৃতজ্ঞতা ও স্বীকৃতি",
+              "contributor": "Editorial Board",
+              "rank": "NSTU BNCC Media & Documentation Wing",
+              "unit": "Noakhali Science and Technology University",
+              "organization": "Mainamati Regiment, BNCC",
+              "note": "Acknowledgement to all participating platoons, instructors, and cadets for their unwavering commitment to institutional prestige."
+            },
+            "layoutSettings": {}
+          }
+        ]
+      },
+      {
+        "id": "page_custom_3",
+        "title": "Page 3: Awards Ceremony",
+        "settings": {
+          "theme": "slate",
+          "showHeader": true,
+          "showFooter": true
+        },
+        "blocks": [
+          {
+            "id": "b_custom_1",
+            "type": "heading",
+            "content": {
+              "title": "Awards and Recognition",
+              "level": 2,
+              "align": "center"
+            },
+            "layoutSettings": {}
+          },
+          {
+            "id": "b_custom_2",
+            "type": "acknowledgement",
+            "content": {
+              "title": "কৃতজ্ঞতা",
+              "contributor": "PUO Md Mahbubul Alam",
+              "rank": "Platoon Commander",
+              "unit": "Platoon-1",
+              "note": "Supervision and tactical drill instruction."
+            },
+            "layoutSettings": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 1,
     "title": "ব্যাটালিয়ন ক্যাম্প – ২০২৫",
     "slug": "battalion-camp-2025",

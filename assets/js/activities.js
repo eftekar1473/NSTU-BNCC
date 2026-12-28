@@ -226,23 +226,36 @@
   }
 
   async function fetchActivities() {
-    const candidateEndpoints = [
-      `${getApiBase()}/api/v1/activities`,
-      '/api/v1/activities',
-      'http://localhost:5000/api/v1/activities'
-    ];
+    if (window.BNCCLiveCache && window.BNCCLiveCache.fetchBootstrap) {
+      const fresh = await window.BNCCLiveCache.fetchBootstrap();
+      if (fresh && Array.isArray(fresh.activities) && fresh.activities.length > 0) {
+        allActivities = fresh.activities;
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(allActivities));
+        } catch (e) {}
+        const categories = fresh.activity_categories || allActivities.map(a => a.category).filter(Boolean);
+        renderCategoryPills(categories);
+        renderCards();
+        return;
+      }
+    }
+
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const candidateEndpoints = isLocal
+      ? ['/api/v1/activities', 'http://localhost:5000/api/v1/activities']
+      : ['/api/v1/activities', 'https://nstu-bncc-backend.onrender.com/api/v1/activities'];
 
     for (const url of candidateEndpoints) {
       try {
-        const res = await fetch(url, {
-          cache: 'no-store'
+        const force = window.BNCCLiveCache && window.BNCCLiveCache.shouldForceRefresh && window.BNCCLiveCache.shouldForceRefresh();
+        const res = await fetch(force ? `${url}?_fresh=${Date.now()}` : url, {
+          cache: force ? 'no-store' : 'default'
         });
 
         if (res.ok) {
           const json = await res.json();
           if (json && json.success && Array.isArray(json.data) && json.data.length > 0) {
             allActivities = json.data;
-            // Persist fresh server state to localStorage
             try {
               localStorage.setItem(CACHE_KEY, JSON.stringify(allActivities));
             } catch (e) {}
@@ -258,7 +271,7 @@
       }
     }
 
-    // If server endpoints failed, check if we have cached data or fallback
+    // Only fall back to hardcoded baseline if network/API genuinely failed
     if (allActivities.length === 0) {
       allActivities = getFallbackActivities();
       renderCategoryPills(allActivities.map(a => a.category));
@@ -267,24 +280,32 @@
   }
 
   function init() {
-    // 1. Instantly check localStorage to display cached updates with 0 latency
+    // 1. Instantly check snapshot / localStorage cache for 0ms render on repeat visits
     try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          allActivities = parsed;
-          renderCategoryPills(allActivities.map(a => a.category));
-          renderCards();
+      const snap = window.BNCCLiveCache ? window.BNCCLiveCache.getSnapshot() : null;
+      if (snap && Array.isArray(snap.activities) && snap.activities.length > 0) {
+        allActivities = snap.activities;
+        renderCategoryPills(snap.activity_categories || allActivities.map(a => a.category));
+        renderCards();
+      } else {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            allActivities = parsed;
+            renderCategoryPills(allActivities.map(a => a.category));
+            renderCards();
+          }
         }
       }
     } catch (e) {}
 
-    // If cache was empty, seed with baseline fallback
+    // If cache is empty, show subtle loading indicator instead of flashing stale hardcoded cards
     if (allActivities.length === 0) {
-      allActivities = getFallbackActivities();
-      renderCategoryPills(allActivities.map(a => a.category));
-      renderCards();
+      const grid = document.getElementById('activitiesGridContainer');
+      if (grid) {
+        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: #cbd5e1;">Loading latest activities...</div>';
+      }
     }
 
     // 2. Attach live search listener
@@ -296,7 +317,7 @@
       });
     }
 
-    // 3. Revalidate and synchronize from backend API
+    // 3. Revalidate and synchronize from backend API (via consolidated Edge-cached bootstrap)
     fetchActivities();
   }
 

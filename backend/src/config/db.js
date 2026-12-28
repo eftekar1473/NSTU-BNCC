@@ -75,21 +75,21 @@ const inMemoryStore = {
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 2,
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 5}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 3,
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           }
         ]
       },
@@ -103,21 +103,21 @@ const inMemoryStore = {
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 2,
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 5}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 3,
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           }
         ]
       }
@@ -138,21 +138,21 @@ const inMemoryStore = {
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 2,
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 5}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 3,
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           }
         ]
       },
@@ -166,21 +166,21 @@ const inMemoryStore = {
             title: 'Section-1',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 1}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 2,
             title: 'Section-2',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 5}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           },
           {
             number: 3,
             title: 'Section-3',
             corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
             lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-            cadets: Array.from({ length: 8 }, (_, i) => ({ name: `Cadet Name ${i + 17}`, role: 'Cadet', photo: '', rank: 'cadet' }))
+            cadets: Array.from({ length: 4 }, (_, i) => ({ name: `Cadet Name ${i + 9}`, role: 'Cadet', photo: '', rank: 'cadet' }))
           }
         ]
       }
@@ -259,6 +259,7 @@ const inMemoryStore = {
     }
   ],
   contact_messages: [],
+  cadet_submissions: [],
   audit_logs: [
     {
       id: 1,
@@ -318,11 +319,17 @@ if (savedContact && Array.isArray(savedContact)) {
   inMemoryStore.contact_messages = savedContact;
 }
 
+const savedCadetSubmissions = loadDiskStore('cadet_submissions.json', null);
+if (savedCadetSubmissions && Array.isArray(savedCadetSubmissions)) {
+  inMemoryStore.cadet_submissions = savedCadetSubmissions;
+}
+
 function persistStore() {
   saveDiskStore('platoons_store.json', inMemoryStore.platoon_batches);
   saveDiskStore('news_store.json', inMemoryStore.news);
   saveDiskStore('notices_store.json', inMemoryStore.notices);
   saveDiskStore('contact_messages.json', inMemoryStore.contact_messages);
+  saveDiskStore('cadet_submissions.json', inMemoryStore.cadet_submissions);
 }
 
 function getPoolConfig() {
@@ -439,7 +446,8 @@ async function hydrateFromDatabase() {
     { dbKey: 'platoon_batches', storeKey: 'platoon_batches' },
     { dbKey: 'news_items', storeKey: 'news' },
     { dbKey: 'notice_items', storeKey: 'notices' },
-    { dbKey: 'contact_messages', storeKey: 'contact_messages' }
+    { dbKey: 'contact_messages', storeKey: 'contact_messages' },
+    { dbKey: 'cadet_submissions', storeKey: 'cadet_submissions' }
   ];
 
   let hydratedAny = false;
@@ -463,6 +471,17 @@ async function hydrateFromDatabase() {
   }
 }
 
+let dataVersion = Date.now();
+
+function bumpDataVersion() {
+  dataVersion = Date.now();
+  return dataVersion;
+}
+
+function getDataVersion() {
+  return dataVersion;
+}
+
 module.exports = {
   query: async (text, params) => {
     if (pool) {
@@ -482,6 +501,8 @@ module.exports = {
   syncSetting,
   getSetting,
   hydrateFromDatabase,
+  bumpDataVersion,
+  getDataVersion,
   getStore: () => inMemoryStore,
   persistStore,
   isPostgres: () => isPostgresAvailable,

@@ -3,6 +3,25 @@
  * Handles CRUD operations, wallpaper uploads, live preview card, and category filtering
  */
 
+(function installAdminCacheInvalidation() {
+  if (typeof window === 'undefined' || window.__bnccAdminFetchWrapped || !window.fetch) return;
+  window.__bnccAdminFetchWrapped = true;
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function (input, init) {
+    const res = await origFetch(input, init);
+    try {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      if (res && res.ok && url.includes('/api/v1/admin/') && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+        localStorage.setItem('nstu_bncc_force_refresh_until', String(Date.now() + 90000));
+        localStorage.removeItem('nstu_bncc_public_snapshot_v1');
+        localStorage.removeItem('nstu_bncc_activities_public_cache');
+      }
+    } catch (e) {}
+    return res;
+  };
+})();
+
 const AdminActivities = (function () {
   'use strict';
 

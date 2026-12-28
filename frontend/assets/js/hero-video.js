@@ -95,60 +95,79 @@
     attemptPlay();
   }
 
-  // 5. Connect to Dynamic Backend Site-Settings (FR-CMS-08 & 5.8)
+  // 5. Connect to Dynamic Backend Site-Settings via shared instant cache (FR-CMS-08 & 5.8)
+  function applyHeroSettings(settings) {
+    if (!settings) return;
+    if (window.BNCCLiveCache && window.BNCCLiveCache.applyHeroData) {
+      window.BNCCLiveCache.applyHeroData(settings);
+      if (settings.video_enabled !== false && settings.video_enabled !== 'false') {
+        attemptPlay();
+      }
+      return;
+    }
+
+    const titleEl = document.querySelector('.hero__title');
+    if (titleEl && settings.hero_heading) {
+      const safeHeading = settings.hero_heading
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      titleEl.innerHTML = `<span>${safeHeading}</span>`;
+    }
+
+    const taglineEl = document.querySelector('.hero__tagline');
+    if (taglineEl && settings.hero_description) {
+      const safeDesc = settings.hero_description
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+      taglineEl.innerHTML = safeDesc;
+    }
+
+    if (settings.poster_asset_path) {
+      heroVideo.setAttribute('poster', settings.poster_asset_path);
+      heroSection.style.backgroundImage = `url('${settings.poster_asset_path}')`;
+    }
+
+    if (settings.video_asset_path) {
+      const sourceEl = heroVideo.querySelector('source');
+      if (sourceEl && sourceEl.getAttribute('src') !== settings.video_asset_path) {
+        sourceEl.setAttribute('src', settings.video_asset_path);
+        heroVideo.load();
+        attemptPlay();
+      }
+    }
+
+    if (settings.video_enabled === false || settings.video_enabled === 'false') {
+      heroVideo.pause();
+      heroVideo.style.display = 'none';
+      if (toggleBtn) toggleBtn.style.display = 'none';
+    }
+  }
+
   async function loadAdminHeroSettings() {
+    if (window.BNCCLiveCache) {
+      const snap = window.BNCCLiveCache.getSnapshot();
+      if (snap && snap.hero) {
+        applyHeroSettings(snap.hero);
+      }
+      const fresh = await window.BNCCLiveCache.fetchBootstrap();
+      if (fresh && fresh.hero) {
+        applyHeroSettings(fresh.hero);
+        return;
+      }
+    }
+
     try {
-      const response = await fetch('/api/v1/site-settings', { cache: 'no-store' });
+      const response = await fetch('/api/v1/site-settings');
       if (!response.ok) return;
       const data = await response.json();
       if (data && data.success && data.data) {
-        const settings = data.data;
-
-        // Dynamic Hero Title (preserves golden gradient span)
-        const titleEl = document.querySelector('.hero__title');
-        if (titleEl && settings.hero_heading) {
-          const safeHeading = settings.hero_heading
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-          titleEl.innerHTML = `<span>${safeHeading}</span>`;
-        }
-
-        // Dynamic Hero Tagline
-        const taglineEl = document.querySelector('.hero__tagline');
-        if (taglineEl && settings.hero_description) {
-          const safeDesc = settings.hero_description
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/\n/g, '<br>');
-          taglineEl.innerHTML = safeDesc;
-        }
-
-        // Dynamic Poster & Video Assets
-        if (settings.poster_asset_path) {
-          heroVideo.setAttribute('poster', settings.poster_asset_path);
-          heroSection.style.backgroundImage = `url('${settings.poster_asset_path}')`;
-        }
-
-        if (settings.video_asset_path) {
-          const sourceEl = heroVideo.querySelector('source');
-          if (sourceEl && sourceEl.getAttribute('src') !== settings.video_asset_path) {
-            sourceEl.setAttribute('src', settings.video_asset_path);
-            heroVideo.load();
-            attemptPlay();
-          }
-        }
-
-        // Dynamic Video Toggle
-        if (settings.video_enabled === false || settings.video_enabled === 'false') {
-          heroVideo.pause();
-          heroVideo.style.display = 'none';
-          if (toggleBtn) toggleBtn.style.display = 'none';
-        }
+        applyHeroSettings(data.data);
       }
     } catch (e) {
-      // Backend not currently reachable; keep static markup default
+      // Backend not currently reachable; keep static/cached markup
     }
   }
 

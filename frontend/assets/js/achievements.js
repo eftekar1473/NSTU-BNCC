@@ -170,22 +170,50 @@ const BNCCAchievements = (function () {
     return base ? `${base}/${clean}` : clean;
   }
 
-  // Fetch Achievements from Backend or fallback
+  // Fetch Achievements instantly from local snapshot, then revalidate via Edge-cached bootstrap API
   async function loadData() {
-    try {
-      const apiUrl = `${getApiBase()}/api/v1/achievements?sort=desc`;
-      const res = await fetch(apiUrl);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          achievements = json.data;
-          initFiltersAndUI();
-          return;
-        }
+    const snap = window.BNCCLiveCache ? window.BNCCLiveCache.getSnapshot() : null;
+    if (snap && Array.isArray(snap.achievements) && snap.achievements.length > 0) {
+      achievements = snap.achievements;
+      initFiltersAndUI();
+    } else {
+      const container = document.getElementById('achievementsListContainer');
+      if (container) {
+        container.innerHTML = '<div style="text-align: center; padding: 3rem 1rem; color: #cbd5e1;">Loading latest achievements...</div>';
       }
-      throw new Error('API unavailable, utilizing embedded regimental dataset');
-    } catch (err) {
-      console.info('[BNCC Achievements]', err.message);
+    }
+
+    if (window.BNCCLiveCache && window.BNCCLiveCache.fetchBootstrap) {
+      const fresh = await window.BNCCLiveCache.fetchBootstrap();
+      if (fresh && Array.isArray(fresh.achievements) && fresh.achievements.length > 0) {
+        achievements = fresh.achievements;
+        initFiltersAndUI();
+        return;
+      }
+    }
+
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const candidateUrls = isLocal
+      ? ['/api/v1/achievements?sort=desc']
+      : ['/api/v1/achievements?sort=desc', 'https://nstu-bncc-backend.onrender.com/api/v1/achievements?sort=desc'];
+
+    for (const apiUrl of candidateUrls) {
+      try {
+        const res = await fetch(apiUrl);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+            achievements = json.data;
+            if (window.BNCCLiveCache) window.BNCCLiveCache.saveSnapshot({ achievements });
+            initFiltersAndUI();
+            return;
+          }
+        }
+      } catch (err) {}
+    }
+
+    if (achievements.length === 0) {
+      console.info('[BNCC Achievements] API unavailable, utilizing embedded regimental dataset');
       achievements = FALLBACK_ACHIEVEMENTS;
       initFiltersAndUI();
     }

@@ -3,6 +3,216 @@
  * Vanilla JavaScript (ES6+)
  */
 
+(function () {
+  'use strict';
+
+  const SNAPSHOT_KEY = 'nstu_bncc_public_snapshot_v1';
+  const FORCE_REFRESH_KEY = 'nstu_bncc_force_refresh_until';
+  const ACTIVITIES_CACHE_KEY = 'nstu_bncc_activities_public_cache';
+
+  function shouldForceRefresh() {
+    try {
+      const until = Number(localStorage.getItem(FORCE_REFRESH_KEY) || 0);
+      if (until > Date.now()) return true;
+      if (until) localStorage.removeItem(FORCE_REFRESH_KEY);
+    } catch (e) {}
+    return false;
+  }
+
+  function getSnapshot() {
+    try {
+      const raw = localStorage.getItem(SNAPSHOT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveSnapshot(data) {
+    if (!data || typeof data !== 'object') return;
+    try {
+      const merged = { ...(getSnapshot() || {}), ...data, _savedAt: Date.now() };
+      localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(merged));
+      if (Array.isArray(data.activities) && data.activities.length > 0) {
+        localStorage.setItem(ACTIVITIES_CACHE_KEY, JSON.stringify(data.activities));
+      }
+    } catch (e) {}
+  }
+
+  function markUpdated() {
+    try {
+      localStorage.setItem(FORCE_REFRESH_KEY, String(Date.now() + 90000));
+      localStorage.removeItem(SNAPSHOT_KEY);
+      localStorage.removeItem(ACTIVITIES_CACHE_KEY);
+    } catch (e) {}
+  }
+
+  function isLocalHost() {
+    const host = window.location.hostname;
+    return host === 'localhost' || host === '127.0.0.1';
+  }
+
+  function getBootstrapCandidates() {
+    const force = shouldForceRefresh();
+    const qs = force ? `?_fresh=${Date.now()}` : '';
+    const sameOrigin = `/api/v1/bootstrap${qs}`;
+    const renderUrl = `https://nstu-bncc-backend.onrender.com/api/v1/bootstrap${qs}`;
+    if (isLocalHost()) return [sameOrigin];
+    // Prefer same-origin (/api/v1/*) so Vercel Edge CDN serves cached responses instantly
+    return [sameOrigin, renderUrl];
+  }
+
+  let bootstrapPromise = null;
+  function fetchBootstrap(forceFresh) {
+    if (!forceFresh && bootstrapPromise) return bootstrapPromise;
+
+    const force = Boolean(forceFresh) || shouldForceRefresh();
+    const candidates = force
+      ? getBootstrapCandidates().map(u => u.includes('_fresh=') ? u : `${u}${u.includes('?') ? '&' : '?'}_fresh=${Date.now()}`)
+      : getBootstrapCandidates();
+
+    const p = (async () => {
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, {
+            cache: force ? 'no-store' : 'default'
+          });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && json.success && json.data) {
+            saveSnapshot(json.data);
+            if (force) {
+              try { localStorage.removeItem(FORCE_REFRESH_KEY); } catch (e) {}
+            }
+            return json.data;
+          }
+        } catch (e) {}
+      }
+      return null;
+    })();
+
+    if (!forceFresh) bootstrapPromise = p;
+    return p;
+  }
+
+  window.BNCCLiveCache = {
+    SNAPSHOT_KEY,
+    ACTIVITIES_CACHE_KEY,
+    FORCE_REFRESH_KEY,
+    getSnapshot,
+    saveSnapshot,
+    markUpdated,
+    shouldForceRefresh,
+    fetchBootstrap
+  };
+
+  // Synchronous pre-DOMContentLoaded application for instant 0ms updates on repeat visits
+  function applyHeroData(settings) {
+    if (!settings) return;
+    const titleEl = document.querySelector('.hero__title');
+    if (titleEl && settings.hero_heading) {
+      const safeHeading = String(settings.hero_heading)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      titleEl.innerHTML = `<span>${safeHeading}</span>`;
+    }
+    const taglineEl = document.querySelector('.hero__tagline');
+    if (taglineEl && settings.hero_description) {
+      const safeDesc = String(settings.hero_description)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+      taglineEl.innerHTML = safeDesc;
+    }
+    const heroSection = document.querySelector('.hero');
+    const heroVideo = document.querySelector('.hero__video');
+    const toggleBtn = document.getElementById('heroVideoToggle');
+    if (heroVideo && settings.poster_asset_path) {
+      heroVideo.setAttribute('poster', settings.poster_asset_path);
+      if (heroSection) heroSection.style.backgroundImage = `url('${settings.poster_asset_path}')`;
+    }
+    if (heroVideo && settings.video_asset_path) {
+      const sourceEl = heroVideo.querySelector('source');
+      if (sourceEl && sourceEl.getAttribute('src') !== settings.video_asset_path) {
+        sourceEl.setAttribute('src', settings.video_asset_path);
+        heroVideo.load();
+      }
+    }
+    if (heroVideo && (settings.video_enabled === false || settings.video_enabled === 'false')) {
+      heroVideo.pause();
+      heroVideo.style.display = 'none';
+      if (toggleBtn) toggleBtn.style.display = 'none';
+    }
+  }
+
+  function applyPlatoonsData(p) {
+    if (!p) return;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+    const setSrc = (id, val) => { const el = document.getElementById(id); if (el && val) el.src = val; };
+    setText('platoonBadge', p.badge);
+    setText('platoonTitle', p.title);
+    setText('platoonSubtitle', p.subtitle);
+    setSrc('platoon1Img', p.platoon1_image);
+    setText('platoon1Name', p.platoon1_name);
+    setText('platoon1Title', p.platoon1_title);
+    setSrc('platoonCadetsImg', p.cadets_image);
+    setText('platoonCadetsCaption', p.cadets_caption);
+    setSrc('platoon2Img', p.platoon2_image);
+    setText('platoon2Name', p.platoon2_name);
+    setText('platoon2Title', p.platoon2_title);
+    setText('platoon1Desc', p.platoon1_desc);
+    setText('platoon2Desc', p.platoon2_desc);
+  }
+
+  function applyAboutData(about) {
+    if (!about) return;
+    const l = about.leadership;
+    const s = about.spirit;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+    const setSrc = (id, val) => { const el = document.getElementById(id); if (el && val) el.src = val; };
+    if (l) {
+      setSrc('officerDgImg', l.dg_image); setText('officerDgName', l.dg_name);
+      setText('officerDgRank', l.dg_rank); setText('officerDgDesc', l.dg_desc);
+      setSrc('officerRcImg', l.rc_image); setText('officerRcName', l.rc_name);
+      setText('officerRcRank', l.rc_rank); setText('officerRcDesc', l.rc_desc);
+      setSrc('officerRaImg', l.ra_image); setText('officerRaName', l.ra_name);
+      setText('officerRaRank', l.ra_rank); setText('officerRaDesc', l.ra_desc);
+    }
+    if (s) {
+      setSrc('spiritReliefImg', s.relief_image); setText('spiritReliefTag', s.relief_tag);
+      setText('spiritReliefCaption', s.relief_caption);
+      setSrc('spiritParadeImg', s.parade_image); setText('spiritParadeTag', s.parade_tag);
+      setText('spiritParadeCaption', s.parade_caption);
+    }
+  }
+
+  function applyDeveloperData(d) {
+    if (!d) return;
+    const devImg = document.getElementById('footerDevImg');
+    const devName = document.getElementById('footerDevName');
+    const devRank = document.getElementById('footerDevRank');
+    if (devImg && d.developer_image) devImg.src = d.developer_image;
+    if (devName && d.developer_name) devName.textContent = d.developer_name;
+    if (devRank && d.developer_rank) devRank.textContent = d.developer_rank;
+  }
+
+  window.BNCCLiveCache.applyHeroData = applyHeroData;
+  window.BNCCLiveCache.applyPlatoonsData = applyPlatoonsData;
+  window.BNCCLiveCache.applyAboutData = applyAboutData;
+  window.BNCCLiveCache.applyDeveloperData = applyDeveloperData;
+
+  // Apply cached snapshot right away while script sits at bottom of <body>
+  const initialSnap = getSnapshot();
+  if (initialSnap) {
+    applyHeroData(initialSnap.hero);
+    applyPlatoonsData(initialSnap.platoons);
+    applyAboutData(initialSnap.about);
+    applyDeveloperData(initialSnap.developer);
+  }
+
+  // Kick off the single consolidated bootstrap request immediately in parallel with parsing
+  fetchBootstrap();
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
@@ -496,378 +706,265 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // 5.1 Dynamic News Loader (news.html)
+  // 5.1 Shared Snapshot-Backed Renderers (Instant 0ms render + live background refresh)
   const newsGrid = document.getElementById('newsGrid');
-  if (newsGrid) {
-    fetch('/api/v1/news', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
-          newsGrid.innerHTML = data.data.map(item => {
-            const cat = escapeHtml(item.category || 'general');
-            const catUpper = (item.category || 'News').toUpperCase();
-            const title = escapeHtml(item.title);
-            const excerpt = escapeHtml(item.summary || item.body || '');
-            const date = escapeHtml(item.published_at || 'Recent');
-            const imgSrc = getArticleImage(item);
-            const safeTitleAttr = title.replace(/'/g, '&#39;');
-            const safeBodyAttr = escapeHtml(item.body || item.summary || '').replace(/'/g, '&#39;');
-
-            return `
-              <article class="card news-card" data-category="${cat.toLowerCase()}">
-                <div class="card__media">
-                  <img src="${imgSrc}" alt="${title}">
-                  <span class="card__badge">${catUpper}</span>
-                </div>
-                <div class="card__body">
-                  <div class="card__date">📅 ${date} • By Platoon Adjutant</div>
-                  <h3 class="card__title">${title}</h3>
-                  <p class="card__excerpt">${excerpt}</p>
-                  <div class="card__footer">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('${safeTitleAttr}', '${date}', '${safeBodyAttr}')">Read Article</button>
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          if (typeof window.applyFilters === 'function') {
-            window.applyFilters();
-          }
-        }
-      })
-      .catch(() => {});
-  }
-
-  // 5.2 Dynamic Notices Loader (notices.html)
   const noticesContainer = document.getElementById('noticesListContainer') || document.querySelector('.notice-list');
-  if (noticesContainer && (window.location.pathname.includes('notices.html') || document.getElementById('noticesListContainer'))) {
-    fetch('/api/v1/notices', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
-          noticesContainer.innerHTML = data.data.map(item => {
-            const { day, month } = formatNoticeDate(item.published_at);
-            const title = escapeHtml(item.title);
-            const refNo = escapeHtml(item.ref_no || 'BNCC/NSTU');
-            const desc = item.description ? `<p style="margin: 0.35rem 0 0; color: var(--text-body); font-size: 0.9rem;">${escapeHtml(item.description)}</p>` : '';
-            const isActive = (item.status === 'published' || item.status === 'active');
-            const badgeClass = isActive ? 'notice-badge-active' : '';
-            const badgeStyle = !isActive ? 'background: #e2e8f0; color: #475569; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;' : '';
-            const badgeText = isActive ? 'Active' : (item.status ? escapeHtml(item.status) : 'Concluded');
-
-            return `
-              <article class="notice-item">
-                <div class="notice-left">
-                  <div class="notice-date-badge">
-                    <div class="notice-date-day">${day}</div>
-                    <div class="notice-date-month">${month}</div>
-                  </div>
-                  <div class="notice-info">
-                    <h3 class="notice-info-title">${title}</h3>
-                    <div class="notice-meta">Ref: ${refNo} • Published: ${escapeHtml(item.published_at || 'Recent')} • Platoon HQ</div>
-                    ${desc}
-                  </div>
-                </div>
-                <div style="display: flex; gap: 0.75rem; align-items: center;">
-                  <span class="${badgeClass}" style="${badgeStyle}">${badgeText}</span>
-                  <a href="javascript:void(0)" onclick="alert('Notice Circular: ${refNo}')" class="btn btn-sm btn-primary">Download PDF</a>
-                </div>
-              </article>
-            `;
-          }).join('');
-        }
-      })
-      .catch(() => {});
-  }
-
-  // 5.3 Dynamic Events & Publications Loader (events.html - FR-14)
+  const isNoticesPage = noticesContainer && (window.location.pathname.includes('notices.html') || document.getElementById('noticesListContainer'));
   const dynamicEventsGrid = document.getElementById('dynamicEventsGrid');
   const dynamicEventsLoading = document.getElementById('dynamicEventsLoading');
   const dynamicEventsEmpty = document.getElementById('dynamicEventsEmpty');
   const upcomingEventsGrid = document.getElementById('upcomingEventsGrid');
+  const homeTickerText = document.querySelector('.top-notice-ticker .ticker-text');
+  const homeDispatchesGrid = document.getElementById('homeDispatchesGrid');
+  const homePlatoonsSection = document.getElementById('homePlatoonsSection');
+  const hasAboutDynamic = Boolean(document.getElementById('officerDgImg') || document.getElementById('spiritReliefImg'));
+  const hasDeveloperFooter = Boolean(document.getElementById('footerDevImg'));
 
-  if (dynamicEventsGrid || upcomingEventsGrid) {
-    fetch('/api/v1/events', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
+  function renderNews(items) {
+    if (!newsGrid || !Array.isArray(items) || items.length === 0) return;
+    newsGrid.innerHTML = items.map(item => {
+      const cat = escapeHtml(item.category || 'general');
+      const catUpper = (item.category || 'News').toUpperCase();
+      const title = escapeHtml(item.title);
+      const excerpt = escapeHtml(item.summary || item.body || '');
+      const date = escapeHtml(item.published_at || 'Recent');
+      const imgSrc = getArticleImage(item);
+      const safeTitleAttr = title.replace(/'/g, '&#39;');
+      const safeBodyAttr = escapeHtml(item.body || item.summary || '').replace(/'/g, '&#39;');
 
-        if (!data || !data.success || !Array.isArray(data.data) || data.data.length === 0) {
-          if (dynamicEventsEmpty) dynamicEventsEmpty.style.display = 'block';
-          return;
-        }
+      return `
+        <article class="card news-card" data-category="${cat.toLowerCase()}">
+          <div class="card__media">
+            <img src="${imgSrc}" alt="${title}">
+            <span class="card__badge">${catUpper}</span>
+          </div>
+          <div class="card__body">
+            <div class="card__date">📅 ${date} • By Platoon Adjutant</div>
+            <h3 class="card__title">${title}</h3>
+            <p class="card__excerpt">${excerpt}</p>
+            <div class="card__footer">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('${safeTitleAttr}', '${date}', '${safeBodyAttr}')">Read Article</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
 
-        // Render Dynamic Event Publications (FR-14)
-        if (dynamicEventsGrid) {
-          dynamicEventsGrid.style.display = 'grid';
-          dynamicEventsGrid.innerHTML = data.data.map(item => {
-            const title = escapeHtml(item.title);
-            const slug = encodeURIComponent(item.slug || `event-${item.id}`);
-            const dateStr = escapeHtml(item.event_date || item.starts_at || 'Scheduled');
-            const desc = escapeHtml(item.short_description || item.description || '');
-            const category = escapeHtml((item.category || 'Event').toUpperCase());
-            const coverUrl = item.cover_image_url ? escapeHtml(item.cover_image_url) : 'assets/media/nstu-bncc-hero-poster.webp';
-            const author = item.author ? `<div class="event-card-author"><span>✍️</span> <span>${escapeHtml(item.author)}</span></div>` : '';
-            const pageBadge = item.page_count ? `<span class="event-card-pages-pill">📖 ${item.page_count} পাতা</span>` : '';
+    if (typeof window.applyFilters === 'function') {
+      window.applyFilters();
+    }
+  }
 
-            return `
-              <div class="event-card-item">
-                <div class="event-card-cover">
-                  <span class="event-card-badge">${category}</span>
-                  ${pageBadge}
-                  <a href="event-detail.html?slug=${slug}" aria-label="${title}">
-                    <img src="${coverUrl}" alt="${title}" loading="lazy" onerror="this.src='assets/media/nstu-bncc-hero-poster.webp'">
-                  </a>
-                </div>
-                <div class="event-card-body">
-                  <div class="event-card-meta">
-                    <span>📅 ${dateStr}</span>
-                    ${item.venue ? `<span>• 📍 ${escapeHtml(item.venue)}</span>` : ''}
-                  </div>
-                  <h3 class="event-card-title">
-                    <a href="event-detail.html?slug=${slug}">${title}</a>
-                  </h3>
-                  <p class="event-card-desc">${desc}</p>
-                  <div class="event-card-footer">
-                    ${author}
-                    <div style="display: flex; gap: 0.5rem; margin-left: auto;">
-                      <a href="event-print.html?slug=${slug}" class="btn btn-outline btn-sm" target="_blank" title="Download Print PDF">PDF 📄</a>
-                      <a href="event-detail.html?slug=${slug}" class="btn btn-gold btn-sm">বিস্তারিত পড়ুন →</a>
-                    </div>
-                  </div>
+  function renderNotices(items) {
+    if (!isNoticesPage || !Array.isArray(items) || items.length === 0) return;
+    noticesContainer.innerHTML = items.map(item => {
+      const { day, month } = formatNoticeDate(item.published_at);
+      const title = escapeHtml(item.title);
+      const refNo = escapeHtml(item.ref_no || 'BNCC/NSTU');
+      const desc = item.description ? `<p style="margin: 0.35rem 0 0; color: var(--text-body); font-size: 0.9rem;">${escapeHtml(item.description)}</p>` : '';
+      const isActive = (item.status === 'published' || item.status === 'active');
+      const badgeClass = isActive ? 'notice-badge-active' : '';
+      const badgeStyle = !isActive ? 'background: #e2e8f0; color: #475569; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;' : '';
+      const badgeText = isActive ? 'Active' : (item.status ? escapeHtml(item.status) : 'Concluded');
+
+      return `
+        <article class="notice-item">
+          <div class="notice-left">
+            <div class="notice-date-badge">
+              <div class="notice-date-day">${day}</div>
+              <div class="notice-date-month">${month}</div>
+            </div>
+            <div class="notice-info">
+              <h3 class="notice-info-title">${title}</h3>
+              <div class="notice-meta">Ref: ${refNo} • Published: ${escapeHtml(item.published_at || 'Recent')} • Platoon HQ</div>
+              ${desc}
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <span class="${badgeClass}" style="${badgeStyle}">${badgeText}</span>
+            <a href="javascript:void(0)" onclick="alert('Notice Circular: ${refNo}')" class="btn btn-sm btn-primary">Download PDF</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderEvents(eventsList, calendarList) {
+    if (!dynamicEventsGrid && !upcomingEventsGrid) return;
+    if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
+
+    if (!Array.isArray(eventsList) || eventsList.length === 0) {
+      if (dynamicEventsEmpty) dynamicEventsEmpty.style.display = 'block';
+      return;
+    }
+
+    if (dynamicEventsEmpty) dynamicEventsEmpty.style.display = 'none';
+
+    if (dynamicEventsGrid) {
+      dynamicEventsGrid.style.display = 'grid';
+      dynamicEventsGrid.innerHTML = eventsList.map(item => {
+        const title = escapeHtml(item.title);
+        const slug = encodeURIComponent(item.slug || `event-${item.id}`);
+        const dateStr = escapeHtml(item.event_date || item.starts_at || 'Scheduled');
+        const desc = escapeHtml(item.short_description || item.description || '');
+        const category = escapeHtml((item.category || 'Event').toUpperCase());
+        const coverUrl = item.cover_image_url ? escapeHtml(item.cover_image_url) : 'assets/media/nstu-bncc-hero-poster.webp';
+        const author = item.author ? `<div class="event-card-author"><span>✍️</span> <span>${escapeHtml(item.author)}</span></div>` : '';
+        const pageBadge = item.page_count ? `<span class="event-card-pages-pill">📖 ${item.page_count} পাতা</span>` : '';
+
+        return `
+          <div class="event-card-item">
+            <div class="event-card-cover">
+              <span class="event-card-badge">${category}</span>
+              ${pageBadge}
+              <a href="event-detail.html?slug=${slug}" aria-label="${title}">
+                <img src="${coverUrl}" alt="${title}" loading="lazy" onerror="this.src='assets/media/nstu-bncc-hero-poster.webp'">
+              </a>
+            </div>
+            <div class="event-card-body">
+              <div class="event-card-meta">
+                <span>📅 ${dateStr}</span>
+                ${item.venue ? `<span>• 📍 ${escapeHtml(item.venue)}</span>` : ''}
+              </div>
+              <h3 class="event-card-title">
+                <a href="event-detail.html?slug=${slug}">${title}</a>
+              </h3>
+              <p class="event-card-desc">${desc}</p>
+              <div class="event-card-footer">
+                ${author}
+                <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                  <a href="event-print.html?slug=${slug}" class="btn btn-outline btn-sm" target="_blank" title="Download Print PDF">PDF 📄</a>
+                  <a href="event-detail.html?slug=${slug}" class="btn btn-gold btn-sm">বিস্তারিত পড়ুন →</a>
                 </div>
               </div>
-            `;
-          }).join('');
-        }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
-        // Render Calendar Schedules
-        if (upcomingEventsGrid) {
-          const calendarList = (data.calendar && Array.isArray(data.calendar) && data.calendar.length > 0)
-            ? data.calendar
-            : data.data;
+    if (upcomingEventsGrid) {
+      const list = (Array.isArray(calendarList) && calendarList.length > 0) ? calendarList : eventsList;
+      upcomingEventsGrid.innerHTML = list.map(item => {
+        const title = escapeHtml(item.title);
+        const venue = escapeHtml(item.venue || 'NSTU Campus');
+        const dateStr = escapeHtml(item.starts_at ? (item.ends_at && item.ends_at !== item.starts_at ? `${item.starts_at} – ${item.ends_at}` : item.starts_at) : (item.event_date || 'Scheduled'));
+        const desc = item.description ? `<p style="color: var(--text-body); font-size: 0.95rem; margin-bottom: 1rem;">${escapeHtml(item.description)}</p>` : '';
+        const status = escapeHtml(item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Upcoming');
 
-          upcomingEventsGrid.innerHTML = calendarList.map(item => {
-            const title = escapeHtml(item.title);
-            const venue = escapeHtml(item.venue || 'NSTU Campus');
-            const dateStr = escapeHtml(item.starts_at ? (item.ends_at && item.ends_at !== item.starts_at ? `${item.starts_at} – ${item.ends_at}` : item.starts_at) : (item.event_date || 'Scheduled'));
-            const desc = item.description ? `<p style="color: var(--text-body); font-size: 0.95rem; margin-bottom: 1rem;">${escapeHtml(item.description)}</p>` : '';
-            const status = escapeHtml(item.status ? (item.status.charAt(0).toUpperCase() + item.status.slice(1)) : 'Upcoming');
+        return `
+          <div class="card" style="padding: 1.75rem; border-left: 5px solid var(--gold-500);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+              <span class="badge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">${escapeHtml((item.category || 'EVENT').toUpperCase())}</span>
+              <span style="font-weight: 700; color: var(--gold-600);">${dateStr}</span>
+            </div>
+            <h3 style="margin-bottom: 0.5rem;">${title}</h3>
+            ${desc}
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+              📍 <strong>Venue:</strong> ${venue}
+            </div>
+            <div>
+              <span class="notice-badge-active">${status}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
 
-            return `
-              <div class="card" style="padding: 1.75rem; border-left: 5px solid var(--gold-500);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
-                  <span class="badge" style="background: var(--navy-800); color: var(--gold-400); padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem;">${escapeHtml((item.category || 'EVENT').toUpperCase())}</span>
-                  <span style="font-weight: 700; color: var(--gold-600);">${dateStr}</span>
-                </div>
-                <h3 style="margin-bottom: 0.5rem;">${title}</h3>
-                ${desc}
-                <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                  📍 <strong>Venue:</strong> ${venue}
-                </div>
-                <div>
-                  <span class="notice-badge-active">${status}</span>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      })
-      .catch(() => {
+  function renderHomeTicker(notices) {
+    if (!homeTickerText || !Array.isArray(notices) || notices.length === 0) return;
+    const newest = notices[0];
+    homeTickerText.innerHTML = `<a href="notices.html"><strong>${escapeHtml(newest.title)}:</strong> ${escapeHtml(newest.description || 'View official circular.')}</a>`;
+  }
+
+  function renderHomeDispatches(notices, news, events) {
+    if (!homeDispatchesGrid) return;
+    const cards = [];
+
+    if (Array.isArray(notices) && notices[0]) {
+      const n = notices[0];
+      cards.push(`
+        <div class="dispatch-card">
+          <span class="dispatch-date">📅 ${escapeHtml(n.published_at || 'Recent')} • Notice</span>
+          <h3 class="dispatch-title"><a href="notices.html">${escapeHtml(n.title)}</a></h3>
+          <p class="dispatch-text">${escapeHtml(n.description || 'Official circular guidelines.')}</p>
+          <div>
+            <a href="notices.html" class="btn btn-outline btn-sm">View Circular →</a>
+          </div>
+        </div>
+      `);
+    }
+
+    if (Array.isArray(news) && news[0]) {
+      const nw = news[0];
+      cards.push(`
+        <div class="dispatch-card">
+          <span class="dispatch-date">📅 ${escapeHtml(nw.published_at || 'Recent')} • ${(nw.category || 'News').toUpperCase()}</span>
+          <h3 class="dispatch-title"><a href="news.html">${escapeHtml(nw.title)}</a></h3>
+          <p class="dispatch-text">${escapeHtml(nw.summary || '')}</p>
+          <div>
+            <a href="news.html" class="btn btn-outline btn-sm">Read News →</a>
+          </div>
+        </div>
+      `);
+    }
+
+    if (Array.isArray(events) && events[0]) {
+      const ev = events[0];
+      cards.push(`
+        <div class="dispatch-card">
+          <span class="dispatch-date">📅 ${escapeHtml(ev.starts_at || 'Upcoming')} • Event</span>
+          <h3 class="dispatch-title"><a href="events.html">${escapeHtml(ev.title)}</a></h3>
+          <p class="dispatch-text">${escapeHtml(ev.description || `Venue: ${ev.venue || 'NSTU'}`)}</p>
+          <div>
+            <a href="events.html" class="btn btn-outline btn-sm">Event Details →</a>
+          </div>
+        </div>
+      `);
+    }
+
+    if (cards.length >= 2) {
+      homeDispatchesGrid.innerHTML = cards.join('');
+    }
+  }
+
+  function applySnapshot(snap) {
+    if (!snap) return;
+    if (window.BNCCLiveCache) {
+      window.BNCCLiveCache.applyHeroData(snap.hero);
+      if (homePlatoonsSection) window.BNCCLiveCache.applyPlatoonsData(snap.platoons);
+      if (hasAboutDynamic) window.BNCCLiveCache.applyAboutData(snap.about);
+      if (hasDeveloperFooter) window.BNCCLiveCache.applyDeveloperData(snap.developer);
+    }
+    if (newsGrid && snap.news) renderNews(snap.news);
+    if (isNoticesPage && snap.notices) renderNotices(snap.notices);
+    if ((dynamicEventsGrid || upcomingEventsGrid) && snap.events) renderEvents(snap.events, snap.calendar);
+    if (homeTickerText && snap.notices) renderHomeTicker(snap.notices);
+    if (homeDispatchesGrid && (snap.notices || snap.news || snap.events)) {
+      renderHomeDispatches(snap.notices, snap.news, snap.events);
+    }
+  }
+
+  // 1) Paint instantly from cached snapshot (0ms, no old hardcoded content flash)
+  const cachedSnap = window.BNCCLiveCache ? window.BNCCLiveCache.getSnapshot() : null;
+  if (cachedSnap) {
+    applySnapshot(cachedSnap);
+  }
+
+  // 2) Revalidate once via consolidated /api/v1/bootstrap (cached on Vercel Edge CDN)
+  if (window.BNCCLiveCache) {
+    window.BNCCLiveCache.fetchBootstrap().then((fresh) => {
+      if (fresh) {
+        applySnapshot(fresh);
+      } else if (!cachedSnap && (dynamicEventsGrid || upcomingEventsGrid)) {
         if (dynamicEventsLoading) dynamicEventsLoading.style.display = 'none';
         if (dynamicEventsEmpty) {
           dynamicEventsEmpty.style.display = 'block';
           dynamicEventsEmpty.innerHTML = '<p style="color: #dc2626;">ইভেন্ট লোড করতে সমস্যা হয়েছে।</p>';
         }
-      });
-  }
-
-  // 5.4 Homepage Ticker & Dispatches Synchronization (index.html)
-  const homeTickerText = document.querySelector('.top-notice-ticker .ticker-text');
-  if (homeTickerText) {
-    fetch('/api/v1/notices')
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && Array.isArray(data.data) && data.data.length > 0) {
-          const newest = data.data[0];
-          homeTickerText.innerHTML = `<a href="notices.html"><strong>${escapeHtml(newest.title)}:</strong> ${escapeHtml(newest.description || 'View official circular.')}</a>`;
-        }
-      })
-      .catch(() => {});
-  }
-
-  const homeDispatchesGrid = document.getElementById('homeDispatchesGrid');
-  if (homeDispatchesGrid) {
-    Promise.all([
-      fetch('/api/v1/notices', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/api/v1/news', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/api/v1/events', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([noticesData, newsData, eventsData]) => {
-      const cards = [];
-
-      if (noticesData?.success && noticesData.data?.[0]) {
-        const n = noticesData.data[0];
-        cards.push(`
-          <div class="dispatch-card">
-            <span class="dispatch-date">📅 ${escapeHtml(n.published_at || 'Recent')} • Notice</span>
-            <h3 class="dispatch-title"><a href="notices.html">${escapeHtml(n.title)}</a></h3>
-            <p class="dispatch-text">${escapeHtml(n.description || 'Official circular guidelines.')}</p>
-            <div>
-              <a href="notices.html" class="btn btn-outline btn-sm">View Circular →</a>
-            </div>
-          </div>
-        `);
-      }
-
-      if (newsData?.success && newsData.data?.[0]) {
-        const nw = newsData.data[0];
-        cards.push(`
-          <div class="dispatch-card">
-            <span class="dispatch-date">📅 ${escapeHtml(nw.published_at || 'Recent')} • ${(nw.category || 'News').toUpperCase()}</span>
-            <h3 class="dispatch-title"><a href="news.html">${escapeHtml(nw.title)}</a></h3>
-            <p class="dispatch-text">${escapeHtml(nw.summary || '')}</p>
-            <div>
-              <a href="news.html" class="btn btn-outline btn-sm">Read News →</a>
-            </div>
-          </div>
-        `);
-      }
-
-      if (eventsData?.success && eventsData.data?.[0]) {
-        const ev = eventsData.data[0];
-        cards.push(`
-          <div class="dispatch-card">
-            <span class="dispatch-date">📅 ${escapeHtml(ev.starts_at || 'Upcoming')} • Event</span>
-            <h3 class="dispatch-title"><a href="events.html">${escapeHtml(ev.title)}</a></h3>
-            <p class="dispatch-text">${escapeHtml(ev.description || `Venue: ${ev.venue || 'NSTU'}`)}</p>
-            <div>
-              <a href="events.html" class="btn btn-outline btn-sm">Event Details →</a>
-            </div>
-          </div>
-        `);
-      }
-
-      if (cards.length >= 2) {
-        homeDispatchesGrid.innerHTML = cards.join('');
       }
     });
-  }
-
-  // 5.5 Dynamic Platoon Section Synchronization (index.html)
-  const homePlatoonsSection = document.getElementById('homePlatoonsSection');
-  if (homePlatoonsSection) {
-    fetch('/api/v1/platoons', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && data.data) {
-          const p = data.data;
-          const badgeEl = document.getElementById('platoonBadge');
-          const titleEl = document.getElementById('platoonTitle');
-          const subtitleEl = document.getElementById('platoonSubtitle');
-          const p1ImgEl = document.getElementById('platoon1Img');
-          const p1NameEl = document.getElementById('platoon1Name');
-          const p1TitleEl = document.getElementById('platoon1Title');
-          const cadetsImgEl = document.getElementById('platoonCadetsImg');
-          const cadetsCaptionEl = document.getElementById('platoonCadetsCaption');
-          const p2ImgEl = document.getElementById('platoon2Img');
-          const p2NameEl = document.getElementById('platoon2Name');
-          const p2TitleEl = document.getElementById('platoon2Title');
-          const p1DescEl = document.getElementById('platoon1Desc');
-          const p2DescEl = document.getElementById('platoon2Desc');
-
-          if (badgeEl && p.badge) badgeEl.textContent = p.badge;
-          if (titleEl && p.title) titleEl.textContent = p.title;
-          if (subtitleEl && p.subtitle) subtitleEl.textContent = p.subtitle;
-          if (p1ImgEl && p.platoon1_image) p1ImgEl.src = p.platoon1_image;
-          if (p1NameEl && p.platoon1_name) p1NameEl.textContent = p.platoon1_name;
-          if (p1TitleEl && p.platoon1_title) p1TitleEl.textContent = p.platoon1_title;
-          if (cadetsImgEl && p.cadets_image) cadetsImgEl.src = p.cadets_image;
-          if (cadetsCaptionEl && p.cadets_caption) cadetsCaptionEl.textContent = p.cadets_caption;
-          if (p2ImgEl && p.platoon2_image) p2ImgEl.src = p.platoon2_image;
-          if (p2NameEl && p.platoon2_name) p2NameEl.textContent = p.platoon2_name;
-          if (p2TitleEl && p.platoon2_title) p2TitleEl.textContent = p.platoon2_title;
-          if (p1DescEl && p.platoon1_desc) p1DescEl.textContent = p.platoon1_desc;
-          if (p2DescEl && p.platoon2_desc) p2DescEl.textContent = p.platoon2_desc;
-        }
-      })
-      .catch(() => {});
-  }
-
-  // 5.6 About Page Leadership & Spirit Section Synchronization (about.html)
-  if (document.getElementById('officerDgImg') || document.getElementById('spiritReliefImg')) {
-    fetch('/api/v1/about-settings', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && data.data) {
-          const l = data.data.leadership;
-          const s = data.data.spirit;
-
-          if (l) {
-            const dgImg = document.getElementById('officerDgImg');
-            const dgName = document.getElementById('officerDgName');
-            const dgRank = document.getElementById('officerDgRank');
-            const dgDesc = document.getElementById('officerDgDesc');
-            if (dgImg && l.dg_image) dgImg.src = l.dg_image;
-            if (dgName && l.dg_name) dgName.textContent = l.dg_name;
-            if (dgRank && l.dg_rank) dgRank.textContent = l.dg_rank;
-            if (dgDesc && l.dg_desc) dgDesc.textContent = l.dg_desc;
-
-            const rcImg = document.getElementById('officerRcImg');
-            const rcName = document.getElementById('officerRcName');
-            const rcRank = document.getElementById('officerRcRank');
-            const rcDesc = document.getElementById('officerRcDesc');
-            if (rcImg && l.rc_image) rcImg.src = l.rc_image;
-            if (rcName && l.rc_name) rcName.textContent = l.rc_name;
-            if (rcRank && l.rc_rank) rcRank.textContent = l.rc_rank;
-            if (rcDesc && l.rc_desc) rcDesc.textContent = l.rc_desc;
-
-            const raImg = document.getElementById('officerRaImg');
-            const raName = document.getElementById('officerRaName');
-            const raRank = document.getElementById('officerRaRank');
-            const raDesc = document.getElementById('officerRaDesc');
-            if (raImg && l.ra_image) raImg.src = l.ra_image;
-            if (raName && l.ra_name) raName.textContent = l.ra_name;
-            if (raRank && l.ra_rank) raRank.textContent = l.ra_rank;
-            if (raDesc && l.ra_desc) raDesc.textContent = l.ra_desc;
-          }
-
-          if (s) {
-            const reliefImg = document.getElementById('spiritReliefImg');
-            const reliefTag = document.getElementById('spiritReliefTag');
-            const reliefCaption = document.getElementById('spiritReliefCaption');
-            if (reliefImg && s.relief_image) reliefImg.src = s.relief_image;
-            if (reliefTag && s.relief_tag) reliefTag.textContent = s.relief_tag;
-            if (reliefCaption && s.relief_caption) reliefCaption.textContent = s.relief_caption;
-
-            const paradeImg = document.getElementById('spiritParadeImg');
-            const paradeTag = document.getElementById('spiritParadeTag');
-            const paradeCaption = document.getElementById('spiritParadeCaption');
-            if (paradeImg && s.parade_image) paradeImg.src = s.parade_image;
-            if (paradeTag && s.parade_tag) paradeTag.textContent = s.parade_tag;
-            if (paradeCaption && s.parade_caption) paradeCaption.textContent = s.parade_caption;
-          }
-        }
-      })
-      .catch(() => {});
-  }
-
-  // 5.7 Footer Developer Profile Synchronization
-  if (document.getElementById('footerDevImg')) {
-    fetch('/api/v1/developer-settings', { cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (data && data.success && data.data) {
-          const d = data.data;
-          const devImg = document.getElementById('footerDevImg');
-          const devName = document.getElementById('footerDevName');
-          const devRank = document.getElementById('footerDevRank');
-          if (devImg && d.developer_image) devImg.src = d.developer_image;
-          if (devName && d.developer_name) devName.textContent = d.developer_name;
-          if (devRank && d.developer_rank) devRank.textContent = d.developer_rank;
-        }
-      })
-      .catch(() => {});
   }
 });
 

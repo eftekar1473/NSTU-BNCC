@@ -12,9 +12,22 @@ const eventService = require('../services/event.service');
 const achievementService = require('../services/achievement.service');
 const siteService = require('../services/site.service');
 const activityService = require('../services/activity.service');
+const platoonSubmissionService = require('../services/platoonSubmission.service');
 
 // Apply verifyToken to all admin routes
 router.use(verifyToken);
+
+// Bump public data version whenever any admin mutation succeeds
+router.use((req, res, next) => {
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    res.on('finish', () => {
+      if (res.statusCode < 400 && typeof db.bumpDataVersion === 'function') {
+        db.bumpDataVersion();
+      }
+    });
+  }
+  next();
+});
 
 // GET /api/v1/admin/site-settings
 router.get('/site-settings', (req, res) => {
@@ -117,6 +130,20 @@ router.patch('/developer-settings', async (req, res) => {
 // --- Cadet Batches & Platoon Hierarchy Admin Endpoints ---
 
 function buildDefaultBatchStructure(batchId, batchName, session) {
+  const sectionSizes = [4, 4, 4]; // 1 Sgt + 3*(1 Cpl + 1 LCpl) + 12 Cadets = 19 per platoon
+  let offsets = [0, 4, 8];
+  const makeSections = () => sectionSizes.map((count, idx) => ({
+    number: idx + 1,
+    title: `Section-${idx + 1}`,
+    corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
+    lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
+    cadets: Array.from({ length: count }, (_, i) => ({
+      name: `Cadet Name ${offsets[idx] + i + 1}`,
+      role: 'Cadet',
+      photo: '',
+      rank: 'cadet'
+    }))
+  }));
   return {
     id: batchId,
     name: batchName,
@@ -127,35 +154,13 @@ function buildDefaultBatchStructure(batchId, batchName, session) {
       title: 'Platoon 1 (Male Cadets)',
       badge: 'PLATOON — 01',
       sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
-      sections: [1, 2, 3].map(secNum => ({
-        number: secNum,
-        title: `Section-${secNum}`,
-        corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
-        lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-        cadets: Array.from({ length: 8 }, (_, i) => ({
-          name: `Cadet Name ${(secNum - 1) * 8 + i + 1}`,
-          role: 'Cadet',
-          photo: '',
-          rank: 'cadet'
-        }))
-      }))
+      sections: makeSections()
     },
     platoon2: {
       title: 'Platoon 2 (Female Cadets)',
       badge: 'PLATOON — 02',
       sergeant: { name: 'Cadet Sergeant Name', role: 'Platoon Sergeant', photo: '', rank: 'sgt' },
-      sections: [1, 2, 3].map(secNum => ({
-        number: secNum,
-        title: `Section-${secNum}`,
-        corporal: { name: 'Cadet Corporal Name', role: 'Section Commander', photo: '', rank: 'cpl' },
-        lanceCorporal: { name: 'Cadet L/Cpl Name', role: 'Section 2IC', photo: '', rank: 'lcpl' },
-        cadets: Array.from({ length: 8 }, (_, i) => ({
-          name: `Cadet Name ${(secNum - 1) * 8 + i + 1}`,
-          role: 'Cadet',
-          photo: '',
-          rank: 'cadet'
-        }))
-      }))
+      sections: makeSections()
     }
   };
 }
@@ -274,6 +279,106 @@ router.delete('/batches/:id', async (req, res) => {
     message: `Batch ${req.params.id} deleted successfully.`,
     data: removed
   });
+});
+
+// --- Cadet Roster Submissions (Pending Admin Approval) ---
+
+// GET /api/v1/admin/platoon-submissions
+router.get('/platoon-submissions', async (req, res) => {
+  try {
+    const { status, batch_id } = req.query;
+    const result = await platoonSubmissionService.listSubmissions({ status, batch_id });
+    res.json({
+      success: true,
+      counts: result.counts,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'FETCH_FAILED', message: err.message }
+    });
+  }
+});
+
+// POST /api/v1/admin/platoon-submissions/:id/approve
+router.post('/platoon-submissions/:id/approve', async (req, res) => {
+  try {
+    const result = await platoonSubmissionService.approveSubmission(
+      req.params.id,
+      req.body || {},
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'APPROVE_FAILED', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: `Approved "${result.data.updated_member.name}" and updated ${result.data.submission.placement_label} live.`,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'APPROVE_FAILED', message: err.message }
+    });
+  }
+});
+
+// POST /api/v1/admin/platoon-submissions/:id/reject
+router.post('/platoon-submissions/:id/reject', async (req, res) => {
+  try {
+    const result = await platoonSubmissionService.rejectSubmission(
+      req.params.id,
+      req.body?.admin_note || '',
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 400).json({
+        success: false,
+        error: { code: 'REJECT_FAILED', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: `Rejected submission for "${result.data.name}".`,
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'REJECT_FAILED', message: err.message }
+    });
+  }
+});
+
+// DELETE /api/v1/admin/platoon-submissions/:id
+router.delete('/platoon-submissions/:id', async (req, res) => {
+  try {
+    const result = await platoonSubmissionService.deleteSubmission(
+      req.params.id,
+      req.user?.email || 'admin'
+    );
+    if (result.error) {
+      return res.status(result.status || 404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: result.error }
+      });
+    }
+    res.json({
+      success: true,
+      message: 'Submission record deleted.',
+      data: result.data
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      error: { code: 'DELETE_FAILED', message: err.message }
+    });
+  }
 });
 
 // POST /api/v1/admin/news
