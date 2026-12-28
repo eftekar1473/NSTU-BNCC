@@ -21,20 +21,56 @@ const DEFAULT_ROLES = {
   cadet: 'Cadet'
 };
 
-// Cadet ID first 2 digits -> NSTU Batch & Academic Session (18th Batch down to 8th Batch)
-const BATCH_PREFIX_MAP = [
-  { prefix: '23', batchNumber: 18, name: '18th Batch', academicSession: '2022–2023', id: 'batch-18' },
-  { prefix: '22', batchNumber: 17, name: '17th Batch', academicSession: '2021–2022', id: 'batch-17' },
-  { prefix: '21', batchNumber: 16, name: '16th Batch', academicSession: '2020–2021', id: 'batch-16' },
-  { prefix: '20', batchNumber: 15, name: '15th Batch', academicSession: '2019–2020', id: 'batch-15' },
-  { prefix: '19', batchNumber: 14, name: '14th Batch', academicSession: '2018–2019', id: 'batch-14' },
-  { prefix: '18', batchNumber: 13, name: '13th Batch', academicSession: '2017–2018', id: 'batch-13' },
-  { prefix: '17', batchNumber: 12, name: '12th Batch', academicSession: '2016–2017', id: 'batch-12' },
-  { prefix: '16', batchNumber: 11, name: '11th Batch', academicSession: '2015–2016', id: 'batch-11' },
-  { prefix: '15', batchNumber: 10, name: '10th Batch', academicSession: '2014–2015', id: 'batch-10' },
-  { prefix: '14', batchNumber: 9, name: '9th Batch', academicSession: '2013–2014', id: 'batch-9' },
-  { prefix: '13', batchNumber: 8, name: '8th Batch', academicSession: '2012–2013', id: 'batch-8' }
-];
+function getOrdinal(n) {
+  const num = Number(n);
+  const mod100 = num % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+  switch (num % 10) {
+    case 1: return `${num}st`;
+    case 2: return `${num}nd`;
+    case 3: return `${num}rd`;
+    default: return `${num}th`;
+  }
+}
+
+/**
+ * Dynamic Cadet ID prefix -> NSTU Batch & Academic Session formula:
+ * prefix 13 -> 8th Batch (2012–2013)
+ * prefix 23 -> 18th Batch (2022–2023)
+ * prefix 24 -> 19th Batch (2023–2024)
+ * prefix 25 -> 20th Batch (2024–2025)
+ * prefix 26 -> 21st Batch (2025–2026)
+ * prefix 27 -> 22nd Batch (2026–2027)
+ * Works automatically for any future 2-digit year prefix >= 13.
+ */
+function getBatchInfoFromPrefix(prefix) {
+  const pStr = String(prefix || '').trim();
+  if (!/^\d{2}$/.test(pStr)) return null;
+  const p = parseInt(pStr, 10);
+  if (p < 13 || p > 99) return null;
+  const batchNumber = p - 5;
+  const endYear = 2000 + p;
+  const startYear = endYear - 1;
+  return {
+    prefix: pStr,
+    batchNumber,
+    name: `${getOrdinal(batchNumber)} Batch`,
+    academicSession: `${startYear}–${endYear}`,
+    id: `batch-${batchNumber}`
+  };
+}
+
+function getBatchDropdownList() {
+  const currentYearShort = new Date().getFullYear() % 100;
+  const maxPrefix = Math.max(27, currentYearShort + 1); // At least through 22nd Batch (2026–2027)
+  const list = [];
+  for (let p = maxPrefix; p >= 13; p--) {
+    list.push(getBatchInfoFromPrefix(String(p).padStart(2, '0')));
+  }
+  return list;
+}
+
+const BATCH_PREFIX_MAP = getBatchDropdownList();
 
 const DEPARTMENTS = [
   'Computer Science and Telecommunication Engineering (CSTE)',
@@ -108,10 +144,10 @@ function parseCadetId(rawId) {
   }
 
   const prefix = cadetId.slice(0, 2);
-  const batchInfo = BATCH_PREFIX_MAP.find(b => b.prefix === prefix);
+  const batchInfo = getBatchInfoFromPrefix(prefix);
   if (!batchInfo) {
     return {
-      error: `Invalid batch prefix "${prefix}" in Cadet ID. Supported prefixes are 23 (18th Batch) down to 13 (8th Batch).`
+      error: `Invalid batch prefix "${prefix}" in Cadet ID. Supported prefixes start from 13 (8th Batch) onwards (e.g. 23=18th, 24=19th, 25=20th, 26=21st, 27=22nd).`
     };
   }
 
@@ -176,6 +212,70 @@ function buildBatchStructure20(batchId, batchName, academicSession) {
   };
 }
 
+function getBatchSortKey(batch) {
+  const sessionMatch = String(batch?.academicSession || '').match(/(20\d{2})/);
+  const startYear = sessionMatch ? parseInt(sessionMatch[1], 10) : 0;
+  const numMatch = String(batch?.name || batch?.id || '').match(/(\d+)/);
+  const batchNum = numMatch ? parseInt(numMatch[1], 10) : 0;
+  return { startYear, batchNum };
+}
+
+/**
+ * Returns display-ready clones of batches where empty/placeholder CUO & Sergeant
+ * slots inherit from the most recent earlier batch that has real filled-in leadership.
+ * Never mutates the underlying stored platoon_batches array.
+ */
+function resolveInheritedCommand(batches) {
+  if (!Array.isArray(batches) || batches.length === 0) return [];
+
+  const cloned = batches.map(b => ({
+    ...b,
+    cuo: b.cuo ? { ...b.cuo } : { name: 'Cadet Under Officer Name', role: DEFAULT_ROLES.cuo, photo: '', rank: 'cuo' },
+    platoon1: b.platoon1 ? {
+      ...b.platoon1,
+      sergeant: b.platoon1.sergeant ? { ...b.platoon1.sergeant } : { name: 'Cadet Sergeant Name', role: DEFAULT_ROLES.sgt, photo: '', rank: 'sgt' }
+    } : b.platoon1,
+    platoon2: b.platoon2 ? {
+      ...b.platoon2,
+      sergeant: b.platoon2.sergeant ? { ...b.platoon2.sergeant } : { name: 'Cadet Sergeant Name', role: DEFAULT_ROLES.sgt, photo: '', rank: 'sgt' }
+    } : b.platoon2
+  }));
+
+  // Order chronologically: earliest session year first, then batch number
+  const ordered = [...cloned].sort((a, b) => {
+    const ka = getBatchSortKey(a);
+    const kb = getBatchSortKey(b);
+    if (ka.startYear !== kb.startYear) return ka.startYear - kb.startYear;
+    return ka.batchNum - kb.batchNum;
+  });
+
+  let latestCuo = null;
+  let latestP1Sgt = null;
+  let latestP2Sgt = null;
+
+  for (const b of ordered) {
+    if (b.cuo && !isPlaceholderName(b.cuo.name)) {
+      latestCuo = { ...b.cuo, inherited_from: b.name };
+    } else if (latestCuo) {
+      b.cuo = { ...latestCuo };
+    }
+
+    if (b.platoon1?.sergeant && !isPlaceholderName(b.platoon1.sergeant.name)) {
+      latestP1Sgt = { ...b.platoon1.sergeant, inherited_from: b.name };
+    } else if (latestP1Sgt && b.platoon1) {
+      b.platoon1.sergeant = { ...latestP1Sgt };
+    }
+
+    if (b.platoon2?.sergeant && !isPlaceholderName(b.platoon2.sergeant.name)) {
+      latestP2Sgt = { ...b.platoon2.sergeant, inherited_from: b.name };
+    } else if (latestP2Sgt && b.platoon2) {
+      b.platoon2.sergeant = { ...latestP2Sgt };
+    }
+  }
+
+  return cloned;
+}
+
 function findMatchingBatch(batches, { batch_id, batchInfo }) {
   if (!Array.isArray(batches)) return null;
   if (batch_id) {
@@ -186,19 +286,12 @@ function findMatchingBatch(batches, { batch_id, batchInfo }) {
     const byMetaId = batches.find(b => b.id === batchInfo.id);
     if (byMetaId) return byMetaId;
 
+    const targetName = batchInfo.name.toLowerCase();
     const byName = batches.find(b => {
-      const n = String(b.name || '').toLowerCase();
-      return n === batchInfo.name.toLowerCase() || n.includes(`${batchInfo.batchNumber}th batch`) || n.includes(`${batchInfo.batchNumber} batch`);
+      const n = String(b.name || '').trim().toLowerCase();
+      return n === targetName || n === `${batchInfo.batchNumber} batch` || n === `${batchInfo.batchNumber}th batch`;
     });
     if (byName) return byName;
-
-    const targetNorm = normalizeSession(batchInfo.academicSession);
-    const shortTarget = targetNorm.replace(/-20(\d{2})$/, '-$1');
-    const bySession = batches.find(b => {
-      const s = normalizeSession(b.academicSession);
-      return s === targetNorm || s.replace(/-20(\d{2})$/, '-$1') === shortTarget;
-    });
-    if (bySession) return bySession;
   }
   return null;
 }
@@ -494,7 +587,7 @@ function applyToBatch(batch, target, entry, keepExistingPhoto = false) {
 
 function getFormConfig() {
   return {
-    batches: BATCH_PREFIX_MAP,
+    batches: getBatchDropdownList(),
     departments: DEPARTMENTS,
     ranks: Object.entries(DEFAULT_ROLES).map(([value, role]) => ({ value, role })),
     platoon_capacity: 19,
@@ -514,7 +607,7 @@ async function createSubmission(payload = {}) {
 
   // Optional batch dropdown cross-check
   if (payload.batch_prefix && sanitizeText(payload.batch_prefix, 10) !== parsed.prefix) {
-    const selectedInfo = BATCH_PREFIX_MAP.find(b => b.prefix === sanitizeText(payload.batch_prefix, 10));
+    const selectedInfo = getBatchInfoFromPrefix(sanitizeText(payload.batch_prefix, 10));
     return {
       error: `Selected batch (${selectedInfo ? selectedInfo.name : payload.batch_prefix}) does not match Cadet ID prefix "${parsed.prefix}" (${parsed.batch.name}).`,
       status: 400
@@ -664,9 +757,12 @@ async function approveSubmission(id, overrides = {}, reviewerEmail = 'admin') {
   }
 
   const batches = getBatchesArray();
-  const batchInfo = BATCH_PREFIX_MAP.find(b => b.prefix === sub.batch_prefix || b.id === (overrides.batch_id || sub.batch_id));
+  const requestedBatchId = overrides.batch_id || sub.batch_id;
+  const reqNumMatch = String(requestedBatchId || '').match(/^batch-(\d+)$/);
+  const batchInfo = getBatchInfoFromPrefix(sub.batch_prefix) ||
+    (reqNumMatch ? getBatchInfoFromPrefix(String(parseInt(reqNumMatch[1], 10) + 5).padStart(2, '0')) : null);
   let batch = findMatchingBatch(batches, {
-    batch_id: overrides.batch_id || sub.batch_id,
+    batch_id: requestedBatchId,
     batchInfo
   });
 
@@ -804,6 +900,10 @@ module.exports = {
   BATCH_PREFIX_MAP,
   DEPARTMENTS,
   SECTION_CADET_COUNTS,
+  getOrdinal,
+  getBatchInfoFromPrefix,
+  getBatchDropdownList,
+  resolveInheritedCommand,
   parseCadetId,
   buildBatchStructure20,
   findFirstAvailableSlot,

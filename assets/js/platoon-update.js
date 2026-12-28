@@ -14,19 +14,46 @@
     cadet: 'Cadet'
   };
 
-  let BATCH_PREFIX_MAP = [
-    { prefix: '23', batchNumber: 18, name: '18th Batch', academicSession: '2022–2023', id: 'batch-18' },
-    { prefix: '22', batchNumber: 17, name: '17th Batch', academicSession: '2021–2022', id: 'batch-17' },
-    { prefix: '21', batchNumber: 16, name: '16th Batch', academicSession: '2020–2021', id: 'batch-16' },
-    { prefix: '20', batchNumber: 15, name: '15th Batch', academicSession: '2019–2020', id: 'batch-15' },
-    { prefix: '19', batchNumber: 14, name: '14th Batch', academicSession: '2018–2019', id: 'batch-14' },
-    { prefix: '18', batchNumber: 13, name: '13th Batch', academicSession: '2017–2018', id: 'batch-13' },
-    { prefix: '17', batchNumber: 12, name: '12th Batch', academicSession: '2016–2017', id: 'batch-12' },
-    { prefix: '16', batchNumber: 11, name: '11th Batch', academicSession: '2015–2016', id: 'batch-11' },
-    { prefix: '15', batchNumber: 10, name: '10th Batch', academicSession: '2014–2015', id: 'batch-10' },
-    { prefix: '14', batchNumber: 9, name: '9th Batch', academicSession: '2013–2014', id: 'batch-9' },
-    { prefix: '13', batchNumber: 8, name: '8th Batch', academicSession: '2012–2013', id: 'batch-8' }
-  ];
+  function getOrdinal(n) {
+    const num = Number(n);
+    const mod100 = num % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+    switch (num % 10) {
+      case 1: return `${num}st`;
+      case 2: return `${num}nd`;
+      case 3: return `${num}rd`;
+      default: return `${num}th`;
+    }
+  }
+
+  function getBatchInfoFromPrefix(prefix) {
+    const pStr = String(prefix || '').trim();
+    if (!/^\d{2}$/.test(pStr)) return null;
+    const p = parseInt(pStr, 10);
+    if (p < 13 || p > 99) return null;
+    const batchNumber = p - 5;
+    const endYear = 2000 + p;
+    const startYear = endYear - 1;
+    return {
+      prefix: pStr,
+      batchNumber,
+      name: `${getOrdinal(batchNumber)} Batch`,
+      academicSession: `${startYear}–${endYear}`,
+      id: `batch-${batchNumber}`
+    };
+  }
+
+  function buildDefaultBatches() {
+    const currentYearShort = new Date().getFullYear() % 100;
+    const maxPrefix = Math.max(27, currentYearShort + 1);
+    const list = [];
+    for (let p = maxPrefix; p >= 13; p--) {
+      list.push(getBatchInfoFromPrefix(String(p).padStart(2, '0')));
+    }
+    return list;
+  }
+
+  let BATCH_PREFIX_MAP = buildDefaultBatches();
 
   let DEPARTMENTS = [
     'Computer Science and Telecommunication Engineering (CSTE)',
@@ -130,7 +157,7 @@
 
   function populateDropdowns() {
     const prevBatch = els.batchSelect.value;
-    els.batchSelect.innerHTML = '<option value="">Select Batch (18th – 8th)</option>' +
+    els.batchSelect.innerHTML = '<option value="">Select Batch (Latest – 8th)</option>' +
       BATCH_PREFIX_MAP.map(b =>
         `<option value="${escapeHtml(b.prefix)}">${escapeHtml(b.name)} (${escapeHtml(b.academicSession)}) — ID starts with ${escapeHtml(b.prefix)}</option>`
       ).join('');
@@ -150,12 +177,12 @@
     if (clean.length < 2) return { incomplete: true, clean };
 
     const prefix = clean.slice(0, 2);
-    const batch = BATCH_PREFIX_MAP.find(b => b.prefix === prefix) || null;
+    const batch = BATCH_PREFIX_MAP.find(b => b.prefix === prefix) || getBatchInfoFromPrefix(prefix);
 
     if (!batch) {
       return {
         clean,
-        error: `Batch prefix "${prefix}" is not valid. Supported: 23 (18th Batch) down to 13 (8th Batch).`
+        error: `Batch prefix "${prefix}" is not valid. Supported: 13 (8th Batch) onwards (e.g. 23=18th, 24=19th, 25=20th, 26=21st, 27=22nd).`
       };
     }
 
@@ -187,8 +214,14 @@
       els.cadetId.value = parsed.clean;
     }
 
-    // Auto-select Batch dropdown when prefix matches
+    // Auto-select Batch dropdown when prefix matches (or dynamically append future batch)
     if (parsed.batch) {
+      if (!Array.from(els.batchSelect.options).some(o => o.value === parsed.batch.prefix)) {
+        const opt = document.createElement('option');
+        opt.value = parsed.batch.prefix;
+        opt.textContent = `${parsed.batch.name} (${parsed.batch.academicSession}) — ID starts with ${parsed.batch.prefix}`;
+        els.batchSelect.insertBefore(opt, els.batchSelect.options[1] || null);
+      }
       els.batchSelect.value = parsed.batch.prefix;
     }
 

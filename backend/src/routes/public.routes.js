@@ -98,7 +98,7 @@ router.get('/bootstrap', async (req, res) => {
       activities: activityService.getAll({ status: 'published' }),
       activity_categories: activityService.getCategories(),
       achievements: achievementService.getAll({ sort: 'desc', status: 'published' }),
-      platoon_batches: batches
+      platoon_batches: platoonSubmissionService.resolveInheritedCommand(batches)
     }
   });
 });
@@ -327,7 +327,7 @@ router.get('/platoons/batches', async (req, res) => {
   }
   res.json({
     success: true,
-    data: batches
+    data: platoonSubmissionService.resolveInheritedCommand(batches)
   });
 });
 
@@ -344,7 +344,8 @@ router.get('/platoons/batches/:id', async (req, res) => {
       console.warn('[Batch Query Fallback]:', err.message);
     }
   }
-  const batch = (store.platoon_batches || []).find(b => b.id === req.params.id);
+  const resolved = platoonSubmissionService.resolveInheritedCommand(store.platoon_batches || []);
+  const batch = resolved.find(b => b.id === req.params.id);
   if (!batch) {
     return res.status(404).json({
       success: false,

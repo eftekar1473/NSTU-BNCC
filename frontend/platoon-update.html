@@ -418,15 +418,15 @@
               <div class="cf-field">
                 <label class="cf-label" for="cfCadetId">Cadet ID (8 Digits) <span class="req">*</span></label>
                 <input type="text" id="cfCadetId" class="cf-input" placeholder="e.g. 23060700" maxlength="8" inputmode="numeric" pattern="\d{8}" autocomplete="off" required>
-                <span class="cf-hint">1st–2nd digits = Batch (e.g. 23 → 18th Batch) • 5th–6th digits = Platoon (07 → Platoon-01, 08 → Platoon-02)</span>
+                <span class="cf-hint">1st–2nd digits = Batch (23→18th, 24→19th, 25→20th, 26→21st, 27→22nd...) • 5th–6th = Platoon (07→P1, 08→P2)</span>
               </div>
 
               <div class="cf-field">
                 <label class="cf-label" for="cfBatchSelect">Batch (Auto-matched from Cadet ID) <span class="req">*</span></label>
                 <select id="cfBatchSelect" class="cf-select" required>
-                  <option value="">Select Batch (18th – 8th)</option>
+                  <option value="">Select Batch (Latest – 8th)</option>
                 </select>
-                <span class="cf-hint">Dropdown covers 18th Batch (2022–2023) down to 8th Batch (2012–2013).</span>
+                <span class="cf-hint">Supports 8th Batch (13) through current &amp; future batches (23→18th, 24→19th, 25→20th, 26→21st, 27→22nd...).</span>
               </div>
             </div>
 
@@ -445,7 +445,7 @@
               Enter your 8-digit Cadet ID (e.g. <strong>23060700</strong>) to automatically detect your Batch and Platoon.
               <div class="cf-detect-chips" id="cfDetectChips"></div>
               <div style="margin-top: 0.45rem; font-size: 0.8rem; color: #94a3b8;">
-                ⚡ <strong>Section &amp; Cadet position</strong> are assigned <strong>automatically</strong> based on who fills the form first (first-come, first-served, 19 cadets per platoon).
+                ⚡ <strong>Section &amp; Cadet position</strong> are assigned <strong>automatically</strong> based on who fills the form first (first-come, first-served, 19 cadets per platoon). If a batch hasn't filled CUO/Sergeant yet, the previous active CUO/Sergeant remains shown until approved.
               </div>
             </div>
 

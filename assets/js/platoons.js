@@ -231,6 +231,61 @@
   let activeBatches = [...DEFAULT_BATCHES];
   let currentSelectedBatchId = 'batch-1';
 
+  function isPlaceholderCommandName(name) {
+    const clean = String(name || '').trim();
+    if (!clean) return true;
+    return /^(Cadet Name\s*\d*|Cadet Corporal Name.*|Cadet L\/Cpl Name.*|Cadet Sergeant.*|Cadet Under Officer.*|Empty.*|\(Empty Slot\)|\(New Slot\))$/i.test(clean);
+  }
+
+  function getBatchSortKey(batch) {
+    const sessionMatch = String(batch?.academicSession || '').match(/(20\d{2})/);
+    const startYear = sessionMatch ? parseInt(sessionMatch[1], 10) : 0;
+    const numMatch = String(batch?.name || batch?.id || '').match(/(\d+)/);
+    const batchNum = numMatch ? parseInt(numMatch[1], 10) : 0;
+    return { startYear, batchNum };
+  }
+
+  /**
+   * Carry forward CUO & Platoon Sergeants from the latest earlier batch
+   * whenever a newer batch has not filled in its own CUO / Sergeant yet.
+   */
+  function applyCommandInheritance(batches) {
+    if (!Array.isArray(batches) || batches.length === 0) return [];
+    const cloned = batches.map(b => ({
+      ...b,
+      cuo: b.cuo ? { ...b.cuo } : b.cuo,
+      platoon1: b.platoon1 ? { ...b.platoon1, sergeant: b.platoon1.sergeant ? { ...b.platoon1.sergeant } : b.platoon1.sergeant } : b.platoon1,
+      platoon2: b.platoon2 ? { ...b.platoon2, sergeant: b.platoon2.sergeant ? { ...b.platoon2.sergeant } : b.platoon2.sergeant } : b.platoon2
+    }));
+    const ordered = [...cloned].sort((a, b) => {
+      const ka = getBatchSortKey(a);
+      const kb = getBatchSortKey(b);
+      if (ka.startYear !== kb.startYear) return ka.startYear - kb.startYear;
+      return ka.batchNum - kb.batchNum;
+    });
+    let latestCuo = null;
+    let latestP1Sgt = null;
+    let latestP2Sgt = null;
+    for (const b of ordered) {
+      if (b.cuo && !isPlaceholderCommandName(b.cuo.name)) {
+        latestCuo = { ...b.cuo };
+      } else if (latestCuo) {
+        b.cuo = { ...latestCuo };
+      }
+      if (b.platoon1?.sergeant && !isPlaceholderCommandName(b.platoon1.sergeant.name)) {
+        latestP1Sgt = { ...b.platoon1.sergeant };
+      } else if (latestP1Sgt && b.platoon1) {
+        b.platoon1.sergeant = { ...latestP1Sgt };
+      }
+      if (b.platoon2?.sergeant && !isPlaceholderCommandName(b.platoon2.sergeant.name)) {
+        latestP2Sgt = { ...b.platoon2.sergeant };
+      } else if (latestP2Sgt && b.platoon2) {
+        b.platoon2.sergeant = { ...latestP2Sgt };
+      }
+    }
+    return cloned;
+  }
+
   /**
    * Escape HTML utility to prevent XSS
    */
@@ -575,7 +630,7 @@
     if (window.BNCCLiveCache && window.BNCCLiveCache.fetchBootstrap) {
       const fresh = await window.BNCCLiveCache.fetchBootstrap();
       if (fresh && Array.isArray(fresh.platoon_batches) && fresh.platoon_batches.length > 0) {
-        activeBatches = fresh.platoon_batches;
+        activeBatches = applyCommandInheritance(fresh.platoon_batches);
         renderAllBatchesStage();
         populateBatchDropdown();
         return;
@@ -597,7 +652,7 @@
         if (response.ok) {
           const json = await response.json();
           if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-            activeBatches = json.data;
+            activeBatches = applyCommandInheritance(json.data);
             if (window.BNCCLiveCache) window.BNCCLiveCache.saveSnapshot({ platoon_batches: activeBatches });
             renderAllBatchesStage();
             populateBatchDropdown();
@@ -643,7 +698,9 @@
     const hasCachedBatches = Boolean(snap && Array.isArray(snap.platoon_batches) && snap.platoon_batches.length > 0);
 
     if (hasCachedBatches) {
-      activeBatches = snap.platoon_batches;
+      activeBatches = applyCommandInheritance(snap.platoon_batches);
+    } else {
+      activeBatches = applyCommandInheritance(DEFAULT_BATCHES);
     }
 
     // Check URL parameters for batch (e.g. ?batch=batch-2)
