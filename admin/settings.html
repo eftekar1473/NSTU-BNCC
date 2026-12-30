@@ -425,47 +425,6 @@
         </div>
       </div>
 
-      <!-- Footer Developer Profile Configuration -->
-      <div class="admin-panel" style="margin-top: 2rem;">
-        <div class="admin-panel__header">
-          <h3 class="admin-panel__title">👤 Footer Developer Profile Configuration</h3>
-          <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Manage Developer credit photo, name, and regimental rank across all pages</span>
-        </div>
-        <div style="padding: 1.5rem;">
-          <form id="developerSettingsForm">
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 1.5rem; margin-bottom: 1.5rem;">
-              <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Developer Name</label>
-                <input type="text" id="settingDevName" class="form-control" value="Eftekar Hossen" required>
-              </div>
-              <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Rank / Role</label>
-                <input type="text" id="settingDevRank" class="form-control" value="Cadet Sergeant" required>
-              </div>
-              <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.35rem;">Profile Photo Asset / URL</label>
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                  <input type="text" id="settingDevImage" class="form-control" value="assets/Developer/developer.png" required>
-                  <input type="file" id="settingDevFile" accept="image/*" style="display: none;">
-                  <button type="button" class="btn-admin btn-admin-dark" style="white-space: nowrap; padding: 0.55rem 0.75rem;" onclick="document.getElementById('settingDevFile').click()">📤 Upload</button>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem;">
-                  <img id="devPreviewThumb" src="../assets/Developer/developer.png" style="width: 45px; height: 55px; object-fit: cover; border-radius: 4px; border: 1px solid var(--admin-gold);" alt="Developer Photo">
-                  <span class="form-hint" style="margin:0; font-size: 0.75rem;">Developer Profile Photo</span>
-                </div>
-              </div>
-            </div>
-            <div style="display: flex; gap: 1rem;">
-              <button type="submit" class="btn-admin btn-admin-gold">💾 Save Developer Profile</button>
-            </div>
-          </form>
-        </div>
-      </div>
-            </div>
-          </form>
-        </div>
-      </div>
-
       <!-- Cadet Batches & Platoons Hierarchy Manager (platoons.html) -->
       <div class="admin-panel" style="margin-top: 2rem;">
         <div class="admin-panel__header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -639,7 +598,6 @@
     setupMediaUploader('settingRaFile', 'settingRaImage', 'raPreviewThumb', null, false);
     setupMediaUploader('settingReliefFile', 'settingReliefImage', 'reliefPreviewThumb', null, false);
     setupMediaUploader('settingParadeFile', 'settingParadeImage', 'paradePreviewThumb', null, false);
-    setupMediaUploader('settingDevFile', 'settingDevImage', 'devPreviewThumb', null, false);
 
     document.getElementById('settingHeroHeading').addEventListener('input', (e) => {
       previewHeading.textContent = e.target.value;
@@ -782,26 +740,6 @@
     }
     loadAboutSettings();
 
-    // Load Developer profile
-    async function loadDeveloperSettings() {
-      try {
-        const res = await fetch('/api/v1/developer-settings');
-        if (!res.ok) return;
-        const result = await res.json();
-        if (result && result.success && result.data) {
-          const d = result.data;
-          if (d.developer_name) document.getElementById('settingDevName').value = d.developer_name;
-          if (d.developer_rank) document.getElementById('settingDevRank').value = d.developer_rank;
-          if (d.developer_image) {
-            document.getElementById('settingDevImage').value = d.developer_image;
-            const thumb = document.getElementById('devPreviewThumb');
-            if (thumb) thumb.src = resolveThumbSrc(d.developer_image);
-          }
-        }
-      } catch (e) {}
-    }
-    loadDeveloperSettings();
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = {
@@ -923,37 +861,6 @@
           }
         } catch (err) {
           alert('Network error while saving about settings.');
-        }
-      });
-    }
-
-    const devForm = document.getElementById('developerSettingsForm');
-    if (devForm) {
-      devForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const payload = {
-          developer_name: document.getElementById('settingDevName').value,
-          developer_rank: document.getElementById('settingDevRank').value,
-          developer_image: document.getElementById('settingDevImage').value
-        };
-
-        try {
-          const token = localStorage.getItem('nstu_bncc_token');
-          const res = await fetch('/api/v1/admin/developer-settings', {
-            method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(payload)
-          });
-          if (res.ok) {
-            alert('Developer Profile settings successfully saved!');
-          } else {
-            alert('Failed to update developer profile on server.');
-          }
-        } catch (err) {
-          alert('Network error while saving developer profile.');
         }
       });
     }

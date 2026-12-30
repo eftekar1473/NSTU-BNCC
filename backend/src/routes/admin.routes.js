@@ -110,21 +110,23 @@ router.patch('/about-settings', async (req, res) => {
   });
 });
 
-// GET /api/v1/admin/developer-settings
+// GET /api/v1/admin/developer-settings (Read-only hardcoded profile)
 router.get('/developer-settings', (req, res) => {
   res.json({
     success: true,
+    locked: true,
     data: siteService.getDeveloperSettings()
   });
 });
 
-// PATCH /api/v1/admin/developer-settings
-router.patch('/developer-settings', async (req, res) => {
-  const updated = await siteService.updateDeveloperSettings(req.body);
-  res.json({
-    success: true,
-    message: 'Developer profile settings updated successfully.',
-    data: updated
+// PATCH /api/v1/admin/developer-settings (Locked — hardcoded edit only)
+router.patch('/developer-settings', (req, res) => {
+  return res.status(403).json({
+    success: false,
+    error: {
+      code: 'DEVELOPER_PROFILE_LOCKED',
+      message: 'Footer developer profile is hardcoded and cannot be edited from the backend.'
+    }
   });
 });
 

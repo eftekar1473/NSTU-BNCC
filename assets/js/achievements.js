@@ -320,13 +320,22 @@ const BNCCAchievements = (function () {
       result = result.filter(item => item.date === currentFilters.date);
     }
 
-    // ALWAYS pin Military Coin winner card(s) at the very top,
+    // ALWAYS pin the 2 featured current achievements at the very top:
+    // #1: Military Coin (Sanzida/Sanjida Akter, id 1)
+    // #2: Price Money (Maisha, id 2)
     // then sort remaining cards by date (default DESC = newest first)
-    const isMilitaryCoin = (item) => /military\s*coin/i.test(item?.award_name || '');
+    const getPinnedPriority = (item) => {
+      const id = Number(item?.id);
+      const award = String(item?.award_name || '');
+      const recipient = String(item?.recipient_name || '');
+      if (id === 1 || (/military\s*coin/i.test(award) && /san[jz]ida/i.test(recipient))) return 2;
+      if ((id === 2 && !/best\s*march/i.test(award)) || (/pri[cz]e\s*money/i.test(award) && /maisha/i.test(recipient))) return 1;
+      return 0;
+    };
     result.sort((a, b) => {
-      const aCoin = isMilitaryCoin(a) ? 1 : 0;
-      const bCoin = isMilitaryCoin(b) ? 1 : 0;
-      if (aCoin !== bCoin) return bCoin - aCoin;
+      const aPin = getPinnedPriority(a);
+      const bPin = getPinnedPriority(b);
+      if (aPin !== bPin) return bPin - aPin;
 
       const dateA = new Date(a.date || 0).getTime();
       const dateB = new Date(b.date || 0).getTime();

@@ -185,20 +185,9 @@
     }
   }
 
-  function applyDeveloperData(d) {
-    if (!d) return;
-    const devImg = document.getElementById('footerDevImg');
-    const devName = document.getElementById('footerDevName');
-    const devRank = document.getElementById('footerDevRank');
-    if (devImg && d.developer_image) devImg.src = d.developer_image;
-    if (devName && d.developer_name) devName.textContent = d.developer_name;
-    if (devRank && d.developer_rank) devRank.textContent = d.developer_rank;
-  }
-
   window.BNCCLiveCache.applyHeroData = applyHeroData;
   window.BNCCLiveCache.applyPlatoonsData = applyPlatoonsData;
   window.BNCCLiveCache.applyAboutData = applyAboutData;
-  window.BNCCLiveCache.applyDeveloperData = applyDeveloperData;
 
   // Apply cached snapshot right away while script sits at bottom of <body>
   const initialSnap = getSnapshot();
@@ -206,7 +195,6 @@
     applyHeroData(initialSnap.hero);
     applyPlatoonsData(initialSnap.platoons);
     applyAboutData(initialSnap.about);
-    applyDeveloperData(initialSnap.developer);
   }
 
   // Kick off the single consolidated bootstrap request immediately in parallel with parsing
@@ -718,7 +706,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const homeDispatchesGrid = document.getElementById('homeDispatchesGrid');
   const homePlatoonsSection = document.getElementById('homePlatoonsSection');
   const hasAboutDynamic = Boolean(document.getElementById('officerDgImg') || document.getElementById('spiritReliefImg'));
-  const hasDeveloperFooter = Boolean(document.getElementById('footerDevImg'));
 
   function renderNews(items) {
     if (!newsGrid || !Array.isArray(items) || items.length === 0) return;
@@ -935,7 +922,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.BNCCLiveCache.applyHeroData(snap.hero);
       if (homePlatoonsSection) window.BNCCLiveCache.applyPlatoonsData(snap.platoons);
       if (hasAboutDynamic) window.BNCCLiveCache.applyAboutData(snap.about);
-      if (hasDeveloperFooter) window.BNCCLiveCache.applyDeveloperData(snap.developer);
     }
     if (newsGrid && snap.news) renderNews(snap.news);
     if (isNoticesPage && snap.notices) renderNotices(snap.notices);

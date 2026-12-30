@@ -15,6 +15,12 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
+const LOCKED_DEVELOPER_PROFILE = Object.freeze({
+  developer_name: 'Eftekar Hossen',
+  developer_rank: 'Cadet Sergeant',
+  developer_image: 'assets/Developer/developer.png'
+});
+
 const defaultSettings = {
   hero: {
     hero_heading: 'NSTU BNCC',
@@ -64,11 +70,6 @@ const defaultSettings = {
     parade_tag: 'Regimental Discipline',
     parade_caption: 'Platoon Drill Assembly & Cadet Formation',
     parade_image: 'assets/About/Spirit sect/Screenshot 2026-10-17 010845.png'
-  },
-  developer: {
-    developer_name: 'Eftekar Hossen',
-    developer_rank: 'Cadet Sergeant',
-    developer_image: 'assets/Developer/developer.png'
   }
 };
 
@@ -83,8 +84,7 @@ function loadSettingsFromDisk() {
         hero: { ...defaultSettings.hero, ...(parsed.hero || {}) },
         platoons: { ...defaultSettings.platoons, ...(parsed.platoons || {}) },
         about_leadership: { ...defaultSettings.about_leadership, ...(parsed.about_leadership || {}) },
-        about_spirit: { ...defaultSettings.about_spirit, ...(parsed.about_spirit || {}) },
-        developer: { ...defaultSettings.developer, ...(parsed.developer || {}) }
+        about_spirit: { ...defaultSettings.about_spirit, ...(parsed.about_spirit || {}) }
       };
     }
   } catch (err) {
@@ -177,8 +177,7 @@ class SiteService {
         await applyCanonicalOrLegacy('hero', 'site_settings'),
         await applyCanonicalOrLegacy('platoons', 'platoon_settings'),
         await applyCanonicalOrLegacy('about_leadership', 'about_settings', (v) => v?.leadership),
-        await applyCanonicalOrLegacy('about_spirit', 'about_settings', (v) => v?.spirit),
-        await applyCanonicalOrLegacy('developer', 'developer_settings')
+        await applyCanonicalOrLegacy('about_spirit', 'about_settings', (v) => v?.spirit)
       ].some(Boolean);
 
       cachedSettings = s;
@@ -326,22 +325,17 @@ class SiteService {
   }
 
   /**
-   * Developer Settings
+   * Developer Settings (Locked — hardcoded only, cannot be modified via backend/DB)
    */
   getDeveloperSettings() {
-    const s = getSettings();
-    return s.developer;
+    return { ...LOCKED_DEVELOPER_PROFILE };
   }
 
-  async updateDeveloperSettings(updates) {
-    const s = getSettings();
-    if (updates.developer_name !== undefined) s.developer.developer_name = String(updates.developer_name).trim();
-    if (updates.developer_rank !== undefined) s.developer.developer_rank = String(updates.developer_rank).trim();
-    if (updates.developer_image !== undefined) s.developer.developer_image = String(updates.developer_image).trim();
-
-    saveSettingsToDisk(s);
-    await syncToPostgres('developer', s.developer);
-    return s.developer;
+  async updateDeveloperSettings() {
+    const err = new Error('Footer developer profile is hardcoded and cannot be edited from the backend.');
+    err.code = 'DEVELOPER_PROFILE_LOCKED';
+    err.status = 403;
+    throw err;
   }
 
   /**
@@ -354,7 +348,7 @@ class SiteService {
       platoons: s.platoons,
       about_leadership: s.about_leadership,
       about_spirit: s.about_spirit,
-      developer: s.developer
+      developer: { ...LOCKED_DEVELOPER_PROFILE }
     };
   }
 }
